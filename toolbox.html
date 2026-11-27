@@ -3,13 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom ArcGIS Pro Toolbox (.atbx) | Esha Karim</title>
-  <meta name="description" content="Download ArcGIS_Script_Tools.atbx — custom ArcGIS Pro toolbox containing five Python (arcpy) script tools built by Esha Karim." />
+  <title>ArcGIS Pro Toolboxes &amp; Attribute Editor | Esha Karim</title>
+  <meta name="description" content="Download Esha Karim's standalone Attribute Editor for ArcGIS Pro (Python/ArcPy/Tkinter) and ArcGIS_Script_Tools.atbx 5-tool geoprocessing toolbox." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .ae-mock { border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: var(--bg-elev); box-shadow: var(--shadow); }
+    .ae-mock-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      padding: 0.7rem 1rem; background: var(--navy-800); color: #e8f6fb; border-bottom: 1px solid rgba(0, 242, 255, 0.22);
+      font-family: var(--font-mono); font-size: 0.78rem;
+    }
+    .ae-row {
+      display: grid; grid-template-columns: 145px 1fr 1.15fr 150px; gap: 0.75rem; align-items: center;
+      padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.85rem;
+    }
+    .ae-row:last-child { border-bottom: 0; }
+    .ae-row.ae-head { background: var(--bg-sunken); font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); font-weight: 600; }
+    .ae-input { width: 100%; padding: 0.42rem 0.65rem; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--bg-elev); color: var(--text); font-size: 0.85rem; }
+    .ae-input.is-mod { background: rgba(245, 158, 11, 0.14); border-color: #d97706; }
+    .ae-input.is-err { background: rgba(220, 38, 38, 0.13); border-color: #dc2626; }
+    .ae-st-ok { color: var(--success); font-family: var(--font-mono); font-size: 0.76rem; }
+    .ae-st-mod { color: var(--gold); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; }
+    .ae-st-err { color: var(--danger); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; }
+    @media (max-width: 820px) {
+      .ae-row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .ae-row.ae-head { display: none; }
+    }
+  </style>
 </head>
 <body data-page="toolbox">
   <header id="site-header"></header>
@@ -21,32 +45,230 @@
       <div class="hero-grid-lines" aria-hidden="true"></div>
       <div class="container hero-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>/</span> <span>ArcGIS Pro Toolbox</span>
+          <a href="index.html">Home</a> <span>/</span> <span>ArcGIS Pro Toolboxes &amp; Desktop Apps</span>
         </nav>
-        <div class="eyebrow">Open-Source Geoprocessing Utilities · Python 3 &amp; ArcPy</div>
-        <h1 class="glow-title mt-1">Custom ArcGIS Pro Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)</h1>
+        <div class="eyebrow">Open-Source ArcPy Engineering · Python 3 &amp; Tkinter</div>
+        <h1 class="glow-title mt-1">ArcGIS Pro Toolboxes &amp; Standalone GIS Utilities</h1>
         <p class="lede mt-2">
-          A self-contained ArcGIS Pro toolbox hosting five production-ready Python (<code>arcpy</code>) script tools for enterprise attribute auditing, spatial subset extraction, Overpass Turbo OpenStreetMap downloading, multi-provider basemap loading, and automated <code>.pyt</code>-to-<code>.atbx</code> migration.
+          Download my production-ready geospatial tools for ArcGIS Pro: a standalone, domain-aware <strong>Record-by-Record Attribute Editor</strong> desktop application (<code>Attribute_Editor.zip</code>) and my <strong>5-Tool Geoprocessing Toolbox</strong> (<code>ArcGIS_Script_Tools.atbx</code>).
         </p>
 
         <div class="flex flex-wrap gap mt-3">
-          <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-light" id="dl-atbx-hero">
-            <i class="fa-solid fa-download"></i> Download ArcGIS_Script_Tools.atbx (34 KB)
+          <a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip" class="btn btn-light" id="dl-ae-hero">
+            <i class="fa-solid fa-download"></i> Download Attribute Editor (.zip, 24 KB)
           </a>
-          <a href="capstone.html#appendix-c" class="btn btn-neon">
-            <i class="fa-solid fa-code"></i> Also See Capstone ArcPy Hazard Script
+          <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-neon" id="dl-atbx-hero">
+            <i class="fa-solid fa-toolbox"></i> Download ArcGIS_Script_Tools.atbx (34 KB)
+          </a>
+          <a href="#atbx-tools" class="btn btn-neon">
+            <i class="fa-solid fa-arrow-down"></i> Jump to 5-Tool .atbx
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Installation Guide + Search -->
-    <section class="section">
+    <!-- ====================================================================
+         FEATURED DESKTOP APP: ATTRIBUTE EDITOR FOR ARCGIS PRO
+         ==================================================================== -->
+    <section class="section" id="attribute-editor">
       <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap mb-4 reveal">
+          <div>
+            <span class="eyebrow">Featured Desktop Application &amp; Python Toolbox (.pyt)</span>
+            <h2 class="mt-1 mb-0">Attribute Editor for ArcGIS Pro</h2>
+            <p class="lede mt-1 mb-0">
+              A 1,850+ line standalone Python (<code>arcpy</code> + <code>tkinter</code>) application designed for fast, audit-safe, record-by-record QA/QC and attribute editing across enterprise and local geodatabases — complete with domain validation, portable progress memory, and native Windows 10/11 dark mode.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-sm">
+            <a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip" class="btn btn-primary" id="dl-ae-btn">
+              <i class="fa-solid fa-file-zipper"></i> Download Bundle (.zip)
+            </a>
+            <a href="tools/Attribute_Editor/attribute_editor.py" target="_blank" rel="noopener" class="btn">
+              <i class="fa-brands fa-python"></i> View Source (.py)
+            </a>
+            <a href="tools/Attribute_Editor/README.md" target="_blank" rel="noopener" class="btn">
+              <i class="fa-regular fa-file-lines"></i> README
+            </a>
+          </div>
+        </div>
+
+        <!-- 4-Step Guided Workflow Pipeline -->
+        <div class="pipeline mb-4 reveal">
+          <div class="pipe-step">
+            <div class="num">STEP 01 · CHOOSE DATA</div>
+            <h4>Any Geodatabase</h4>
+            <p>Browse File GDB (<code>.gdb</code>), Enterprise <code>.sde</code>, Mobile <code>.geodatabase</code>, GeoPackage, SQLite, or shapefile folders — or reopen from <em>Recently edited</em>.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">STEP 02 · PICK FIELDS</div>
+            <h4>Focused Schema</h4>
+            <p>Edit all fields or select a working subset; keep read-only fields (<code>ObjectID</code>, <code>Shape</code>, <code>GlobalID</code>) visible for reference. Selection persists per dataset.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">STEP 03 · VALIDATE &amp; EDIT</div>
+            <h4>Guided QA/QC</h4>
+            <p>Every row displays an <em>Expected input</em> guide (type, max length, coded/range domain, NULL rules) and live status badges before writing via ArcPy cursors.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">STEP 04 · RESUME ANYTIME</div>
+            <h4>Portable Memory</h4>
+            <p>Saves last viewed, last saved, and furthest edited index + <code>ObjectID</code> into a sidecar JSON beside the GDB so progress travels with shared data.</p>
+          </div>
+        </div>
+
+        <!-- 6 Engineering Feature Cards -->
+        <div class="grid grid-3 mb-4">
+          <div class="card card-hover reveal">
+            <div class="card-icon"><i class="fa-solid fa-shield-check"></i></div>
+            <h3>Strict Domain &amp; Type Enforcement</h3>
+            <p class="small muted mb-0">Parses and validates <code>SmallInteger</code>, <code>Integer</code>, <code>BigInteger</code>, floats, ISO dates/times/UTC offsets, <code>GUID</code> formatting, string lengths, coded-value dropdowns, and numeric range domains prior to saving.</p>
+          </div>
+          <div class="card card-hover reveal reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-code-branch"></i></div>
+            <h3>Versioned &amp; Topology Safe</h3>
+            <p class="small muted mb-0">Detects versioned, topology, or utility-network datasets and automatically retries updates inside a managed <code>arcpy.da.Editor</code> edit session — preventing runtime lock errors.</p>
+          </div>
+          <div class="card card-hover reveal reveal-delay-2">
+            <div class="card-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <h3>ObjectID-Resilient Sidecar JSON</h3>
+            <p class="small muted mb-0">Writes <code>&lt;gdb&gt;_edit_progress.json</code> in the geodatabase's parent folder using relative dataset keys (with automatic <code>%APPDATA%</code> fallback on read-only shares) and re-matches positions via binary search on <code>ObjectID</code>.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <div class="card-icon"><i class="fa-solid fa-window-restore"></i></div>
+            <h3>Detached Pro Launcher (<code>.pyt</code>)</h3>
+            <p class="small muted mb-0">Includes <code>AttributeEditor.pyt</code> to spawn Tkinter safely in an isolated process using Pro's active Python environment, plus <code>Launch_Attribute_Editor.bat</code> auto-detecting system &amp; per-user ArcGIS Pro installs.</p>
+          </div>
+          <div class="card card-hover reveal reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-moon"></i></div>
+            <h3>Native Windows 10/11 Dark Mode</h3>
+            <p class="small muted mb-0">Instant Light/Dark theme switcher persisted across sessions, complete with live widget re-colouring, high-DPI awareness, and native Windows DWM dark titlebars via <code>ctypes</code>.</p>
+          </div>
+          <div class="card card-hover reveal reveal-delay-2">
+            <div class="card-icon"><i class="fa-solid fa-keyboard"></i></div>
+            <h3>Power-User Keyboard Navigation</h3>
+            <p class="small muted mb-0">Rapid high-volume editing with <code>Ctrl+S</code> (Save), <code>Ctrl+Enter</code> (Save &amp; Next), <code>PageUp/PageDown</code> or <code>Alt+←/→</code> (Step), <code>Ctrl+G</code> (Jump to Index), and unsaved-change confirmation guards.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Browser Preview of Attribute Editor's Validation Engine -->
+        <div class="card card-accent mb-4 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-sm mb-3">
+            <div>
+              <span class="card-kicker">Live Browser Preview · Port of <code>FieldInfo.parse()</code></span>
+              <h3 class="mt-1 mb-0">Test the Built-In Attribute Validation Engine</h3>
+              <p class="xsmall muted mb-0">Edit any sample value below (try typing an out-of-range integer like <code>150</code>, a bad date, or an invalid GUID) and click <strong>Validate Record</strong> to see the exact feedback logic used inside the desktop tool.</p>
+            </div>
+            <div class="flex gap-sm">
+              <button type="button" class="btn btn-sm" id="ae-demo-reset"><i class="fa-solid fa-rotate-left"></i> Revert</button>
+              <button type="button" class="btn btn-sm btn-primary" id="ae-demo-save"><i class="fa-solid fa-check"></i> Validate Record (Ctrl+S)</button>
+            </div>
+          </div>
+
+          <div class="ae-mock">
+            <div class="ae-mock-bar">
+              <span><i class="fa-solid fa-table-list" style="color:var(--neon)"></i> Master_Home (Point feature class · Index 14 of 674 · OBJECTID = 1042)</span>
+              <span id="ae-demo-summary">Ready · 5 sample attributes</span>
+            </div>
+            <div class="ae-row ae-head">
+              <div>Attribute</div><div>Value</div><div>Expected Input Guide</div><div>Status</div>
+            </div>
+            <div class="ae-row">
+              <div><strong>Hazard_Status</strong><div class="xsmall faint">Coded Domain</div></div>
+              <div>
+                <select class="ae-input" id="ae-f-status" data-orig="CLR">
+                  <option value="CLR" selected>CLR — Clear for Relocation</option>
+                  <option value="REV">REV — Field Review Needed</option>
+                  <option value="BLK">BLK — Critical Blocker</option>
+                </select>
+              </div>
+              <div class="xsmall muted">Pick from list (domain 'HazardStatus') · required</div>
+              <div id="ae-s-status" class="ae-st-ok"></div>
+            </div>
+            <div class="ae-row">
+              <div><strong>Clearance_Ft</strong><div class="xsmall faint">SmallInteger</div></div>
+              <div><input class="ae-input" id="ae-f-int" type="text" value="18" data-orig="18" /></div>
+              <div class="xsmall muted">Whole number · allowed 0 to 100 · required</div>
+              <div id="ae-s-int" class="ae-st-ok"></div>
+            </div>
+            <div class="ae-row">
+              <div><strong>Street_Name</strong><div class="xsmall faint">Text (25)</div></div>
+              <div><input class="ae-input" id="ae-f-str" type="text" value="Kingsway Ave" data-orig="Kingsway Ave" /></div>
+              <div class="xsmall muted">Text, max 25 characters · blank = NULL</div>
+              <div id="ae-s-str" class="ae-st-ok"></div>
+            </div>
+            <div class="ae-row">
+              <div><strong>Inspect_Date</strong><div class="xsmall faint">Date</div></div>
+              <div><input class="ae-input" id="ae-f-date" type="text" value="2026-05-17" data-orig="2026-05-17" /></div>
+              <div class="xsmall muted">Date [time]: YYYY-MM-DD [HH:MM:SS] · blank = NULL</div>
+              <div id="ae-s-date" class="ae-st-ok"></div>
+            </div>
+            <div class="ae-row">
+              <div><strong>Asset_GUID</strong><div class="xsmall faint">GUID</div></div>
+              <div><input class="ae-input mono" id="ae-f-guid" type="text" value="{59150365-0002-4A1B-9C2D-000000001042}" data-orig="{59150365-0002-4A1B-9C2D-000000001042}" /></div>
+              <div class="xsmall muted">GUID: {XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}</div>
+              <div id="ae-s-guid" class="ae-st-ok"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Package Contents & Shortcuts -->
+        <details class="acc reveal">
+          <summary>Package Contents, Installation Steps &amp; Keyboard Shortcuts</summary>
+          <div class="acc-body pt-2">
+            <div class="grid grid-2 small">
+              <div>
+                <strong>Cleaned Package Contents (<code>Attribute_Editor.zip</code>)</strong>
+                <ul class="check-list mt-1">
+                  <li><code>attribute_editor.py</code> — Core Python/ArcPy/Tkinter desktop app (1,850+ lines)</li>
+                  <li><code>AttributeEditor.pyt</code> — ArcGIS Pro Python Toolbox (<em>Launch Attribute Editor</em>)</li>
+                  <li><code>Launch_Attribute_Editor.bat</code> — Auto-detects system &amp; per-user <code>propy.bat</code></li>
+                  <li><code>README.md</code> — Complete setup, workflow, and limitation notes</li>
+                </ul>
+                <p class="xsmall muted mt-2 mb-0">
+                  <strong>How to run:</strong> Unzip all files into one folder → add <code>AttributeEditor.pyt</code> via ArcGIS Pro's Catalog Pane, or double-click <code>Launch_Attribute_Editor.bat</code> directly on Windows.
+                </p>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">Ctrl + S</td><td>Validate &amp; save changes to current record</td></tr>
+                    <tr><td class="mono">Ctrl + Enter</td><td>Save changes and advance to next record</td></tr>
+                    <tr><td class="mono">PageUp / Alt+←</td><td>Previous record in ObjectID order</td></tr>
+                    <tr><td class="mono">PageDown / Alt+→</td><td>Next record in ObjectID order</td></tr>
+                    <tr><td class="mono">Ctrl + G</td><td>Focus the 1-based record index jump box</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5-TOOL GEOPROCESSING TOOLBOX (ArcGIS_Script_Tools.atbx)
+         ==================================================================== -->
+    <section class="section section-alt" id="atbx-tools">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap mb-4 reveal">
+          <div>
+            <span class="eyebrow">ArcGIS Pro Geoprocessing Suite (.atbx)</span>
+            <h2 class="mt-1 mb-0">Custom 5-Tool Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)</h2>
+            <p class="lede mt-1 mb-0">
+              Self-contained ArcGIS Pro toolbox bundling five Python (<code>arcpy</code>) utilities for enterprise attribute auditing, spatial subset extraction, Overpass Turbo OpenStreetMap downloading, multi-provider basemap loading, and <code>.pyt</code>-to-<code>.atbx</code> packaging.
+            </p>
+          </div>
+          <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-primary" id="dl-atbx-sec">
+            <i class="fa-solid fa-download"></i> Download .atbx (34 KB)
+          </a>
+        </div>
+
         <div class="card card-accent mb-4 reveal">
           <div class="card-kicker">Quick Start · ArcGIS Pro 3.x</div>
-          <h2 class="mt-1" style="font-size:1.55rem;">3-Step Installation in ArcGIS Pro</h2>
-          <div class="grid grid-3 mt-3">
+          <h3 class="mt-1">3-Step Installation in ArcGIS Pro</h3>
+          <div class="grid grid-3 mt-2">
             <div>
               <div class="mono xsmall text-accent" style="font-weight:700;">STEP 01 · DOWNLOAD</div>
               <p class="small muted mt-1 mb-0">Save <code>ArcGIS_Script_Tools.atbx</code> into your ArcGIS Pro project directory.</p>
@@ -66,12 +288,9 @@
         <div class="flex flex-wrap items-center justify-between gap mb-3">
           <div class="input-icon" style="flex:1; min-width:260px;">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="tool-filter" class="input" type="text" placeholder="Filter tools by keyword (e.g., Overpass, regex, CARTO, .pyt, AOI, extract)…" />
+            <input id="tool-filter" class="input" type="text" placeholder="Filter 5 .atbx tools by keyword (e.g., Overpass, regex, CARTO, .pyt, AOI, extract)…" />
           </div>
-          <div class="flex gap-sm">
-            <button type="button" class="btn btn-sm" id="expand-all-btn"><i class="fa-solid fa-angles-down"></i> Expand All</button>
-            <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-sm btn-primary"><i class="fa-solid fa-download"></i> Download .atbx</a>
-          </div>
+          <button type="button" class="btn btn-sm" id="expand-all-btn"><i class="fa-solid fa-angles-down"></i> Expand All</button>
         </div>
 
         <!-- 5 Tools -->
@@ -108,7 +327,6 @@
                     <div class="code-block-head"><span>SearchAndExtract.py</span></div>
                     <pre><code>import arcpy
 arcpy.ImportToolbox(r"ArcGIS_Script_Tools.atbx")
-# Multi-field enterprise search &amp; feature export
 clauses = [f"UPPER({arcpy.AddFieldDelimiters(in_fc, f)}) LIKE '%{kw.upper()}%'" for f in fields]
 arcpy.conversion.ExportFeatures(in_fc, out_fc, where_clause=" OR ".join(clauses))</code></pre>
                   </div>
@@ -148,7 +366,6 @@ arcpy.conversion.ExportFeatures(in_fc, out_fc, where_clause=" OR ".join(clauses)
                   <div class="code-block">
                     <div class="code-block-head"><span>OSMDownloader.py</span></div>
                     <pre><code>import arcpy
-# Project study AOI to WGS84 for Overpass Turbo query, then project output to BC Albers
 aoi_wgs84 = arcpy.Describe(aoi_layer).extent.projectAs(arcpy.SpatialReference(4326))
 arcpy.management.Project(raw_osm_fc, out_gdb_fc, arcpy.SpatialReference(3005))</code></pre>
                   </div>
@@ -228,7 +445,6 @@ active_map.spatialReference = arcpy.SpatialReference(3005)</code></pre>
                   <div class="code-block">
                     <div class="code-block-head"><span>BatchConvertPytToAtbx.py</span></div>
                     <pre><code>import arcpy, os, glob
-# Batch convert .pyt toolboxes to embedded .atbx packages
 for pyt_path in glob.glob(os.path.join(in_workspace, "*.pyt")):
     arcpy.AddMessage(f"Packaging {os.path.basename(pyt_path)} into embedded .atbx...")</code></pre>
                   </div>
@@ -287,6 +503,90 @@ with arcpy.da.SearchCursor(in_dataset, ["OID@"] + search_fields) as cur:
   <script src="assets/js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // --- 1. Live Attribute Editor FieldInfo Validation Demo ---
+      const fields = [
+        { id: "ae-f-status", st: "ae-s-status", check: (v) => (["CLR", "REV", "BLK"].includes(v) ? null : "Choose a coded domain value.") },
+        { id: "ae-f-int", st: "ae-s-int", check: (v) => {
+          const s = v.trim();
+          if (!s) return "Required (no NULL).";
+          if (!/^-?\d+$/.test(s)) return "Enter a whole number.";
+          const n = parseInt(s, 10);
+          return (n >= 0 && n <= 100) ? null : "Outside allowed range 0 to 100.";
+        }},
+        { id: "ae-f-str", st: "ae-s-str", check: (v) => (v.length <= 25 ? null : `Too long: ${v.length} chars (max 25).`) },
+        { id: "ae-f-date", st: "ae-s-date", check: (v) => {
+          const s = v.trim();
+          if (!s) return null;
+          return /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}(:\d{2})?)?$/.test(s) ? null : "Use YYYY-MM-DD [HH:MM:SS].";
+        }},
+        { id: "ae-f-guid", st: "ae-s-guid", check: (v) => {
+          const s = v.trim();
+          if (!s) return null;
+          return /^\{?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\}?$/.test(s) ? null : "Invalid GUID format.";
+        }}
+      ];
+
+      const summary = document.getElementById("ae-demo-summary");
+      fields.forEach((f) => {
+        const el = document.getElementById(f.id);
+        const st = document.getElementById(f.st);
+        const onInput = () => {
+          const changed = el.value !== el.dataset.orig;
+          el.classList.remove("is-err");
+          el.classList.toggle("is-mod", changed);
+          st.className = changed ? "ae-st-mod" : "ae-st-ok";
+          st.textContent = changed ? "● modified" : "";
+        };
+        el.addEventListener("input", onInput);
+        el.addEventListener("change", onInput);
+      });
+
+      document.getElementById("ae-demo-save").addEventListener("click", () => {
+        let errs = 0, mods = 0;
+        fields.forEach((f) => {
+          const el = document.getElementById(f.id);
+          const st = document.getElementById(f.st);
+          const err = f.check(el.value);
+          if (err) {
+            errs++;
+            el.classList.remove("is-mod");
+            el.classList.add("is-err");
+            st.className = "ae-st-err";
+            st.textContent = "✖ " + err;
+          } else {
+            if (el.value !== el.dataset.orig) mods++;
+            el.classList.remove("is-err", "is-mod");
+            st.className = "ae-st-ok";
+            st.textContent = el.value !== el.dataset.orig ? "✔ valid" : "";
+          }
+        });
+        if (errs) {
+          summary.textContent = `✖ ${errs} validation error(s) — fix highlighted fields`;
+          window.EK.showToast(`${errs} field(s) failed validation`, "fa-triangle-exclamation");
+        } else {
+          fields.forEach((f) => {
+            const el = document.getElementById(f.id);
+            el.dataset.orig = el.value;
+          });
+          summary.textContent = mods ? `✔ Validated & committed ${mods} attribute(s)` : "No changes to save";
+          window.EK.showToast(mods ? `Validated ${mods} modified attribute(s)!` : "All fields valid (no edits pending)");
+        }
+      });
+
+      document.getElementById("ae-demo-reset").addEventListener("click", () => {
+        const defaults = { "ae-f-status": "CLR", "ae-f-int": "18", "ae-f-str": "Kingsway Ave", "ae-f-date": "2026-05-17", "ae-f-guid": "{59150365-0002-4A1B-9C2D-000000001042}" };
+        fields.forEach((f) => {
+          const el = document.getElementById(f.id);
+          const st = document.getElementById(f.st);
+          el.value = defaults[f.id];
+          el.dataset.orig = defaults[f.id];
+          el.classList.remove("is-mod", "is-err");
+          st.textContent = "";
+        });
+        summary.textContent = "Reverted to original record values";
+      });
+
+      // --- 2. 5-Tool .atbx Search, Expand & Copy ---
       const snippets = {
         SearchAndExtract: `import arcpy\n# SearchAndExtract: Multi-field query & feature export\nclauses = [f"UPPER({arcpy.AddFieldDelimiters(in_fc, f)}) LIKE '%{kw.upper()}%'" for f in fields]\narcpy.conversion.ExportFeatures(in_fc, out_fc, where_clause=" OR ".join(clauses))`,
         OSMDownloader: `import arcpy\n# OSMDownloader: Extract Overpass Turbo features & project to BC Albers (EPSG:3005)\naoi_wgs84 = arcpy.Describe(aoi_layer).extent.projectAs(arcpy.SpatialReference(4326))\narcpy.management.Project(raw_osm_fc, out_gdb_fc, arcpy.SpatialReference(3005))`,
@@ -318,8 +618,13 @@ with arcpy.da.SearchCursor(in_dataset, ["OID@"] + search_fields) as cur:
         expandBtn.innerHTML = expanded ? `<i class="fa-solid fa-angles-up"></i> Collapse All` : `<i class="fa-solid fa-angles-down"></i> Expand All`;
       });
 
-      document.getElementById("dl-atbx-hero").addEventListener("click", () => {
-        window.EK.showToast("Downloading ArcGIS_Script_Tools.atbx", "fa-download");
+      ["dl-ae-hero", "dl-ae-btn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => window.EK.showToast("Downloading Attribute_Editor.zip (24 KB)", "fa-file-zipper"));
+      });
+      ["dl-atbx-hero", "dl-atbx-sec"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => window.EK.showToast("Downloading ArcGIS_Script_Tools.atbx (34 KB)", "fa-download"));
       });
     });
   </script>

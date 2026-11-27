@@ -218,48 +218,67 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Flagship Technical Deliverables</span>
-          <h2>Capstone Final Report &amp; Open-Source ArcGIS Toolbox</h2>
+          <h2>Capstone Final Report, Attribute Editor &amp; ArcGIS Toolboxes</h2>
           <p class="lede">
-            Inspect the full architecture, interactive code demonstrations, and downloadable deliverables from my BCIT GIS practicum and custom geoprocessing tools.
+            Inspect the full architecture, interactive code demonstrations, and downloadable deliverables from my BCIT GIS practicum and custom ArcPy software engineering.
           </p>
         </div>
 
-        <div class="grid grid-2">
+        <div class="grid grid-3">
           <!-- Capstone Spotlight -->
           <article class="card card-glow card-accent reveal">
             <div class="flex items-center justify-between gap-sm mb-2">
-              <span class="badge">GIST 8125 Final Report · May 2026</span>
-              <span class="tag tag-accent">Renewal Development</span>
+              <span class="badge">GIST 8125 · May 2026</span>
+              <span class="tag tag-accent">Renewal Dev.</span>
             </div>
-            <h3>Designing a Prototype Relational Database &amp; Spatial Hazard Pipeline for House Relocation Workflows</h3>
+            <h3>Relational Database &amp; Spatial Hazard Pipeline</h3>
             <p class="small muted">
-              23-page BCIT capstone report (with Bob Zhang; 532+ team hours) delivering a cloud-hosted PostgreSQL MVP SSOT on Oracle Cloud, a 35-class ArcPy hazard typification &amp; proximity pipeline over 336,000+ DataBC DRA road segments (EPSG:3005), topological false-positive resolution, and Make.com/Zoho CRM webhook blueprints.
+              23-page BCIT capstone report (532+ team hours) delivering a cloud-hosted PostgreSQL MVP SSOT on Oracle Cloud, a 35-domain ArcPy hazard pipeline over 336,000+ DataBC DRA road segments (EPSG:3005), topological false-positive resolution, and Make.com/Zoho CRM webhooks.
             </p>
             <div class="tags mt-2">
-              <span class="tag">PostgreSQL MVP</span><span class="tag">ArcPy Classifier</span><span class="tag">DataBC DRA</span><span class="tag">Make.com → Zoho CRM</span>
+              <span class="tag">PostgreSQL MVP</span><span class="tag">ArcPy</span><span class="tag">DataBC DRA</span>
             </div>
             <div class="card-footer">
-              <a href="capstone.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> Open Interactive Report</a>
-              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="link-arrow xsmall">Download PDF (23 pp.) <i class="fa-solid fa-download"></i></a>
+              <a href="capstone.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> Open Report</a>
+              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="link-arrow xsmall">PDF <i class="fa-solid fa-download"></i></a>
+            </div>
+          </article>
+
+          <!-- Attribute Editor Desktop App Spotlight -->
+          <article class="card card-glow card-accent reveal reveal-delay-1">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">Python · Tkinter</span>
+              <span class="tag tag-accent">Desktop App</span>
+            </div>
+            <h3>Attribute Editor for ArcGIS Pro</h3>
+            <p class="small muted">
+              Standalone 1,850+ line record-by-record QA/QC attribute editor for File GDB, Enterprise <code>.sde</code>, GeoPackage &amp; shapefiles — featuring coded/range domain enforcement, auto <code>arcpy.da.Editor</code> sessions, portable sidecar JSON progress memory, dark mode, and a <code>.pyt</code> Pro launcher.
+            </p>
+            <div class="tags mt-2">
+              <span class="tag">ArcPy + Tkinter</span><span class="tag">Domains</span><span class="tag">Sidecar JSON</span>
+            </div>
+            <div class="card-footer">
+              <a href="toolbox.html#attribute-editor" class="btn btn-primary btn-sm"><i class="fa-solid fa-sliders"></i> Explore App</a>
+              <a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip" class="link-arrow xsmall">.zip (24 KB) <i class="fa-solid fa-download"></i></a>
             </div>
           </article>
 
           <!-- ArcGIS Toolbox Spotlight -->
-          <article class="card card-glow reveal reveal-delay-1">
+          <article class="card card-glow reveal reveal-delay-2">
             <div class="flex items-center justify-between gap-sm mb-2">
-              <span class="badge">ArcGIS Pro 3.x · Python 3</span>
+              <span class="badge">ArcGIS Pro 3.x</span>
               <span class="tag tag-accent">5 Script Tools</span>
             </div>
-            <h3>Custom ArcGIS Pro Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)</h3>
+            <h3>Custom ArcGIS Toolbox (<code>.atbx</code>)</h3>
             <p class="small muted">
-              Portable <code>.atbx</code> toolbox bundling five documented Python (<code>arcpy</code>) utilities: <strong>SearchAndExtract</strong> (enterprise regex/AOI extractor), <strong>OSMDownloader</strong> (Overpass Turbo vector fetcher), <strong>BasemapLoader</strong> (Google/CARTO tile loader), <strong>BatchConvertPytToAtbx</strong> (PYT packager), and <strong>StringSearcher</strong> (cursor auditor).
+              Portable <code>.atbx</code> toolbox bundling five documented Python (<code>arcpy</code>) utilities: <strong>SearchAndExtract</strong> (enterprise regex/AOI extractor), <strong>OSMDownloader</strong> (Overpass Turbo fetcher), <strong>BasemapLoader</strong>, <strong>BatchConvertPytToAtbx</strong>, and <strong>StringSearcher</strong>.
             </p>
             <div class="tags mt-2">
-              <span class="tag">ArcPy Cursors</span><span class="tag">Overpass API</span><span class="tag">arcpy.mp</span><span class="tag">.pyt → .atbx</span>
+              <span class="tag">Overpass API</span><span class="tag">arcpy.mp</span><span class="tag">.pyt → .atbx</span>
             </div>
             <div class="card-footer">
-              <a href="toolbox.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-toolbox"></i> Inspect All 5 Tools</a>
-              <a href="ArcGIS_Script_Tools.atbx" download class="link-arrow xsmall">Download .atbx (34 KB) <i class="fa-solid fa-download"></i></a>
+              <a href="toolbox.html#atbx-tools" class="btn btn-primary btn-sm"><i class="fa-solid fa-toolbox"></i> All 5 Tools</a>
+              <a href="ArcGIS_Script_Tools.atbx" download class="link-arrow xsmall">.atbx (34 KB) <i class="fa-solid fa-download"></i></a>
             </div>
           </article>
         </div>

@@ -32,6 +32,8 @@
     { group: "GIS Lab Tools", label: "GIS Dictionary & 3D Word Cloud", hint: "60+ Terms + Live API", icon: "fa-book-atlas", href: "gis-lab.html#dictionary" },
     { group: "Capstone", label: "Live ArcPy Hazard Classifier Sandbox", hint: "Test 35 Coded Domains", icon: "fa-code", href: "capstone.html#simulator" },
     { group: "Capstone", label: "Download Full Final Report PDF (23 Pages)", hint: "PDF · May 2026", icon: "fa-file-arrow-down", href: "docs/GIST8125_Final_Report_Renewal_Development.pdf" },
+    { group: "Actions", label: "Attribute Editor for ArcGIS Pro", hint: "Desktop App + .pyt Toolbox", icon: "fa-sliders", href: "toolbox.html#attribute-editor" },
+    { group: "Actions", label: "Download Attribute_Editor.zip", hint: "24 KB · Python/Tkinter/ArcPy", icon: "fa-file-zipper", href: "tools/Attribute_Editor.zip", download: true },
     { group: "Actions", label: "Download ArcGIS_Script_Tools.atbx", hint: "34 KB · ArcGIS Pro", icon: "fa-download", href: "ArcGIS_Script_Tools.atbx", download: true },
     { group: "Actions", label: "Copy Email (ekarim4@my.bcit.ca)", hint: "Clipboard", icon: "fa-copy", action: "copy-email" },
     { group: "Actions", label: "Download Contact vCard (.vcf)", hint: "Add to Contacts", icon: "fa-address-card", action: "vcard" },
@@ -277,6 +279,7 @@
               <li><i class="fa-solid fa-phone" style="color:var(--neon);width:18px"></i> <a href="tel:+12369710731">236-971-0731</a></li>
               <li><i class="fa-regular fa-envelope" style="color:var(--neon);width:18px"></i> <a href="mailto:ekarim4@my.bcit.ca">ekarim4@my.bcit.ca</a></li>
               <li><a href="#" id="footer-vcard-link"><i class="fa-regular fa-address-card" style="color:var(--neon);width:18px"></i> Download Contact vCard</a></li>
+              <li><a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip"><i class="fa-solid fa-file-zipper" style="color:var(--neon);width:18px"></i> Download Attribute Editor (.zip)</a></li>
               <li><a href="ArcGIS_Script_Tools.atbx" download><i class="fa-solid fa-download" style="color:var(--neon);width:18px"></i> Download .atbx Toolbox</a></li>
               <li><a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank"><i class="fa-regular fa-file-pdf" style="color:var(--neon);width:18px"></i> Final Report PDF</a></li>
             </ul>
@@ -410,7 +413,7 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast("Downloading ArcGIS_Script_Tools.atbx", "fa-download");
+      showToast(`Downloading ${item.href.split("/").pop()}`, "fa-download");
     } else if (item.href) {
       window.location.href = item.href;
     }
