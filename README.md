@@ -1,48 +1,70 @@
 # Esha Karim — GIS, Data Analytics & Business Intelligence Portfolio
 
-Welcome to the source repository for [**EshaKarim.github.io**](https://eshakarim.github.io) — the academic and professional portfolio, resume, and ArcGIS Pro script tool repository of **Esha Karim** (BTech GIS Candidate, MSc, MBA, BBA).
+Source repository for [**EshaKarim.github.io**](https://eshakarim.github.io) — the multi-page interactive résumé, BCIT GIST 8125 Capstone Final Report, custom ArcGIS Pro toolbox, and Web GIS Lab of **Esha Karim** (BTech GIS Candidate, MSc, MBA, BBA).
 
-## Unified Professional Profile
+Engineered to be **100% static and GitHub Pages compatible** (zero PHP, zero build step required). Every legacy server-side PHP feature from earlier BCIT coursework (`distance.php`, `learning.php`, `contact.php`) has been re-engineered cleanly in client-side JavaScript.
 
-Data analytics, business intelligence, and GIS professional combining over five years of enterprise BI leadership, KPI reporting, and financial analysis with advanced geospatial systems, relational database design, and Python/SQL workflow automation. Currently maintaining enterprise geodatabases and building automated Python data-cleaning pipelines for the Department of National Defence (Environment Team). Previously directed data analytics and MIS reporting teams in the commercial banking sector, translating complex multi-platform datasets into interactive dashboards and executive decision-support tools. Backed by three Google Professional Certificates in Data Analytics, Advanced Data Analytics, and Business Intelligence alongside an MSc in Management, an MBA and BBA in Finance, and a BTech in GIS (in progress at BCIT).
+---
 
-## Verified Google Data Analytics & Business Intelligence Certificates (August 2026)
+## Site Map & Features
 
-* **Google Advanced Data Analytics Professional Certificate** (7 Courses, Issued Aug 12, 2026) — [Verify Credential (`4GA65QVI137E`)](https://coursera.org/verify/professional-cert/4GA65QVI137E)
-* **Google Business Intelligence Professional Certificate** (4 Courses, Issued Aug 11, 2026) — [Verify Credential (`2ZDSWBAV2GTJ`)](https://coursera.org/verify/professional-cert/2ZDSWBAV2GTJ)
-* **Google Data Analytics Professional Certificate** (9 Courses, Issued Aug 10, 2026) — [Verify Credential (`UVCBF8P9180H`)](https://coursera.org/verify/professional-cert/UVCBF8P9180H)
+| Page | Purpose & Highlights |
+| --- | --- |
+| [**`index.html`**](./index.html) | Executive overview, animated topographic contour hero, quick contact & vCard download, 3 practice pillars, interactive Origin → Europe → Habitat preview map, flagship project cards, and verified Google credentials. |
+| [**`experience.html`**](./experience.html) | 5-domain Core Competency Matrix, Chart.js cross-disciplinary radar profile, filterable Software & Tech Stack, and filterable 7-role career timeline (DND Environment Team, Renewal Development Practicum, TD Canada Trust, Eastern Bank Limited ×3, Reebok India). |
+| [**`capstone.html`**](./capstone.html) | Complete interactive showcase of the **BCIT GIST 8125 Final Report** (*Designing a Prototype Relational Database and Spatial Hazard Pipeline for House Relocation Workflows*, Renewal Development, May 17, 2026): dual-stream architecture diagram, **live browser-run ArcPy 35-domain Hazard Classifier Simulator**, topological false-positive comparison diagram, full structured chapters, Appendix C Python code, and embedded/downloadable 23-page PDF. |
+| [**`toolbox.html`**](./toolbox.html) | Direct download and interactive documentation for **`ArcGIS_Script_Tools.atbx`** (`SearchAndExtract`, `OSMDownloader`, `BasemapLoader`, `BatchConvertPytToAtbx`, `StringSearcher`) with search filter and copyable Python/ArcPy snippets. |
+| [**`gis-lab.html`**](./gis-lab.html) | Six live, zero-PHP Web GIS applications: **(1)** Vancouver Kingsway 2021 Census Dashboard (674 real dissemination blocks, altitude control, synchronized Chart.js bar/donut & cross-filtering frequency table); **(2)** Geodesic Distance Calculator (Haversine arcs, Nominatim geocoding, `localStorage` history & CSV export); **(3)** Vancouver Climate Normals Dashboard (3 ECCC stations + dual-axis climograph); **(4)** Origin & Habitat World Journey Map; **(5)** Multi-Layer GeoBC OpenMaps WMS Explorer; **(6)** 63-term GIS Dictionary & Word Cloud with live Free Dictionary API fallback. |
+| [**`education.html`**](./education.html) | 4 WES-evaluated degrees with full expandable official transcripts (BCIT BTech GIS, Stockholm University MSc + SGH Warsaw exchange, IBA MBA & BBA), official BCIT course outline links, 3 Google Professional Certificates (Aug 2026), Macquarie Excel Specialisation, 4 Esri MOOCs, Transport Canada RPAS Pilot Certificate, and European merit scholarships. |
+| [**`resume.html`**](./resume.html) | Clean, ATS-friendly printable résumé & full academic CV toggle with instant browser **Print / Save as PDF** styling. |
+| [**`contact.html`**](./contact.html) | No-PHP static contact page with direct `mailto:` composer, one-click copy email/phone/draft, downloadable `.vcf` vCard, and browser-stored local inquiry log with CSV export. |
+| [**`404.html`**](./404.html) | Custom GitHub Pages 404 fallback matching the site theme. |
 
-## Website Structure
+---
 
-The portfolio (`index.html`) is organised into five spacious sections (`900px` max width) with an adaptive **Auto / Light / Dark** browser theme:
+## Repository Structure
 
-1. [**Overview**](https://eshakarim.github.io/#overview) — Unified Data Analytics, Business Intelligence, and GIS profile, three core practice pillars, spotlight banner for the three Google Data & BI Professional Certificates, and direct download links.
-2. [**Experience & Skills**](https://eshakarim.github.io/#experience) — 5-domain Core Competency Matrix and filterable 7-role career timeline covering the Department of National Defence (Environment Team), Renewal Development (GIS Practicum), TD Canada Trust, Eastern Bank Limited (Team Lead BI & MIS, Associate Relationship Manager, Management Trainee Officer), and Reebok India.
-3. [**ArcGIS Pro Toolbox**](https://eshakarim.github.io/#toolbox) — Direct download and specifications for `ArcGIS_Script_Tools.atbx` (`StringSearcher`, `SearchAndExtract`, `OSMDownloader`, `BasemapLoader`, and `BatchConvertPytToAtbx`).
-4. [**Education & Coursework**](https://eshakarim.github.io/#education) — 4-degree academic history (WES evaluated Canadian equivalency) with expandable official transcript tables for BCIT (BTech in GIS), Stockholm University (MSc in Management with SGH Warsaw exchange), and the Institute of Business Administration, University of Dhaka (MBA & BBA in Finance).
-5. [**Certifications**](https://eshakarim.github.io/#certifications) — Full course breakdowns and verification links for the three Google Data & BI Professional Certificates, Macquarie University Excel Skills for Business Specialisation, Google Python and Project Management certificates, Esri Spatial Data Science & GIS MOOCs, regulatory licences, and international scholarships.
-
-## Included ArcGIS Pro Toolbox (`ArcGIS_Script_Tools.atbx`)
-
-This repository hosts [**`ArcGIS_Script_Tools.atbx`**](./ArcGIS_Script_Tools.atbx), a custom ArcGIS Pro toolbox containing five Python (`arcpy`) script tools:
-
-| Tool Name | Script Folder | Description |
-| ----- | ----- | ----- |
-| **`StringSearcher`** | `StringSearcher.tool` | Searches one or more text fields in a feature class or table for a substring or regular expression pattern and logs matching ObjectIDs and field values. |
-| **`SearchAndExtract`** | `SearchAndExtract.tool` | Queries selected text fields in an input feature layer for a target string and exports matching features to a new geodatabase feature class. |
-| **`OSMDownloader`** | `OSMDOwnloader.tool` | Downloads OpenStreetMap vector features for a specified area of interest and converts them into geodatabase feature classes. |
-| **`BasemapLoader`** | `BasemapLoader.tool` | Automates loading basemaps and reference layers into an active ArcGIS Pro map project (`arcpy.mp.ArcGISProject`). |
-| **`BatchConvertPytToAtbx`** | `BatchConvertPytToAtbx.tool` | Batch-converts Python Toolboxes (`.pyt`) in a workspace directory into ArcGIS Pro (`.atbx`) toolboxes. |
-
-## Repository Contents
-
-```
+```text
 EshaKarim.github.io/
-├── index.html                  # 5-page GIS, Data Analytics & BI portfolio website
-├── ArcGIS_Script_Tools.atbx    # Custom 5-tool ArcGIS Pro toolbox
-├── Esha_Karim_Resume.pdf       # Downloadable resume (PDF)
-└── README.md                   # Repository documentation
+├── index.html                                    # Home & executive portfolio overview
+├── experience.html                               # 7-role career timeline, skills & software stack
+├── capstone.html                                 # BCIT GIST 8125 Final Report + live ArcPy simulator
+├── toolbox.html                                  # Custom 5-tool ArcGIS Pro toolbox documentation
+├── gis-lab.html                                  # 6 interactive zero-PHP Web GIS apps & dashboards
+├── education.html                                # 4 degrees, official transcripts & verified certs
+├── resume.html                                   # Printable ATS Résumé / Full Academic CV
+├── contact.html                                  # No-PHP contact composer, vCard & local CSV log
+├── 404.html                                      # Custom GitHub Pages 404 page
+├── ArcGIS_Script_Tools.atbx                      # Downloadable 5-tool ArcGIS Pro toolbox
+├── assets/
+│   ├── css/main.css                              # Shared responsive design system (Auto/Light/Dark)
+│   └── js/
+│       ├── app.js                                # Shared navbar, footer, theme, Ctrl+K palette, topo canvas
+│       ├── gis-data.js                           # 64-term GIS dictionary, journey stops & hazard rules
+│       └── gis-lab.js                            # Controller for all 6 Web GIS Lab applications
+├── data/
+│   ├── vancouver_kingsway_census2021.json        # 674 Statistics Canada 2021 Census blocks (JSON)
+│   ├── vancouver_kingsway_census2021.csv         # 674 Statistics Canada 2021 Census blocks (CSV)
+│   └── vancouver_climate_normals.json            # ECCC climate normals (YVR, Harbour, Burnaby SFU)
+├── docs/
+│   └── GIST8125_Final_Report_Renewal_Development.pdf  # Full 23-page BCIT GIST 8125 Final Report PDF
+└── README.md
 ```
+
+---
+
+## Deploying to GitHub Pages (`main` branch)
+
+Because Git on Windows is case-insensitive and an older uppercase `Index.html` entry may exist in the Git index alongside `index.html`, run these commands once before pushing so GitHub Pages (Linux) cleanly serves `index.html`:
+
+```bash
+git rm --cached Index.html
+git add .
+git commit -m "Launch upgraded multi-page GIS, Data Analytics & Capstone portfolio"
+git push origin main
+```
+
+---
 
 ## Contact
 

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIST 8125 Final Report — Renewal Development | Esha Karim</title>
+  <meta name="description" content="BCIT GIST 8125 Final Report by Esha Karim & Bob Zhang for Renewal Development: Designing a Prototype Relational Database and Spatial Hazard Pipeline for House Relocation Workflows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .arch-node { border-radius: var(--radius); padding: 1.25rem; background: var(--bg-elev); border: 1px solid var(--border); position: relative; }
+    .arch-node .node-badge { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.4rem; }
+    .sim-output { padding: 1.15rem; border-radius: var(--radius-sm); background: var(--bg-sunken); border: 1px solid var(--accent-border); }
+    .sim-domain { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .sev-crit { background: rgba(194, 65, 12, 0.14); color: var(--danger); border-color: rgba(194, 65, 12, 0.35); }
+    .sev-mod { background: rgba(183, 121, 31, 0.14); color: var(--gold); border-color: rgba(183, 121, 31, 0.35); }
+    .sev-std { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .domain-chip { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); transition: all 0.2s ease; }
+    .domain-chip.is-hit { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(1.06); box-shadow: 0 0 14px -2px var(--accent-glow); }
+    html.dark .domain-chip.is-hit { color: #04201d; }
+    .pdf-embed { width: 100%; height: 640px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-sunken); }
+    .topo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 720px) { .topo-compare { grid-template-columns: 1fr; } }
+    .topo-svg-box { background: var(--navy-900); border: 1px solid rgba(0, 242, 255, 0.2); border-radius: var(--radius-sm); padding: 1rem; color: #d8eff9; }
+    .report-toc { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+    .report-toc a { display: block; padding: 0.42rem 0.75rem; font-size: 0.85rem; color: var(--text-2); border-left: 2px solid var(--border); transition: all 0.15s ease; }
+    .report-toc a:hover, .report-toc a.is-active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+    .report-layout { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; }
+    @media (max-width: 960px) { .report-layout { grid-template-columns: 1fr; } .report-toc { position: static; } }
+  </style>
+</head>
+<body data-page="capstone">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero page-hero">
+      <canvas class="topo-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>GIST 8125 Final Report</span>
+        </nav>
+        <div class="eyebrow">BCIT GIS Practicum Capstone · GIST 8125 (13.0 Credits · 82%)</div>
+        <h1 class="glow-title mt-1">Designing a Prototype Relational Database &amp; Spatial Hazard Pipeline for House Relocation Workflows</h1>
+        <p class="lede mt-2">
+          Industry-sponsored practicum for <strong>Renewal Development</strong> (Vancouver, BC) establishing a PostgreSQL Single Source of Truth (SSOT) on Oracle Cloud, an automated Python/ArcPy hazard typification &amp; proximity pipeline over 336,000+ provincial Digital Road Atlas segments, and Make.com/Zoho CRM webhook integration blueprints.
+        </p>
+
+        <div class="tags mt-3">
+          <span class="badge"><i class="fa-regular fa-calendar"></i> May 17, 2026</span>
+          <span class="badge"><i class="fa-solid fa-users"></i> Esha Karim &amp; Bob Zhang</span>
+          <span class="badge"><i class="fa-solid fa-building"></i> Sponsor: Renewal Development (Fred Guilbault)</span>
+          <span class="badge"><i class="fa-solid fa-chalkboard-user"></i> Instructor: Josh Macdougall</span>
+          <span class="badge"><i class="fa-solid fa-compass"></i> CRS: BC Albers (EPSG:3005)</span>
+        </div>
+
+        <div class="flex flex-wrap gap mt-3">
+          <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="btn btn-light">
+            <i class="fa-solid fa-file-pdf"></i> Download Full Report (PDF, 23 pp.)
+          </a>
+          <a href="#simulator" class="btn btn-neon">
+            <i class="fa-solid fa-flask"></i> Try Live ArcPy Hazard Classifier
+          </a>
+          <a href="#appendix-c" class="btn btn-neon">
+            <i class="fa-solid fa-code"></i> View Appendix C Code
+          </a>
+        </div>
+
+        <div class="stats mt-4">
+          <div class="stat">
+            <div class="stat-value"><span data-count="336000" data-suffix="+">336,000+</span></div>
+            <div class="stat-label">Node-segmented DataBC Digital Road Atlas features preprocessed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="532" data-suffix="+">532+</span><span class="unit">hrs</span></div>
+            <div class="stat-label">Combined practicum team effort across 18 weeks (340+ core stream hrs)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="35">35</span></div>
+            <div class="stat-label">Standardised coded hazard domain classes in ArcPy pipeline</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">EPSG:3005</div>
+            <div class="stat-label">Strict BC Albers projection for metric proximity accuracy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture Overview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dual-Stream Enterprise Architecture</span>
+          <h2>Unifying Spatial Hazard Intelligence &amp; Operational CRM Data</h2>
+          <p class="lede">
+            Rather than treating GIS as an isolated mapping silo, our practicum connected frontline ArcGIS Online &amp; Survey123 workflows, DataBC infrastructure layers, an Oracle Cloud PostgreSQL MVP database, and automated Zoho CRM webhooks.
+          </p>
+        </div>
+
+        <div class="pipeline reveal">
+          <div class="pipe-step">
+            <div class="num">01 · INGEST &amp; SANDBOX</div>
+            <h4>Master_Home &amp; CRM</h4>
+            <p>Reconstructed production layers safely inside a BCIT ArcGIS Online sandbox; validated raw field &amp; Zoho CRM inputs.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">02 · CLEAN &amp; GEOCODE</div>
+            <h4>Address Standardisation</h4>
+            <p>Notebook parser classified irregular address strings, extracted structured components, and validated geocoding matches.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">03 · SPATIAL ETL</div>
+            <h4>DataBC DRA (336k+)</h4>
+            <p>Clipped Metro Vancouver, Squamish, Vancouver Island &amp; Sunshine Coast; reprojected to EPSG:3005; stripped nulls.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">04 · ARCPY PIPELINE</div>
+            <h4>Typify &amp; Near/Join</h4>
+            <p>Coded-value domain reclassification (35 hazard classes) + <code>Near</code> / <code>SpatialJoin</code> + continuous serial-connection topology.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">05 · CENTRAL SSOT</div>
+            <h4>Oracle Cloud PostgreSQL</h4>
+            <p>Normalised MVP ERD with link tables, SQL DDL constraints, DBeaver remote admin &amp; read-only stakeholder portal.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="num">06 · AUTOMATION</div>
+            <h4>Make.com → Zoho CRM</h4>
+            <p>REST webhook payload blueprint pushing "Clear" hazard verdicts to automatically advance Zoho CRM Deals &amp; Google Workspace.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-4">
+          <div class="card card-accent reveal">
+            <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+            <div class="card-kicker">Stream 1 · Database &amp; Systems Architecture</div>
+            <h3>PostgreSQL Single Source of Truth (SSOT)</h3>
+            <p class="muted small">
+              Transitioned fragmented property records, AGOL workflow states, and CRM-linked entities into a normalised relational schema hosted on an Oracle Cloud Infrastructure VM and managed securely via DBeaver.
+            </p>
+            <ul class="check-list mt-2">
+              <li>Validated full AGOL sandbox chain: raw records → parser → geocoding → activity logs → manual review.</li>
+              <li>Drafted MVP ERD using link tables to preserve flexible many-to-many GIS property ↔ CRM relationships.</li>
+              <li>Authored SQL DDL (PK/FK constraints, strict typing) and deployed a read-only front-end portal for sponsor demos.</li>
+              <li>Modelled event-driven REST webhooks via Make.com &amp; Zapier bridging Esri, Zoho CRM V7 APIs, Sage, and PostgreSQL.</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent reveal reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+            <div class="card-kicker">Stream 2 · Spatial Analysis Automation</div>
+            <h3>ArcPy Hazard Typification &amp; Proximity Engine</h3>
+            <p class="muted small">
+              Replaced hours of manual visual map review with a repeatable Python/ArcPy pipeline evaluating physical house-moving corridors across British Columbia.
+            </p>
+            <ul class="check-list mt-2">
+              <li>Preprocessed 336,000+ node-segmented Digital Road Atlas (DRA) features across four coastal operational zones.</li>
+              <li>Enforced BC Albers (EPSG:3005) projection and stripped nulls to prevent metric distortion and speed execution.</li>
+              <li>Automated coded-value domain creation (<code>HazardTypes</code>) and multi-rule NLP/regex classification with Edit Sessions.</li>
+              <li>Executed <code>arcpy.analysis.Near</code> &amp; <code>SpatialJoin</code> and solved disconnected street-name false positives via topology.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive ArcPy Hazard Classifier Simulator -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Interactive Code Demonstration (Appendix C Port)</span>
+          <h2>Live ArcPy Hazard Typification Simulator</h2>
+          <p class="lede">
+            Test the exact classification rules written in our Appendix C ArcPy script (<code>categorise_hazards</code>) right in your browser. Enter a raw field description and optional wire clearance height to see how unstructured notes map onto Renewal Development's 35 coded geodatabase domains.
+          </p>
+        </div>
+
+        <div class="split reveal">
+          <div class="card stack">
+            <div class="field">
+              <label for="haz-desc">Raw Field Hazard Description (<code>Description</code>)</label>
+              <input id="haz-desc" class="input" type="text" value="Low hanging overhead cable near intersection — measure clearance" placeholder="e.g., SkyTrain guideway, Telus fiber line, narrow road width..." />
+            </div>
+
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="haz-ft">Wire Height — Feet (<code>Height_ft</code>, optional)</label>
+                <input id="haz-ft" class="input" type="number" step="0.5" min="0" max="100" value="14" placeholder="e.g., 14" />
+              </div>
+              <div class="field">
+                <label for="haz-in">Wire Height — Inches (<code>Height_in</code>, optional)</label>
+                <input id="haz-in" class="input" type="number" step="1" min="0" max="11" value="6" placeholder="e.g., 6" />
+              </div>
+            </div>
+
+            <div>
+              <div class="xsmall mono faint mb-1">TRY SAMPLE FIELD OBSERVATIONS:</div>
+              <div class="pills" id="haz-presets">
+                <button type="button" class="pill" data-desc="Low hanging overhead cable near intersection" data-ft="14" data-in="6">Low Cable (14'6")</button>
+                <button type="button" class="pill" data-desc="Overhead wire crossing arterial corridor" data-ft="24" data-in="0">Mid Wire (24')</button>
+                <button type="button" class="pill" data-desc="Telus fiber optic line across residential lane" data-ft="" data-in="">Telus Fiber</button>
+                <button type="button" class="pill" data-desc="Expo Line SkyTrain guideway clearance constraint" data-ft="" data-in="">SkyTrain</button>
+                <button type="button" class="pill" data-desc="Large cedar branch overhanging travel lane, needs trim" data-ft="" data-in="">Tree Overhang</button>
+                <button type="button" class="pill" data-desc="Traffic island chokepoint reducing turning width" data-ft="" data-in="">Chokepoint</button>
+                <button type="button" class="pill" data-desc="Concrete center median barrier along Kingsway" data-ft="" data-in="">Center Median</button>
+                <button type="button" class="pill" data-desc="Bridge load & clearance check 19.5 ft max height" data-ft="" data-in="">Bridge</button>
+                <button type="button" class="pill" data-desc="Max road lane width 11 ft near curb" data-ft="" data-in="">Max Rd Width</button>
+              </div>
+            </div>
+
+            <div class="sim-output" id="sim-result">
+              <div class="flex items-center justify-between flex-wrap gap-sm">
+                <div>
+                  <div class="xsmall mono faint">ASSIGNED CODED DOMAIN (<code>Hazard_Type_Corrected</code>)</div>
+                  <div class="sim-domain" id="sim-domain-val">Wire_Low</div>
+                </div>
+                <span class="tag sev-crit" id="sim-severity-badge">Critical Blocker</span>
+              </div>
+              <p class="small muted mt-2 mb-0" id="sim-rule-text">Matched rule trace appears here.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <h3 class="mb-0">35 Coded Geodatabase Domains</h3>
+              <span class="badge"><code>HazardTypes</code></span>
+            </div>
+            <p class="xsmall muted">The highlighted badge below updates live as you type or test presets.</p>
+            <div class="flex flex-wrap gap-xs mt-2" id="domain-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Problem-Solving Deep Dives (Section 3.10) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Section 3.10 · Engineering Deep Dives</span>
+          <h2>Key Technical Challenges Solved in the Final Reporting Period</h2>
+          <p class="lede">
+            Real-world provincial datasets and abstract database schemas rarely behave like classroom labs. Here are two major engineering problems diagnosed and resolved in May 2026.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Problem 1 -->
+          <article class="card reveal">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="tag tag-accent"><i class="fa-solid fa-check-circle"></i> Resolved · MVP Prototype</span>
+              <span class="card-meta">May 1 – May 10, 2026</span>
+            </div>
+            <h3>Turning the MVP Database into a Usable Database-Backed Prototype</h3>
+            <p class="small muted">
+              <strong>Challenge:</strong> The PostgreSQL schema existed primarily as architectural ERD documentation and backend SQL tables. Stakeholders needed a safe, visual proof-of-concept demonstrating relational linkages without implying a full production application.
+            </p>
+            <ol class="small muted mt-2" style="padding-left:1.2rem; display:grid; gap:0.45rem;">
+              <li>Verified Oracle Cloud Infrastructure VM networking, firewall rules, and remote PostgreSQL connectivity via DBeaver.</li>
+              <li>Loaded parsed property records and simulated Zoho CRM entities into normalised MVP tables using SQL <code>INSERT</code> scripts.</li>
+              <li>Connected the live PostgreSQL instance to a lightweight front-end dashboard environment to render joined relational records.</li>
+              <li>Locked the portal into a strict <strong>read-only view</strong> so sponsors could inspect relational integrity without risk of accidental mutation.</li>
+            </ol>
+          </article>
+
+          <!-- Problem 2 -->
+          <article class="card reveal reveal-delay-1">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="tag tag-accent"><i class="fa-solid fa-check-circle"></i> Resolved · Topology Fix</span>
+              <span class="card-meta">May 12 – May 16, 2026</span>
+            </div>
+            <h3>Eliminating False Positive Hazard Tagging on Disconnected Road Segments</h3>
+            <p class="small muted">
+              <strong>Challenge:</strong> Node-segmented Digital Road Atlas (DRA) features were initially joined to hazards by matching street names. A single hazard on <em>"Main St"</em> in one municipality erroneously flagged completely safe segments of <em>"Main St"</em> kilometres away.
+            </p>
+            <div class="topo-compare mt-2">
+              <div class="topo-svg-box">
+                <div class="xsmall mono" style="color:#fb923c; margin-bottom:0.4rem;">BEFORE · Attribute Name Join</div>
+                <svg viewBox="0 0 260 88" width="100%" aria-label="False positive diagram">
+                  <line x1="12" y1="44" x2="96" y2="44" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="154" y1="44" x2="248" y2="44" stroke="#f97316" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round"/>
+                  <circle cx="52" cy="44" r="10" fill="rgba(249,115,22,0.28)" stroke="#fb923c" stroke-width="2"/>
+                  <text x="52" y="48" text-anchor="middle" font-size="10" fill="#fff" font-family="monospace">!</text>
+                  <text x="54" y="22" text-anchor="middle" font-size="9.5" fill="#fed7aa" font-family="monospace">Main St (Hazard)</text>
+                  <text x="125" y="48" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="monospace">…5 km gap…</text>
+                  <text x="200" y="22" text-anchor="middle" font-size="9.5" fill="#fb923c" font-family="monospace">Main St (FALSE +)</text>
+                  <text x="200" y="72" text-anchor="middle" font-size="8.5" fill="#fca5a5" font-family="sans-serif">Wrongly flagged by name match</text>
+                </svg>
+              </div>
+              <div class="topo-svg-box">
+                <div class="xsmall mono" style="color:#4ade80; margin-bottom:0.4rem;">AFTER · Continuous Serial-Connection</div>
+                <svg viewBox="0 0 260 88" width="100%" aria-label="Topological serial connection fix">
+                  <line x1="12" y1="44" x2="96" y2="44" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="154" y1="44" x2="248" y2="44" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="52" cy="44" r="10" fill="rgba(249,115,22,0.28)" stroke="#fb923c" stroke-width="2"/>
+                  <circle cx="12" cy="44" r="3" fill="#fff"/><circle cx="96" cy="44" r="3" fill="#fff"/>
+                  <circle cx="154" cy="44" r="3" fill="#2dd4bf"/><circle cx="248" cy="44" r="3" fill="#2dd4bf"/>
+                  <text x="52" y="48" text-anchor="middle" font-size="10" fill="#fff" font-family="monospace">!</text>
+                  <text x="54" y="22" text-anchor="middle" font-size="9.5" fill="#fed7aa" font-family="monospace">Connected Network</text>
+                  <text x="125" y="48" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="monospace">Disconnected</text>
+                  <text x="200" y="22" text-anchor="middle" font-size="9.5" fill="#5eead4" font-family="monospace">Main St (SAFE ✓)</text>
+                  <text x="200" y="72" text-anchor="middle" font-size="8.5" fill="#99f6e4" font-family="sans-serif">Strict geometric continuity required</text>
+                </svg>
+              </div>
+            </div>
+            <p class="xsmall muted mt-2 mb-0">
+              <strong>Resolution:</strong> Designed a strict topological <em>continuous serial-connection rule</em> — segments sharing a street name receive a hazard tag only if topologically connected in a continuous geometric network to the segment intersecting the hazard boundary.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Structured Final Report Reader -->
+    <section class="section section-alt" id="full-report">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Complete Publication Content</span>
+          <h2>Full Final Report Overview &amp; Technical Documentation</h2>
+          <p class="lede">
+            Browse every chapter of our 23-page BCIT GIST 8125 Final Report cleanly formatted for the web, or open the original formatted PDF below.
+          </p>
+        </div>
+
+        <div class="report-layout">
+          <aside class="report-toc card card-flat">
+            <div class="xsmall mono text-accent mb-1" style="font-weight:700;">TABLE OF CONTENTS</div>
+            <a href="#sec-abstract">Abstract</a>
+            <a href="#sec-intro">1. Introduction</a>
+            <a href="#sec-mgmt">2. Management &amp; Setup</a>
+            <a href="#sec-tech">3. Technical Execution</a>
+            <a href="#sec-assessment">4. Assessment &amp; Reflection</a>
+            <a href="#sec-conclusion">5. Conclusion</a>
+            <a href="#sec-refs">6. References &amp; Appendices</a>
+            <a href="#appendix-c">Appendix C · ArcPy Script</a>
+            <a href="#pdf-viewer">Original PDF Viewer</a>
+          </aside>
+
+          <div class="stack-lg">
+            <!-- Abstract -->
+            <article class="card" id="sec-abstract">
+              <div class="card-kicker">Front Matter · Page ii</div>
+              <h3>Abstract</h3>
+              <div class="prose">
+                <p>
+                  This practicum was completed in collaboration with <strong>Renewal Development</strong>, an organisation focused on rescuing and repurposing single-family homes. The project was designed to improve the operational information system supporting this circular-economy business model by establishing a centralised database architecture and automating spatial hazard analyses.
+                </p>
+                <p>
+                  Work was divided into two complementary streams. The <strong>database architecture stream</strong> focused on transitioning workflow states, property records, and CRM-linked data from an ArcGIS Online (AGOL) sandbox into a PostgreSQL-based Single Source of Truth (SSOT). The <strong>spatial analysis stream</strong> focused on the automated extraction, typification, and proximity calculation of hazard layers using node-segmented infrastructure from DataBC.
+                </p>
+                <p>
+                  By completion, the team validated the AGOL workflow logic, designed a Minimum Viable Product (MVP) Entity Relationship Diagram (ERD), deployed an initial PostgreSQL schema on Oracle Cloud, developed ArcPy scripting tools for actionable route intelligence, and mapped third-party integration tools (Make.com &amp; Zapier) bridging GIS environments with Zoho CRM.
+                </p>
+              </div>
+            </article>
+
+            <!-- 1. Introduction -->
+            <article class="card" id="sec-intro">
+              <div class="card-kicker">Section 1 · Page 1</div>
+              <h3>1. Introduction</h3>
+              <div class="prose">
+                <p>
+                  Renewal Development relocates and modernises single-family homes that would otherwise face demolition. Scaling these circular-economy housing operations requires robust operational data management and precise spatial awareness across municipal boundaries — including road conditions, overhead clearance heights, and network topology.
+                </p>
+                <p>
+                  To replace fragmented datasets and standalone cloud tools, the project tackled two interconnected avenues: moving toward a unified PostgreSQL-backed relational database supporting AGOL workflows and CRM records simultaneously, and building automated Python/ArcPy GIS pipelines to evaluate road segment proximity against known environmental and infrastructure hazards.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2. Management & Technical Setup -->
+            <article class="card" id="sec-mgmt">
+              <div class="card-kicker">Section 2 · Pages 2–4</div>
+              <h3>2. Management, Organisation &amp; Technical Environment</h3>
+              <div class="prose">
+                <p>
+                  Completed through BCIT's Geographic Information Systems programme by practicum team members <strong>Esha Karim</strong> and <strong>Bob Zhang</strong> (with broader project context including Ethan Lo), supervised by BCIT faculty instructor <strong>Josh Macdougall</strong> and Renewal Development GIS team lead <strong>Fred Guilbault</strong> (with early sponsor context from Justin Liu). The team adopted an agile, iterative rotational model with weekly sponsor reviews, progress reports, and timesheet tracking across 18 weeks.
+                </p>
+              </div>
+              <div class="grid grid-2 mt-2">
+                <div class="card card-sunken">
+                  <h4>Primary Data Sources</h4>
+                  <ul class="check-list mt-1">
+                    <li><code>Master_Home</code> operational property dataset</li>
+                    <li>Zoho CRM business &amp; deal records</li>
+                    <li>Esri Survey123 field input schemas</li>
+                    <li>DataBC Digital Road Atlas (DRA, 336k+ segments) &amp; provincial hazard layers</li>
+                  </ul>
+                </div>
+                <div class="card card-sunken">
+                  <h4>Software, Cloud &amp; Standards</h4>
+                  <ul class="check-list mt-1">
+                    <li>ArcGIS Pro 3.5.3, ArcGIS Online, Python 3.14 &amp; ArcPy (VS Code 1.108)</li>
+                    <li>PostgreSQL 16 (PostGIS-ready) on Oracle Cloud Infrastructure + DBeaver</li>
+                    <li>Make.com &amp; Zapier REST API / Webhook automation blueprints</li>
+                    <li>Strict BC Albers projection (<code>EPSG:3005</code>) for metric calculations</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Technical Execution -->
+            <article class="card" id="sec-tech">
+              <div class="card-kicker">Section 3 · Pages 5–11</div>
+              <h3>3. Technical Execution (Stages 3.1 – 3.11)</h3>
+              <div class="stack-sm mt-2">
+                <details class="acc" open>
+                  <summary>3.2 – 3.3 Sandbox Reconstruction, AGOL Workflow Validation &amp; Address Standardisation</summary>
+                  <div class="acc-body prose small pt-2">
+                    <p>To uphold strict data governance and protect live operations, the team reconstructed <code>Master_Home</code> inside a BCIT ArcGIS Online sandbox, resolving field data type mismatches and hosted layer relationships. A notebook-based address parser then classified irregular CRM/Survey123 strings into clean structured components and ran geocoding pilot tests — proving locational data quality prior to relational database construction.</p>
+                  </div>
+                </details>
+                <details class="acc">
+                  <summary>3.4 – 3.5 Spatial Infrastructure Preprocessing, Hazard Typification &amp; Proximity Analysis</summary>
+                  <div class="acc-body prose small pt-2">
+                    <p>Because DataBC's Digital Road Atlas splits segments at every intersection and attribute change (336,000+ features), the team resolved topological anomalies, defined a unified operational study area (Metro Vancouver, Squamish, Vancouver Island, Sunshine Coast), reprojected all layers to <code>EPSG:3005</code>, and aggressively stripped nulls. Custom ArcPy scripts then applied dictionary/regex typification into Renewal Development's 35-class hazard schema before running <code>arcpy.analysis.Near</code> and <code>arcpy.analysis.SpatialJoin</code> to generate programmatic route intelligence.</p>
+                  </div>
+                </details>
+                <details class="acc">
+                  <summary>3.6 API Integrations &amp; Third-Party Linkers (Make.com / Zapier / Zoho CRM)</summary>
+                  <div class="acc-body prose small pt-2">
+                    <p>To dismantle technological silos between GIS and frontline operations, scenario-based Make.com workflows were drafted to listen for REST Webhook JSON payloads. When an automated ArcPy run updates a property's hazard status to <em>"Clear"</em>, a JSON payload triggers Make.com to automatically advance the corresponding Deal phase in Zoho CRM and sync contact records with Google Workspace — with integration pathways also assessed for Sage accounting and PostgreSQL.</p>
+                  </div>
+                </details>
+                <details class="acc">
+                  <summary>3.7 – 3.8 Centralised PostgreSQL Architecture, Oracle Cloud VM &amp; Read-Only Dashboard</summary>
+                  <div class="acc-body prose small pt-2">
+                    <p>PostgreSQL was selected as the open-source, PostGIS-compatible SSOT coordination layer. The team designed a normalised MVP ERD using link tables for flexible many-to-many GIS ↔ CRM relationships, provisioned a secured Oracle Cloud VM with firewall rules and DBeaver access, executed SQL DDL scripts with PK/FK constraints, loaded standardised records, and delivered a lightweight read-only portal verifying relational integrity.</p>
+                  </div>
+                </details>
+                <details class="acc">
+                  <summary>3.9 BCIT Skills Applied &amp; New Enterprise Competencies Gained</summary>
+                  <div class="acc-body prose small pt-2">
+                    <p>Synthesised core BCIT skills in spatial analysis, geodatabase management, topology rules, Python/ArcPy scripting, and relational SQL normalisation — while expanding far beyond classroom coursework into raw provincial data wrangling, Oracle Cloud VM/firewall administration, JSON webhook payloads, and CRM/GIS enterprise systems integration.</p>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- 4 & 5. Assessment & Conclusion -->
+            <article class="card" id="sec-assessment">
+              <div class="card-kicker">Sections 4 &amp; 5 · Pages 12–14</div>
+              <h3>4. Assessment &amp; 5. Conclusion</h3>
+              <div class="prose">
+                <p>
+                  A central paradigm shift from this practicum was recognising that in commercial enterprises, GIS rarely operates as a standalone core product — its greatest strategic value lies in decision support seamlessly integrated with relational databases, CRMs, and automated pipelines. Translating complex technical bottlenecks (topological false positives, database normalisation trade-offs) into clear business impacts for non-GIS stakeholders strengthened both technical architecture and executive communication skills.
+                </p>
+                <p id="sec-conclusion">
+                  Ultimately, the practicum delivered a cohesive dual-stream foundation: a validated AGOL workflow paired with a cloud-hosted PostgreSQL MVP portal, repeatable ArcPy hazard typification and proximity scripts replacing manual map inspection, and a concrete Make.com webhook blueprint turning static cartography into dynamic, automated location intelligence for sustainable housing reuse.
+                </p>
+              </div>
+            </article>
+
+            <!-- 6. References & Appendices A/B -->
+            <article class="card" id="sec-refs">
+              <div class="card-kicker">Section 6 &amp; Appendices A–B · Pages 15–17</div>
+              <h3>6. References, Industry Sponsor &amp; Time Accounting</h3>
+              <div class="grid grid-2 mt-2">
+                <div class="card card-sunken">
+                  <h4>Appendix A · Industry Sponsor</h4>
+                  <dl class="kv mt-1">
+                    <dt>Sponsor</dt><dd><strong>Renewal Development</strong></dd>
+                    <dt>GIS Lead</dt><dd>Fred Guilbault</dd>
+                    <dt>Address</dt><dd>203-165 W 4th Avenue, Vancouver, BC V5Y 1G4</dd>
+                    <dt>Website</dt><dd>Circular-economy home rescue &amp; relocation</dd>
+                  </dl>
+                  <h4 class="mt-3">Appendix B · Time Accounting</h4>
+                  <p class="small muted mb-0">
+                    Sustained effort across an <strong>18-week period</strong> totalling <strong>532+ combined team hours</strong> logged (340+ core stream hours reported in technical summary), uploaded to BCIT Learning Hub.
+                  </p>
+                </div>
+                <div class="card card-sunken">
+                  <h4>Key Technical References</h4>
+                  <ul class="small muted" style="padding-left:1.1rem; display:grid; gap:0.35rem; margin:0.5rem 0 0;">
+                    <li><a href="https://www.esri.com/en-us/arcgis/products/arcgis-python-libraries/libraries/arcpy" target="_blank" rel="noopener">Esri — ArcPy Python Library Documentation ↗</a></li>
+                    <li><a href="https://www2.gov.bc.ca/gov/content/data/geographic-data-services/topographic-data/roads" target="_blank" rel="noopener">BC Ministry of Forests — Digital Road Atlas (DRA) ↗</a></li>
+                    <li><a href="https://www.postgresql.org/docs/16/index.html" target="_blank" rel="noopener">PostgreSQL 16.14 Documentation ↗</a></li>
+                    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm" target="_blank" rel="noopener">Oracle Cloud Infrastructure Compute Docs ↗</a></li>
+                    <li><a href="https://doc.arcgis.com/en/arcgis-online/get-started/what-is-agol.htm" target="_blank" rel="noopener">ArcGIS Online Documentation ↗</a></li>
+                    <li><a href="https://www.make.com/en" target="_blank" rel="noopener">Make.com Workflow Automation ↗</a> &amp; <a href="https://www.zoho.com/crm/developer/docs/api/v7/" target="_blank" rel="noopener">Zoho CRM V7 APIs ↗</a></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appendix C Code Block -->
+    <section class="section" id="appendix-c">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Appendix C · Pages 18–20</span>
+          <h2>ArcPy Script: Automated Hazard Typification</h2>
+          <p class="lede">
+            Full Python / <code>arcpy</code> implementation creating the <code>HazardTypes</code> coded-value domain, initialising a version-safe geodatabase edit session, parsing raw field descriptions &amp; wire heights, and committing updates safely with rollback protection.
+          </p>
+        </div>
+
+        <div class="code-block reveal">
+          <div class="code-block-head">
+            <div class="flex items-center">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span>categorise_hazards.py — ArcPy Automated Hazard Typification (GIST 8125 Appendix C)</span>
+            </div>
+            <button type="button" class="code-copy" id="copy-appendix-btn">
+              <i class="fa-regular fa-copy"></i> Copy Python Script
+            </button>
+          </div>
+          <pre><code id="appendix-c-code">import arcpy, re
+
+def categorise_hazards(input_fc, output_fc):
+    print(f'Exporting {input_fc} to {output_fc}...')
+    arcpy.management.CopyFeatures(input_fc, output_fc)
+
+    domain_name = 'HazardTypes'
+    domains = {
+        'Barrier_Center': 'Barrier_Center', 'Barrier_Side': 'Barrier_Side',
+        'Bollard': 'Bollard', 'Bridge': 'Bridge', 'Chokepoint': 'Chokepoint',
+        'Gate': 'Gate', 'Guy_Wire': 'Guy_Wire', 'Low_Volt_Wire': 'Low_Volt_Wire',
+        'Max_Rd_Width': 'Max_Rd_Width', 'Max_Width': 'Max_Width',
+        'Max_Measure': 'Max_Measure', 'Max_Height': 'Max_Height',
+        'Other': 'Other', 'Overpass': 'Overpass', 'Power_Line': 'Power_Line',
+        'Power_Pole': 'Power_Pole', 'Railing': 'Railing', 'Roundabout': 'Roundabout',
+        'Skytrain': 'Skytrain', 'Sound_Barrier': 'Sound_Barrier',
+        'Street_Light': 'Street_Light', 'Telecom_Bell': 'Telecom_Bell',
+        'Telecom_Telus': 'Telecom_Telus', 'Telecom': 'Telecom', 'Trolley': 'Trolley',
+        'Traffic_Light': 'Traffic_Light', 'Tree_Overhang': 'Tree_Overhang',
+        'Tree_NoOverhang': 'Tree_NoOverhang', 'Tunnel': 'Tunnel', 'Wall': 'Wall',
+        'Wire_Low': 'Wire_Low', 'Wire_Mid': 'Wire_Mid', 'Wire_High': 'Wire_High',
+        'Wire': 'Wire', 'Fence': 'Fence'
+    }
+
+    gdb = arcpy.env.workspace
+    existing_domains = [d.name for d in arcpy.da.ListDomains(gdb)]
+    if domain_name not in existing_domains:
+        arcpy.management.CreateDomain(gdb, domain_name, 'Hazard Classifications', 'TEXT', 'CODED')
+        for code, desc_val in domains.items():
+            arcpy.management.AddCodedValueToDomain(gdb, domain_name, code, desc_val)
+
+    field_name = 'Hazard_Type_Corrected'
+    existing_field_names = [f.name for f in arcpy.ListFields(output_fc)]
+    if field_name not in existing_field_names:
+        arcpy.management.AddField(output_fc, field_name, 'TEXT', field_length=50, field_domain=domain_name)
+    else:
+        arcpy.management.AssignDomainToField(output_fc, field_name, domain_name)
+
+    has_orig_hazard = 'Hazard_Type' in existing_field_names
+    has_h_ft = 'Height_ft' in existing_field_names
+    has_h_in = 'Height_in' in existing_field_names
+    fields = ['Description', field_name]
+    if has_orig_hazard: fields.append('Hazard_Type')
+    if has_h_ft: fields.append('Height_ft')
+    if has_h_in: fields.append('Height_in')
+
+    update_count = 0
+
+    # =========================================================
+    # EDIT SESSION INITIALISATION
+    # =========================================================
+    desc = arcpy.Describe(output_fc)
+    workspace = desc.path
+    if arcpy.Describe(workspace).dataType == "FeatureDataset":
+        workspace = arcpy.Describe(workspace).path
+
+    edit = arcpy.da.Editor(workspace)
+    edit.startEditing(False, True)
+    edit.startOperation()
+
+    try:
+        with arcpy.da.UpdateCursor(output_fc, fields) as cursor:
+            for row in cursor:
+                row_dict = dict(zip(fields, row))
+                if has_orig_hazard and row_dict.get('Hazard_Type') and str(row_dict.get('Hazard_Type')).strip() in domains.keys():
+                    row_dict[field_name] = str(row_dict.get('Hazard_Type')).strip()
+                    cursor.updateRow([row_dict[f] for f in fields])
+                    continue
+
+                desc_text = str(row_dict.get('Description')).lower() if row_dict.get('Description') else ''
+                assigned_type = 'Other'
+
+                if desc_text and desc_text.strip() != 'nan':
+                    if 'skytrain' in desc_text or 'skybridge' in desc_text: assigned_type = 'Skytrain'
+                    elif 'tunnel' in desc_text: assigned_type = 'Tunnel'
+                    elif 'overpass' in desc_text: assigned_type = 'Overpass'
+                    elif 'bridge' in desc_text: assigned_type = 'Bridge'
+                    elif 'roundabout' in desc_text or 'rotary' in desc_text: assigned_type = 'Roundabout'
+                    elif 'sound barrier' in desc_text: assigned_type = 'Sound_Barrier'
+                    elif 'chokepoint' in desc_text or 'traffic island' in desc_text: assigned_type = 'Chokepoint'
+                    elif 'light' in desc_text or 'lamp' in desc_text:
+                        assigned_type = 'Traffic_Light' if 'traffic' in desc_text or 'signal' in desc_text else 'Street_Light'
+                    elif 'trolley' in desc_text: assigned_type = 'Trolley'
+                    elif re.search(r'\bgate\b', desc_text): assigned_type = 'Gate'
+                    elif any(pl in desc_text for pl in ['power line', 'high tension', 'high voltage']): assigned_type = 'Power_Line'
+                    elif 'bollard' in desc_text or 'pylon' in desc_text: assigned_type = 'Bollard'
+                    elif 'tree' in desc_text or 'vegetation' in desc_text:
+                        assigned_type = 'Tree_Overhang' if any(t in desc_text for t in ['trim', 'overhang', 'branch']) else 'Tree_NoOverhang'
+                    elif 'telecom' in desc_text or 'fiber' in desc_text:
+                        if 'bell' in desc_text: assigned_type = 'Telecom_Bell'
+                        elif 'telus' in desc_text: assigned_type = 'Telecom_Telus'
+                        else: assigned_type = 'Telecom'
+                    elif 'guy wire' in desc_text or 'guide wire' in desc_text: assigned_type = 'Guy_Wire'
+                    elif 'low volt' in desc_text: assigned_type = 'Low_Volt_Wire'
+                    elif 'wire' in desc_text or 'cable' in desc_text:
+                        assigned_type = 'Wire'
+                        if has_h_ft and row_dict.get('Height_ft'):
+                            try:
+                                th = float(row_dict.get('Height_ft'))
+                                if has_h_in and row_dict.get('Height_in'): th += (float(row_dict.get('Height_in')) / 12.0)
+                                if th &lt;= 15: assigned_type = 'Wire_Low'
+                                elif 15 &lt; th &lt;= 30: assigned_type = 'Wire_Mid'
+                                else: assigned_type = 'Wire_High'
+                            except: pass
+                    elif 'pole' in desc_text: assigned_type = 'Power_Pole'
+                    elif 'k rail' in desc_text: assigned_type = 'Railing'
+                    elif 'fence' in desc_text: assigned_type = 'Fence'
+                    elif 'wall' in desc_text and 'barrier' not in desc_text: assigned_type = 'Wall'
+                    elif 'barrier' in desc_text or 'median' in desc_text:
+                        assigned_type = 'Barrier_Center' if 'center' in desc_text or 'median' in desc_text else 'Barrier_Side'
+                    elif any(w in desc_text for w in ['width', 'curb', 'clearance']):
+                        assigned_type = 'Max_Rd_Width' if 'road' in desc_text or 'lane' in desc_text else 'Max_Width'
+                    elif re.search(r'(\d+\.?\d*\s*(ft|m|feet|meters|inch|in\b))', desc_text):
+                        assigned_type = 'Max_Height' if 'height' in desc_text else 'Max_Measure'
+
+                row_dict[field_name] = assigned_type
+                cursor.updateRow([row_dict[f] for f in fields])
+                update_count += 1
+
+        edit.stopOperation()
+        edit.stopEditing(True)
+    except Exception as e:
+        if edit.isEditing:
+            edit.abortOperation()
+            edit.stopEditing(False)
+        raise e
+
+    print(f'Successfully categorised {update_count} records in {output_fc}.')
+
+categorise_hazards(dimensioned_hazards, categorised_hazards)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original PDF Viewer -->
+    <section class="section section-alt" id="pdf-viewer">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap mb-3">
+          <div>
+            <span class="eyebrow">Original Document</span>
+            <h2 class="mt-1 mb-0">Embedded Final Report PDF</h2>
+          </div>
+          <div class="flex flex-wrap gap-sm">
+            <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener" class="btn">
+              <i class="fa-solid fa-up-right-from-square"></i> Open in New Tab
+            </a>
+            <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="btn btn-primary">
+              <i class="fa-solid fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+        <object data="docs/GIST8125_Final_Report_Renewal_Development.pdf" type="application/pdf" class="pdf-embed">
+          <div class="card text-center">
+            <p class="muted">Inline PDF preview is not supported in this browser.</p>
+            <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="btn btn-primary">
+              <i class="fa-solid fa-file-pdf"></i> Download GIST 8125 Final Report PDF
+            </a>
+          </div>
+        </object>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/gis-data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const descEl = document.getElementById("haz-desc");
+      const ftEl = document.getElementById("haz-ft");
+      const inEl = document.getElementById("haz-in");
+      const domainVal = document.getElementById("sim-domain-val");
+      const sevBadge = document.getElementById("sim-severity-badge");
+      const ruleText = document.getElementById("sim-rule-text");
+      const domainGrid = document.getElementById("domain-grid");
+
+      // Render 35 coded domain chips
+      domainGrid.innerHTML = window.EK_DATA.HAZARD_DOMAINS.map(
+        (d) => `<span class="domain-chip" data-domain="${d}">${d}</span>`
+      ).join("");
+
+      function runSim() {
+        const res = window.EK_DATA.classifyHazard(descEl.value, ftEl.value, inEl.value, "");
+        domainVal.textContent = res.domain;
+        ruleText.innerHTML = `<strong>Rule trace:</strong> ${window.EK.escapeHtml(res.rule)}`;
+        sevBadge.textContent = res.severity;
+        sevBadge.className = "tag " + (res.severity === "Critical Blocker" ? "sev-crit" : res.severity === "Operational Review" ? "sev-mod" : "sev-std");
+        domainGrid.querySelectorAll(".domain-chip").forEach((c) => {
+          c.classList.toggle("is-hit", c.dataset.domain === res.domain);
+        });
+      }
+
+      [descEl, ftEl, inEl].forEach((el) => el.addEventListener("input", runSim));
+      document.querySelectorAll("#haz-presets .pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#haz-presets .pill").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          descEl.value = btn.dataset.desc;
+          ftEl.value = btn.dataset.ft;
+          inEl.value = btn.dataset.in;
+          runSim();
+        });
+      });
+      runSim();
+
+      // Copy Appendix C code
+      document.getElementById("copy-appendix-btn").addEventListener("click", () => {
+        window.EK.copyText(document.getElementById("appendix-c-code").textContent, "Copied Appendix C ArcPy script");
+      });
+    });
+  </script>
+</body>
+</html>

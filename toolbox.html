@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom ArcGIS Pro Toolbox (.atbx) | Esha Karim</title>
+  <meta name="description" content="Download ArcGIS_Script_Tools.atbx — custom ArcGIS Pro toolbox containing five Python (arcpy) script tools built by Esha Karim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-page="toolbox">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero page-hero">
+      <canvas class="topo-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>ArcGIS Pro Toolbox</span>
+        </nav>
+        <div class="eyebrow">Open-Source Geoprocessing Utilities · Python 3 &amp; ArcPy</div>
+        <h1 class="glow-title mt-1">Custom ArcGIS Pro Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)</h1>
+        <p class="lede mt-2">
+          A self-contained ArcGIS Pro toolbox hosting five production-ready Python (<code>arcpy</code>) script tools for enterprise attribute auditing, spatial subset extraction, Overpass Turbo OpenStreetMap downloading, multi-provider basemap loading, and automated <code>.pyt</code>-to-<code>.atbx</code> migration.
+        </p>
+
+        <div class="flex flex-wrap gap mt-3">
+          <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-light" id="dl-atbx-hero">
+            <i class="fa-solid fa-download"></i> Download ArcGIS_Script_Tools.atbx (34 KB)
+          </a>
+          <a href="capstone.html#appendix-c" class="btn btn-neon">
+            <i class="fa-solid fa-code"></i> Also See Capstone ArcPy Hazard Script
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide + Search -->
+    <section class="section">
+      <div class="container">
+        <div class="card card-accent mb-4 reveal">
+          <div class="card-kicker">Quick Start · ArcGIS Pro 3.x</div>
+          <h2 class="mt-1" style="font-size:1.55rem;">3-Step Installation in ArcGIS Pro</h2>
+          <div class="grid grid-3 mt-3">
+            <div>
+              <div class="mono xsmall text-accent" style="font-weight:700;">STEP 01 · DOWNLOAD</div>
+              <p class="small muted mt-1 mb-0">Save <code>ArcGIS_Script_Tools.atbx</code> into your ArcGIS Pro project directory.</p>
+            </div>
+            <div>
+              <div class="mono xsmall text-accent" style="font-weight:700;">STEP 02 · ADD TOOLBOX</div>
+              <p class="small muted mt-1 mb-0">Open the <strong>Catalog Pane</strong> → right-click <strong>Toolboxes</strong> → <strong>Add Toolbox</strong> and select the file.</p>
+            </div>
+            <div>
+              <div class="mono xsmall text-accent" style="font-weight:700;">STEP 03 · RUN OR CHAIN</div>
+              <p class="small muted mt-1 mb-0">Execute tools directly in the Geoprocessing pane, batch-run via Python, or wire into ModelBuilder.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap mb-3">
+          <div class="input-icon" style="flex:1; min-width:260px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="tool-filter" class="input" type="text" placeholder="Filter tools by keyword (e.g., Overpass, regex, CARTO, .pyt, AOI, extract)…" />
+          </div>
+          <div class="flex gap-sm">
+            <button type="button" class="btn btn-sm" id="expand-all-btn"><i class="fa-solid fa-angles-down"></i> Expand All</button>
+            <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-sm btn-primary"><i class="fa-solid fa-download"></i> Download .atbx</a>
+          </div>
+        </div>
+
+        <!-- 5 Tools -->
+        <div class="stack-lg" id="tools-list">
+          <!-- Tool 1 -->
+          <article class="card card-hover tool-card reveal" data-kw="searchandextract search report extract enterprise regex wildcard aoi coordinate system geodatabase">
+            <div class="flex flex-wrap items-start justify-between gap">
+              <div style="flex:1; min-width:260px;">
+                <div class="flex flex-wrap items-center gap-sm mb-1">
+                  <span class="badge">Tool 01</span>
+                  <span class="card-kicker">Enterprise Attribute Audit &amp; Extraction</span>
+                </div>
+                <h3>SearchAndExtract — <em>Search, Report, and Extract</em></h3>
+                <p class="small muted mb-0">
+                  Enterprise geoprocessing utility to identify, audit, and extract features matching complex text criteria across multiple feature classes, feature datasets, or entire geodatabase workspaces — with optional AOI boundary clipping, target CRS projection, wildcard field filters (<code>*NAME*</code>, <code>DESC</code>), and system-field exclusion.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy-tool="SearchAndExtract"><i class="fa-regular fa-copy"></i> Copy Snippet</button>
+            </div>
+            <details class="acc mt-3">
+              <summary>Parameters, Script Architecture &amp; Sample ArcPy Call</summary>
+              <div class="acc-body pt-2">
+                <div class="grid grid-2 small">
+                  <div>
+                    <strong>Core Parameters (<code>SearchAndExtract.tool</code>)</strong>
+                    <ul class="check-list mt-1">
+                      <li><code>in_data</code> — Multi-value Workspaces, Feature Classes, or Feature Datasets</li>
+                      <li><code>search_string</code> &amp; <code>search_mode</code> — Substring / Exact / Regex matching</li>
+                      <li><code>aoi_boundary</code> &amp; <code>out_coordinate_system</code> — Spatial clip &amp; CRS output</li>
+                      <li><code>field_filter</code> &amp; <code>skip_sys_fields</code> — Wildcard targeting &amp; metadata hygiene</li>
+                    </ul>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-block-head"><span>SearchAndExtract.py</span></div>
+                    <pre><code>import arcpy
+arcpy.ImportToolbox(r"ArcGIS_Script_Tools.atbx")
+# Multi-field enterprise search &amp; feature export
+clauses = [f"UPPER({arcpy.AddFieldDelimiters(in_fc, f)}) LIKE '%{kw.upper()}%'" for f in fields]
+arcpy.conversion.ExportFeatures(in_fc, out_fc, where_clause=" OR ".join(clauses))</code></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- Tool 2 -->
+          <article class="card card-hover tool-card reveal" data-kw="osmdownloader openstreetmap overpass turbo highway building amenity landuse natural geometry">
+            <div class="flex flex-wrap items-start justify-between gap">
+              <div style="flex:1; min-width:260px;">
+                <div class="flex flex-wrap items-center gap-sm mb-1">
+                  <span class="badge">Tool 02</span>
+                  <span class="card-kicker">OpenStreetMap Vector Ingestion</span>
+                </div>
+                <h3>OSMDownloader — <em>Overpass Turbo Spatial Downloader</em></h3>
+                <p class="small muted mb-0">
+                  Queries the Overpass Turbo API for live OpenStreetMap features within any user-defined map extent or AOI boundary, filtering by geometry type (<code>Point</code>, <code>Line</code>, <code>Polygon</code>) and OSM tag keys (<code>amenity</code>, <code>building</code>, <code>highway</code>, <code>landuse</code>, <code>natural</code>), and outputs clean geodatabase feature classes.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy-tool="OSMDownloader"><i class="fa-regular fa-copy"></i> Copy Snippet</button>
+            </div>
+            <details class="acc mt-3">
+              <summary>Parameters, Script Architecture &amp; Sample ArcPy Call</summary>
+              <div class="acc-body pt-2">
+                <div class="grid grid-2 small">
+                  <div>
+                    <strong>Core Parameters (<code>OSMDOwnloader.tool</code>)</strong>
+                    <ul class="check-list mt-1">
+                      <li><code>in_features</code> (<code>GPExtent</code>) — Study Area bounding extent</li>
+                      <li><code>geom_type</code> — Point, Line, or Polygon coded domain</li>
+                      <li><code>osm_tag</code> &amp; <code>osm_value</code> — Targeted OSM key/value extraction</li>
+                      <li><code>out_fc</code> — Target geodatabase feature class output</li>
+                    </ul>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-block-head"><span>OSMDownloader.py</span></div>
+                    <pre><code>import arcpy
+# Project study AOI to WGS84 for Overpass Turbo query, then project output to BC Albers
+aoi_wgs84 = arcpy.Describe(aoi_layer).extent.projectAs(arcpy.SpatialReference(4326))
+arcpy.management.Project(raw_osm_fc, out_gdb_fc, arcpy.SpatialReference(3005))</code></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- Tool 3 -->
+          <article class="card card-hover tool-card reveal" data-kw="basemaploader google satellite hybrid carto dark matter positron voyager basemap arcpy.mp">
+            <div class="flex flex-wrap items-start justify-between gap">
+              <div style="flex:1; min-width:260px;">
+                <div class="flex flex-wrap items-center gap-sm mb-1">
+                  <span class="badge">Tool 03</span>
+                  <span class="card-kicker">Map Project Automation · arcpy.mp</span>
+                </div>
+                <h3>BasemapLoader — <em>Multi-Provider Tile Basemap Loader</em></h3>
+                <p class="small muted mb-0">
+                  Automates loading curated third-party raster/vector basemaps — including <strong>Google Satellite Hybrid</strong>, <strong>Google Satellite Only</strong>, <strong>Google Standard Roadmap</strong>, <strong>Google Terrain</strong>, <strong>CARTO Voyager</strong>, <strong>CartoDB Dark Matter</strong>, and <strong>CartoDB Positron</strong> — straight into the active ArcGIS Pro map project.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy-tool="BasemapLoader"><i class="fa-regular fa-copy"></i> Copy Snippet</button>
+            </div>
+            <details class="acc mt-3">
+              <summary>Parameters, Script Architecture &amp; Sample ArcPy Call</summary>
+              <div class="acc-body pt-2">
+                <div class="grid grid-2 small">
+                  <div>
+                    <strong>Supported Providers (<code>BasemapLoader.tool</code>)</strong>
+                    <ul class="check-list mt-1">
+                      <li>Google Satellite Hybrid, Satellite Only, Roadmap, Streets &amp; Terrain</li>
+                      <li>CARTO Voyager (Raster &amp; Vector), CartoDB Dark Matter &amp; Positron Light</li>
+                      <li>Injects tile service layers cleanly via <code>arcpy.mp.ArcGISProject("CURRENT")</code></li>
+                    </ul>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-block-head"><span>BasemapLoader.py</span></div>
+                    <pre><code>import arcpy
+aprx = arcpy.mp.ArcGISProject("CURRENT")
+active_map = aprx.activeMap
+active_map.addDataFromPath(tile_service_url)
+active_map.spatialReference = arcpy.SpatialReference(3005)</code></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- Tool 4 -->
+          <article class="card card-hover tool-card reveal" data-kw="batchconvertpyttoatbx pyt atbx toolbox converter migration validator shim">
+            <div class="flex flex-wrap items-start justify-between gap">
+              <div style="flex:1; min-width:260px;">
+                <div class="flex flex-wrap items-center gap-sm mb-1">
+                  <span class="badge">Tool 04</span>
+                  <span class="card-kicker">Developer Tooling · Toolbox Packaging</span>
+                </div>
+                <h3>BatchConvertPytToAtbx — <em>PYT-to-Embedded-ATBX Converter</em></h3>
+                <p class="small muted mb-0">
+                  Extracts tools from a legacy Python Toolbox (<code>.pyt</code>), builds embedded script shims, maps parameter schemas and <code>ToolValidator</code> classes automatically, and registers everything directly into a portable modern ArcGIS Pro <code>.atbx</code> archive.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy-tool="BatchConvertPytToAtbx"><i class="fa-regular fa-copy"></i> Copy Snippet</button>
+            </div>
+            <details class="acc mt-3">
+              <summary>Parameters, Script Architecture &amp; Sample ArcPy Call</summary>
+              <div class="acc-body pt-2">
+                <div class="grid grid-2 small">
+                  <div>
+                    <strong>Core Parameters (<code>BatchConvertPytToAtbx.tool</code>)</strong>
+                    <ul class="check-list mt-1">
+                      <li><code>in_pyt</code> — Source Python Toolbox (<code>.pyt</code>)</li>
+                      <li><code>target_atbx</code> — Destination ArcGIS Pro Toolbox (<code>.atbx</code>)</li>
+                      <li><code>selected_tools</code> — Optional selective tool migration</li>
+                      <li><code>metadata_dir</code> &amp; <code>overwrite</code> — XML documentation &amp; safe replace flags</li>
+                    </ul>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-block-head"><span>BatchConvertPytToAtbx.py</span></div>
+                    <pre><code>import arcpy, os, glob
+# Batch convert .pyt toolboxes to embedded .atbx packages
+for pyt_path in glob.glob(os.path.join(in_workspace, "*.pyt")):
+    arcpy.AddMessage(f"Packaging {os.path.basename(pyt_path)} into embedded .atbx...")</code></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- Tool 5 -->
+          <article class="card card-hover tool-card reveal" data-kw="stringsearcher attribute regex cursor qa qc oid audit substring">
+            <div class="flex flex-wrap items-start justify-between gap">
+              <div style="flex:1; min-width:260px;">
+                <div class="flex flex-wrap items-center gap-sm mb-1">
+                  <span class="badge">Tool 05</span>
+                  <span class="card-kicker">Cursor-Based Attribute QA/QC</span>
+                </div>
+                <h3>StringSearcher — <em>Multi-Field Regex &amp; Substring Auditor</em></h3>
+                <p class="small muted mb-0">
+                  Lightweight, fast <code>arcpy.da.SearchCursor</code> utility scanning one or more text fields in any feature layer or standalone table for target substrings or regex patterns, logging exact ObjectIDs, matched field names, and summary counts straight into the Geoprocessing messages pane.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy-tool="StringSearcher"><i class="fa-regular fa-copy"></i> Copy Snippet</button>
+            </div>
+            <details class="acc mt-3">
+              <summary>Parameters, Script Architecture &amp; Sample ArcPy Call</summary>
+              <div class="acc-body pt-2">
+                <div class="grid grid-2 small">
+                  <div>
+                    <strong>Archived Scripts (<code>StringSearcher.tool</code>)</strong>
+                    <ul class="check-list mt-1">
+                      <li><code>tool.script.execute.py</code> — Cursor iteration &amp; regex audit reporting</li>
+                      <li><code>tool.script.validate.py</code> — Dynamic text-field discovery &amp; validation</li>
+                      <li>Ideal for pre-ETL attribute QA/QC and messy string diagnostics</li>
+                    </ul>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-block-head"><span>StringSearcher.py</span></div>
+                    <pre><code>import arcpy, re
+with arcpy.da.SearchCursor(in_dataset, ["OID@"] + search_fields) as cur:
+    for row in cur:
+        for idx, fld in enumerate(search_fields, 1):
+            if row[idx] and re.search(search_pattern, str(row[idx]), re.I):
+                arcpy.AddMessage(f"OID {row[0]} | {fld}: {row[idx]}")</code></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const snippets = {
+        SearchAndExtract: `import arcpy\n# SearchAndExtract: Multi-field query & feature export\nclauses = [f"UPPER({arcpy.AddFieldDelimiters(in_fc, f)}) LIKE '%{kw.upper()}%'" for f in fields]\narcpy.conversion.ExportFeatures(in_fc, out_fc, where_clause=" OR ".join(clauses))`,
+        OSMDownloader: `import arcpy\n# OSMDownloader: Extract Overpass Turbo features & project to BC Albers (EPSG:3005)\naoi_wgs84 = arcpy.Describe(aoi_layer).extent.projectAs(arcpy.SpatialReference(4326))\narcpy.management.Project(raw_osm_fc, out_gdb_fc, arcpy.SpatialReference(3005))`,
+        BasemapLoader: `import arcpy\n# BasemapLoader: Load tile basemap & set CRS in active ArcGIS Pro map\naprx = arcpy.mp.ArcGISProject("CURRENT")\nm = aprx.activeMap\nm.addDataFromPath(tile_service_url)\nm.spatialReference = arcpy.SpatialReference(3005)`,
+        BatchConvertPytToAtbx: `import arcpy, os, glob\n# BatchConvertPytToAtbx: Package .pyt Python toolboxes into embedded .atbx\nfor pyt_path in glob.glob(os.path.join(in_workspace, "*.pyt")):\n    arcpy.AddMessage(f"Packaging {os.path.basename(pyt_path)} into .atbx...")`,
+        StringSearcher: `import arcpy, re\n# StringSearcher: Multi-field regex/substring search via SearchCursor\nwith arcpy.da.SearchCursor(in_dataset, ["OID@"] + search_fields) as cur:\n    for row in cur:\n        for idx, fld in enumerate(search_fields, 1):\n            if row[idx] and re.search(search_pattern, str(row[idx]), re.I):\n                arcpy.AddMessage(f"OID {row[0]} | {fld}: {row[idx]}")`
+      };
+
+      document.querySelectorAll("[data-copy-tool]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.copyTool;
+          window.EK.copyText(snippets[k] || "", `Copied ${k} Python snippet`);
+        });
+      });
+
+      document.getElementById("tool-filter").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll(".tool-card").forEach((c) => {
+          const hay = (c.textContent + " " + (c.dataset.kw || "")).toLowerCase();
+          c.classList.toggle("hidden", !!q && !hay.includes(q));
+        });
+      });
+
+      let expanded = false;
+      const expandBtn = document.getElementById("expand-all-btn");
+      expandBtn.addEventListener("click", () => {
+        expanded = !expanded;
+        document.querySelectorAll("#tools-list details").forEach((d) => (d.open = expanded));
+        expandBtn.innerHTML = expanded ? `<i class="fa-solid fa-angles-up"></i> Collapse All` : `<i class="fa-solid fa-angles-down"></i> Expand All`;
+      });
+
+      document.getElementById("dl-atbx-hero").addEventListener("click", () => {
+        window.EK.showToast("Downloading ArcGIS_Script_Tools.atbx", "fa-download");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -4,1889 +4,459 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esha Karim | GIS, Data Analytics &amp; Business Intelligence Specialist</title>
-  <meta name="description" content="Academic and Professional Portfolio of Esha Karim (BTech GIS Candidate, MSc, MBA, BBA) — GIS, Data Analytics & Business Intelligence Specialist in British Columbia, Canada." />
+  <meta name="description" content="Academic &amp; Professional Portfolio, Résumé, BCIT GIST 8125 Final Report, Custom ArcGIS Pro Toolbox, and Interactive Web GIS Lab of Esha Karim (BTech GIS Candidate, MSc, MBA, BBA)." />
   <meta name="author" content="Esha Karim" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Source Serif 4, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="assets/css/main.css" />
   <style>
-    /* ==========================================================================
-       CALM, ACADEMIC COLOUR SYSTEM (NEITHER FLASHY NOR GLOOMY)
-       Light Mode: Warm paper (#F8F9FA) with muted teal/navy (#0F766E / #1E3A8A)
-       Dark Mode: Soft slate-charcoal (#181C23) with soft sage-teal (#2DD4BF)
-       ========================================================================== */
-    :root {
-      --bg-page: #F8F9FA;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --border-color: #E2E8F0;
-      --text-primary: #1E293B;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --accent: #0F766E;
-      --accent-navy: #1E3A8A;
-      --accent-hover: #115E59;
-      --accent-soft: #F0FDFA;
-      --accent-border: #CCFBF1;
-      --tag-bg: #F1F5F9;
-      --tag-text: #334155;
-    }
-
-    html.dark {
-      --bg-page: #181C23;
-      --bg-surface: #212630;
-      --bg-subtle: #282E3A;
-      --border-color: #2E3644;
-      --text-primary: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --accent: #2DD4BF;
-      --accent-navy: #93C5FD;
-      --accent-hover: #5EEAD4;
-      --accent-soft: rgba(45, 212, 191, 0.10);
-      --accent-border: rgba(45, 212, 191, 0.28);
-      --tag-bg: #282E3A;
-      --tag-text: #CBD5E1;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-    }
-
-    .subtle-box {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-    }
-
-    .accent-box {
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-    }
-
-    .text-accent {
-      color: var(--accent);
-    }
-
-    .skill-tag {
-      background-color: var(--tag-bg);
-      color: var(--tag-text);
-      border: 1px solid var(--border-color);
-    }
-
-    .btn-primary {
-      background-color: #0F766E;
-      color: #FFFFFF;
-      transition: background-color 0.15s ease;
-    }
-    html.dark .btn-primary {
-      background-color: #0D9488;
-      color: #F8FAFC;
-    }
-    .btn-primary:hover {
-      background-color: #115E59;
-    }
-    html.dark .btn-primary:hover {
-      background-color: #14B8A6;
-    }
-
-    .btn-outline {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .btn-outline:hover {
-      border-color: var(--accent);
-      background-color: var(--bg-subtle);
-    }
-
-    /* Navigation Tabs */
-    .nav-link {
-      color: var(--text-secondary);
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .nav-link:hover {
-      color: var(--text-primary);
-    }
-    .nav-link.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Filter Pills */
-    .filter-pill {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-    }
-    .filter-pill.active {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Page View Transitions */
-    .page-section {
-      display: none;
-      animation: fadeIn 0.2s ease-out;
-    }
-    .page-section.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Clean Print Layout — Prints a Straightforward 2-Page Resume View */
-    @media print {
-      @page {
-        margin: 12mm 15mm;
-      }
-      body {
-        background: #FFFFFF !important;
-        color: #0F172A !important;
-        font-size: 9.5pt;
-        line-height: 1.4;
-      }
-      .no-print {
-        display: none !important;
-      }
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .page-section {
-        display: none !important;
-      }
-      #page-overview, #page-experience, #page-education, #page-certifications {
-        display: block !important;
-        margin-bottom: 1.25rem !important;
-      }
-      .surface-card, .subtle-box, .accent-box {
-        background: #FFFFFF !important;
-        border-color: #CBD5E1 !important;
-        box-shadow: none !important;
-      }
-      a {
-        text-decoration: none !important;
-        color: #0F172A !important;
-      }
-      tr, li, article {
-        page-break-inside: avoid;
-      }
-    }
+    .hero-card { padding: 1.5rem; }
+    .hero-contact-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.88rem; }
+    .hero-contact-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hero-contact-row i { width: 18px; color: var(--neon); text-align: center; }
+    .lab-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; height: 100%; }
+    .journey-mini-map { height: 340px; border-radius: var(--radius); border: 1px solid var(--border-strong); overflow: hidden; }
+    .btn-origin-sm { background: linear-gradient(135deg, #006a4e, #047857); color: #fff; border: 0; }
+    .btn-europe-sm { background: linear-gradient(135deg, #1d4ed8, #4338ca); color: #fff; border: 0; }
+    .btn-habitat-sm { background: linear-gradient(135deg, #b91c1c, #dc2626); color: #fff; border: 0; }
+    .btn-origin-sm:hover, .btn-europe-sm:hover, .btn-habitat-sm:hover { color: #fff; filter: brightness(1.1); }
   </style>
 </head>
+<body data-page="home">
+  <header id="site-header"></header>
 
-<body class="font-sans antialiased min-h-screen flex flex-col">
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO — DEEP NIGHT-NAVY TOPOGRAPHIC CONTOUR CANVAS
+         ==================================================================== -->
+    <section class="hero">
+      <canvas class="topo-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="split" style="align-items:center;">
+          <div>
+            <div class="eyebrow">British Columbia, Canada · Open to GIS, Data &amp; BI Roles</div>
+            <h1 class="glow-title mt-1 mb-1">Esha Karim</h1>
+            <div class="mono small mb-2" style="color:rgba(214,233,243,0.78);">
+              BTech GIS Candidate (BCIT) &bull; MSc (Stockholm) &bull; MBA &amp; BBA (IBA, Dhaka)
+            </div>
+            <p class="lede mb-2">
+              <strong style="color:#fff;">GIS Analyst · Financial Strategist · Explorer</strong> — specialising in
+              <span class="rotator" data-rotate="Geospatial Systems &amp; ArcPy ETL|Enterprise Business Intelligence|PostgreSQL &amp; PostGIS Architecture|Spatial Data Science &amp; MCDA">Geospatial Systems &amp; ArcPy ETL</span>
+            </p>
+            <p class="small" style="color:rgba(214,233,243,0.75); max-width:58ch;">
+              Currently maintaining enterprise geodatabases and automated Python ecological pipelines (AddaxAI, Perch 2.0) for the <strong>Department of National Defence (Environment Team)</strong>, backed by 5+ years of corporate banking BI leadership and three 2026 Google Professional Certificates.
+            </p>
 
-  <!-- ==========================================================================
-       HEADER & MULTI-PAGE NAVIGATION BAR (MAX-WIDTH 900PX)
-       ========================================================================== -->
-  <header class="no-print sticky top-0 z-40 surface-card border-t-0 border-x-0">
-    <div class="max-w-[900px] mx-auto px-4 sm:px-6">
-      
-      <!-- Top Row: Identity & Theme Switcher -->
-      <div class="py-4 flex flex-wrap items-center justify-between gap-4 border-b" style="border-color: var(--border-color);">
-        <div>
-          <a href="#overview" onclick="navigateTo('overview')" class="font-serif text-xl sm:text-2xl font-bold tracking-tight hover:opacity-85 transition-opacity">
-            Esha Karim <span class="text-xs sm:text-sm font-sans font-normal opacity-75">(BTech GIS Candidate, MSc, MBA, BBA)</span>
+            <div class="flex flex-wrap gap-sm mt-3">
+              <a href="capstone.html" class="btn btn-light"><i class="fa-solid fa-file-lines"></i> Capstone Final Report</a>
+              <a href="gis-lab.html" class="btn btn-neon"><i class="fa-solid fa-map-location-dot"></i> Interactive GIS Lab</a>
+              <a href="resume.html" class="btn btn-neon"><i class="fa-regular fa-file-pdf"></i> Printable Résumé</a>
+              <a href="ArcGIS_Script_Tools.atbx" download class="btn btn-neon"><i class="fa-solid fa-toolbox"></i> Download .atbx</a>
+            </div>
+          </div>
+
+          <!-- Glass Identity & Quick-Contact Card -->
+          <aside class="hero-glass hero-card">
+            <div class="flex items-center gap mb-3">
+              <div class="avatar" aria-hidden="true">EK</div>
+              <div>
+                <span class="badge badge-live mb-1">DND Environment Team</span>
+                <h2 class="mb-0" style="font-size:1.3rem;">Direct Credentials</h2>
+                <div class="xsmall mono" style="color:rgba(189,247,255,0.75);">49.25° N, 123.00° W · EPSG:3005</div>
+              </div>
+            </div>
+
+            <div class="hero-contact-row">
+              <span><i class="fa-regular fa-envelope"></i> <a href="mailto:ekarim4@my.bcit.ca">ekarim4@my.bcit.ca</a></span>
+              <button type="button" class="btn btn-neon btn-sm" style="padding:0.25rem 0.55rem;" data-copy="ekarim4@my.bcit.ca" data-copy-label="Copied ekarim4@my.bcit.ca"><i class="fa-regular fa-copy"></i></button>
+            </div>
+            <div class="hero-contact-row">
+              <span><i class="fa-solid fa-phone"></i> <a href="tel:+12369710731">236-971-0731</a></span>
+              <span class="xsmall mono" style="color:rgba(214,233,243,0.6);">BC, Canada</span>
+            </div>
+            <div class="hero-contact-row">
+              <span><i class="fa-brands fa-linkedin-in"></i> <a href="https://www.linkedin.com/in/eshakarim" target="_blank" rel="noopener">linkedin.com/in/eshakarim</a></span>
+              <span class="xsmall mono" style="color:var(--neon);">↗</span>
+            </div>
+            <div class="hero-contact-row">
+              <span><i class="fa-brands fa-github"></i> <a href="https://github.com/EshaKarim" target="_blank" rel="noopener">github.com/EshaKarim</a></span>
+              <span class="xsmall mono" style="color:var(--neon);">↗</span>
+            </div>
+
+            <div class="flex flex-wrap gap-sm mt-3">
+              <button type="button" class="btn btn-neon btn-sm" style="flex:1;" onclick="window.EK.downloadVCard()"><i class="fa-regular fa-address-card"></i> Save vCard</button>
+              <a href="contact.html" class="btn btn-light btn-sm" style="flex:1;"><i class="fa-solid fa-paper-plane"></i> Message Me</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Key Career Metrics -->
+        <div class="stats mt-4">
+          <div class="stat">
+            <div class="stat-value"><span data-count="5" data-suffix="+">5+</span><span class="unit">yrs</span></div>
+            <div class="stat-label">Enterprise BI, MIS leadership &amp; financial analytics</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="336" data-suffix="k+">336k+</span></div>
+            <div class="stat-label">DataBC road segments processed in Renewal practicum</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="20">20</span></div>
+            <div class="stat-label">Verified Google Data &amp; BI courses (3 Pro Certs, Aug 2026)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="4">4</span></div>
+            <div class="stat-label">WES-evaluated degrees across Canada, Europe &amp; Asia</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="674">674</span></div>
+            <div class="stat-label">Real 2021 Census blocks live in the Web GIS Lab</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Marquee -->
+    <section class="section-sm section-alt" style="padding:1.25rem 0;">
+      <div class="marquee" aria-label="Core Technologies">
+        <div class="marquee-track">
+          <span class="tag tag-accent">ArcGIS Pro &amp; Enterprise</span>
+          <span class="tag">Python / ArcPy</span>
+          <span class="tag tag-accent">PostgreSQL / PostGIS</span>
+          <span class="tag">Power BI &amp; Tableau</span>
+          <span class="tag tag-accent">Safe Software FME</span>
+          <span class="tag">QGIS &amp; Leaflet.js</span>
+          <span class="tag tag-accent">Oracle Cloud VM</span>
+          <span class="tag">Make.com &amp; Zoho CRM APIs</span>
+          <span class="tag tag-accent">AddaxAI &amp; Perch 2.0</span>
+          <span class="tag">AutoCAD Civil 3D</span>
+          <span class="tag tag-accent">SQL &amp; ERD Modelling</span>
+          <span class="tag">Advanced Excel &amp; R / SPSS</span>
+          <span class="tag tag-accent">Transport Canada RPAS Pilot</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="tag tag-accent">ArcGIS Pro &amp; Enterprise</span>
+          <span class="tag">Python / ArcPy</span>
+          <span class="tag tag-accent">PostgreSQL / PostGIS</span>
+          <span class="tag">Power BI &amp; Tableau</span>
+          <span class="tag tag-accent">Safe Software FME</span>
+          <span class="tag">QGIS &amp; Leaflet.js</span>
+          <span class="tag tag-accent">Oracle Cloud VM</span>
+          <span class="tag">Make.com &amp; Zoho CRM APIs</span>
+          <span class="tag tag-accent">AddaxAI &amp; Perch 2.0</span>
+          <span class="tag">AutoCAD Civil 3D</span>
+          <span class="tag tag-accent">SQL &amp; ERD Modelling</span>
+          <span class="tag">Advanced Excel &amp; R / SPSS</span>
+          <span class="tag tag-accent">Transport Canada RPAS Pilot</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         UNIFIED PROFILE & THREE PRACTICE PILLARS
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="split mb-4">
+          <div class="reveal">
+            <span class="eyebrow">Unified Professional Profile</span>
+            <h2 class="mt-1">Where Enterprise Business Intelligence Meets Geospatial Engineering</h2>
+            <div class="prose">
+              <p>
+                From a childhood fascination with atlases to directing Business Intelligence &amp; MIS analytics teams in commercial banking, my career has always centred on making complex worlds legible through trustworthy data. Today, I combine over five years of enterprise BI leadership, KPI architecture, and financial analysis with advanced geospatial engineering, relational database design, and Python/SQL workflow automation.
+              </p>
+              <p>
+                Currently serving on the <strong>Environment Team at the Department of National Defence (CFB Suffield Detachment)</strong> in Chilliwack, BC, I maintain enterprise geodatabases, run multi-criteria Species at Risk (SAR) habitat analyses, and engineer automated Python pipelines (AddaxAI, Perch 2.0) that turn raw field surveys into audit-ready spatial intelligence. When I'm away from my workstation, you'll find me hiking or off-roading across British Columbia — exploring the very landscapes I map.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-sm mt-2">
+              <a href="experience.html" class="btn btn-primary">Explore 7-Role Career Timeline <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="education.html" class="btn">Transcripts &amp; Certifications</a>
+            </div>
+          </div>
+
+          <div class="stack reveal reveal-delay-1">
+            <div class="card card-hover">
+              <div class="flex items-start gap">
+                <div class="card-icon mb-0"><i class="fa-solid fa-chart-line"></i></div>
+                <div>
+                  <h3>Data Analytics &amp; Business Intelligence</h3>
+                  <p class="small muted mb-0">5+ years designing executive KPI reports and interactive dashboards (Power BI, Tableau, Advanced Excel), statistical &amp; regression modelling (Python, R, SPSS), and corporate financial/credit risk analysis.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-hover">
+              <div class="flex items-start gap">
+                <div class="card-icon mb-0"><i class="fa-solid fa-database"></i></div>
+                <div>
+                  <h3>Database Architecture &amp; ETL Automation</h3>
+                  <p class="small muted mb-0">Relational SSOT schema design &amp; cloud hosting (PostgreSQL/PostGIS, Oracle Cloud, DBeaver, pgAdmin 4, enterprise geodatabases), SQL DDL/DML, and automated Python/FME data-cleaning pipelines.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-hover">
+              <div class="flex items-start gap">
+                <div class="card-icon mb-0"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div>
+                  <h3>Geospatial Analysis &amp; Custom Toolboxes</h3>
+                  <p class="small muted mb-0">Multi-criteria decision analysis (MCDA), Species at Risk habitat modelling, network topology QA/QC, Esri Field Maps workflows, and open-source ArcGIS Pro script tools (<code>.atbx</code>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FLAGSHIP WORK: CAPSTONE FINAL REPORT & ARCGIS PRO TOOLBOX
+         ==================================================================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Flagship Technical Deliverables</span>
+          <h2>Capstone Final Report &amp; Open-Source ArcGIS Toolbox</h2>
+          <p class="lede">
+            Inspect the full architecture, interactive code demonstrations, and downloadable deliverables from my BCIT GIS practicum and custom geoprocessing tools.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Capstone Spotlight -->
+          <article class="card card-glow card-accent reveal">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">GIST 8125 Final Report · May 2026</span>
+              <span class="tag tag-accent">Renewal Development</span>
+            </div>
+            <h3>Designing a Prototype Relational Database &amp; Spatial Hazard Pipeline for House Relocation Workflows</h3>
+            <p class="small muted">
+              23-page BCIT capstone report (with Bob Zhang; 532+ team hours) delivering a cloud-hosted PostgreSQL MVP SSOT on Oracle Cloud, a 35-class ArcPy hazard typification &amp; proximity pipeline over 336,000+ DataBC DRA road segments (EPSG:3005), topological false-positive resolution, and Make.com/Zoho CRM webhook blueprints.
+            </p>
+            <div class="tags mt-2">
+              <span class="tag">PostgreSQL MVP</span><span class="tag">ArcPy Classifier</span><span class="tag">DataBC DRA</span><span class="tag">Make.com → Zoho CRM</span>
+            </div>
+            <div class="card-footer">
+              <a href="capstone.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> Open Interactive Report</a>
+              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="link-arrow xsmall">Download PDF (23 pp.) <i class="fa-solid fa-download"></i></a>
+            </div>
+          </article>
+
+          <!-- ArcGIS Toolbox Spotlight -->
+          <article class="card card-glow reveal reveal-delay-1">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">ArcGIS Pro 3.x · Python 3</span>
+              <span class="tag tag-accent">5 Script Tools</span>
+            </div>
+            <h3>Custom ArcGIS Pro Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)</h3>
+            <p class="small muted">
+              Portable <code>.atbx</code> toolbox bundling five documented Python (<code>arcpy</code>) utilities: <strong>SearchAndExtract</strong> (enterprise regex/AOI extractor), <strong>OSMDownloader</strong> (Overpass Turbo vector fetcher), <strong>BasemapLoader</strong> (Google/CARTO tile loader), <strong>BatchConvertPytToAtbx</strong> (PYT packager), and <strong>StringSearcher</strong> (cursor auditor).
+            </p>
+            <div class="tags mt-2">
+              <span class="tag">ArcPy Cursors</span><span class="tag">Overpass API</span><span class="tag">arcpy.mp</span><span class="tag">.pyt → .atbx</span>
+            </div>
+            <div class="card-footer">
+              <a href="toolbox.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-toolbox"></i> Inspect All 5 Tools</a>
+              <a href="ArcGIS_Script_Tools.atbx" download class="link-arrow xsmall">Download .atbx (34 KB) <i class="fa-solid fa-download"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE WEB GIS LAB LAUNCHPAD (6 STATIC CLIENT-SIDE APPS)
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap mb-4">
+          <div>
+            <span class="eyebrow">Re-Engineered for GitHub Pages · Zero PHP</span>
+            <h2 class="mt-1 mb-0">Interactive Web GIS Lab</h2>
+            <p class="lede mt-1 mb-0">All six interactive maps, dashboards, and spatial tools from my BCIT Web GIS portfolio — upgraded to run live in the browser.</p>
+          </div>
+          <a href="gis-lab.html" class="btn btn-primary">Launch Full GIS Lab <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="grid grid-3">
+          <a href="gis-lab.html#census" class="card card-link card-hover card-glow lab-tile reveal">
+            <div>
+              <div class="card-icon"><i class="fa-solid fa-chart-column"></i></div>
+              <div class="card-kicker">674 Real Blocks · Statistics Canada</div>
+              <h3>Vancouver 2021 Census Dashboard</h3>
+              <p class="small muted mb-0">Interactive 11-class density map with elevation altitude control, cross-filtering Bar &amp; Donut charts, and frequency table.</p>
+            </div>
+            <span class="link-arrow xsmall">Open Dashboard <i class="fa-solid fa-arrow-right"></i></span>
           </a>
-          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-secondary);">
-            GIS, Data Analytics &amp; Business Intelligence Specialist <span class="mx-1.5 opacity-40">•</span> British Columbia, Canada
-          </p>
-        </div>
 
-        <!-- Theme Selector (Auto / Light / Dark) & Print Resume -->
-        <div class="flex items-center gap-2">
-          <div class="inline-flex items-center rounded-lg p-0.5 text-xs subtle-box" role="group" aria-label="Theme Mode">
-            <button id="theme-auto" onclick="setThemeMode('auto')" class="px-2.5 py-1 rounded-md font-medium transition-colors" title="Follow browser Light/Dark setting">
-              Auto
-            </button>
-            <button id="theme-light" onclick="setThemeMode('light')" class="px-2.5 py-1 rounded-md font-medium transition-colors" title="Warm Paper Light Mode">
-              <i class="fa-regular fa-sun mr-1"></i>Light
-            </button>
-            <button id="theme-dark" onclick="setThemeMode('dark')" class="px-2.5 py-1 rounded-md font-medium transition-colors" title="Soft Slate Dark Mode">
-              <i class="fa-solid fa-moon mr-1"></i>Dark
-            </button>
-          </div>
-
-          <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium btn-outline" title="Print / Save Academic & Data CV">
-            <i class="fa-solid fa-print text-accent"></i>
-            <span>Print / Save Academic &amp; Data CV</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Bottom Row: 5-Page Navigation Tabs -->
-      <nav class="flex items-center gap-1 sm:gap-5 overflow-x-auto text-sm -mb-px" aria-label="Main Navigation">
-        <a href="#overview" id="nav-overview" onclick="navigateTo('overview')" class="nav-link active py-3 px-2 whitespace-nowrap">
-          1. Overview
-        </a>
-        <a href="#experience" id="nav-experience" onclick="navigateTo('experience')" class="nav-link py-3 px-2 whitespace-nowrap">
-          2. Experience &amp; Skills
-        </a>
-        <a href="#toolbox" id="nav-toolbox" onclick="navigateTo('toolbox')" class="nav-link py-3 px-2 whitespace-nowrap flex items-center gap-1.5">
-          <i class="fa-solid fa-toolbox text-xs text-accent"></i>
-          <span>3. ArcGIS Toolbox</span>
-        </a>
-        <a href="#education" id="nav-education" onclick="navigateTo('education')" class="nav-link py-3 px-2 whitespace-nowrap">
-          4. Education &amp; Coursework
-        </a>
-        <a href="#certifications" id="nav-certifications" onclick="navigateTo('certifications')" class="nav-link py-3 px-2 whitespace-nowrap">
-          5. Certifications
-        </a>
-      </nav>
-
-    </div>
-  </header>
-
-  <!-- ==========================================================================
-       MAIN CONTENT CONTAINER (MAX-WIDTH 900PX, SPACIOUS & UNCLUTTERED)
-       ========================================================================== -->
-  <main class="flex-grow max-w-[900px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-11">
-
-    <!-- ========================================================================
-         PAGE 1: OVERVIEW (#overview)
-         ======================================================================== -->
-    <section id="page-overview" class="page-section active space-y-8">
-      
-      <!-- Profile Summary Card -->
-      <div class="surface-card rounded-xl p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
-          <div class="space-y-3">
-            <p class="text-xs font-mono uppercase tracking-wider text-accent font-semibold">
-              Academic &amp; Professional Portfolio
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
-              Esha Karim
-            </h1>
-            <p class="text-xs sm:text-sm font-mono" style="color: var(--text-muted);">
-              BTech GIS Candidate (BCIT) • MSc in Management (Stockholm) • MBA &amp; BBA in Finance (IBA, Dhaka)
-            </p>
-            <p class="text-base sm:text-lg font-medium leading-relaxed" style="color: var(--text-primary);">
-              GIS, Data Analytics &amp; Business Intelligence Specialist
-            </p>
-
-            <!-- Action Buttons -->
-            <div class="no-print pt-2 flex flex-wrap items-center gap-2.5">
-              <a href="./Esha_Karim_Resume.pdf" download="Esha_Karim_Resume.pdf" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2">
-                <i class="fa-regular fa-file-pdf"></i>
-                <span>Download CV (PDF)</span>
-              </a>
-              <button onclick="window.print()" class="btn-outline px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2">
-                <i class="fa-solid fa-print text-accent"></i>
-                <span>Print / Save Academic &amp; Data CV</span>
-              </button>
-              <a href="./ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" onclick="notifyToolboxDownload()" class="btn-outline px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2">
-                <i class="fa-solid fa-toolbox text-accent"></i>
-                <span>Download ArcGIS Toolbox</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Contact Information Box -->
-          <div class="subtle-box rounded-lg p-4 text-xs sm:text-sm space-y-2.5 shrink-0 md:min-w-[260px]">
-            <div class="flex items-center gap-2.5">
-              <i class="fa-solid fa-location-dot w-4 text-center text-accent"></i>
-              <span>British Columbia, Canada</span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <i class="fa-solid fa-phone w-4 text-center text-accent"></i>
-              <a href="tel:+12369710731" class="hover:underline font-mono text-xs">236-971-0731</a>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <i class="fa-regular fa-envelope w-4 text-center text-accent"></i>
-                <a href="mailto:ekarim4@my.bcit.ca" class="hover:underline font-mono text-xs">ekarim4@my.bcit.ca</a>
-              </div>
-              <button onclick="copyToClipboard('ekarim4@my.bcit.ca', 'Email copied')" class="no-print text-[11px] opacity-60 hover:opacity-100" title="Copy Email">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <i class="fa-brands fa-linkedin-in w-4 text-center text-accent"></i>
-              <a href="https://www.linkedin.com/in/eshakarim" target="_blank" rel="noopener noreferrer" class="hover:underline">linkedin.com/in/eshakarim</a>
-            </div>
-            <div class="flex items-center gap-2.5 pt-1.5 border-t" style="border-color: var(--border-color);">
-              <i class="fa-brands fa-github w-4 text-center text-accent"></i>
-              <a href="https://github.com/EshaKarim" target="_blank" rel="noopener noreferrer" class="hover:underline">github.com/EshaKarim</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Unified Professional Profile -->
-        <div class="mt-6 pt-6 border-t space-y-2.5 text-sm sm:text-base leading-relaxed" style="border-color: var(--border-color); color: var(--text-secondary);">
-          <h2 class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">Unified Professional Profile</h2>
-          <p>
-            Data analytics, business intelligence, and GIS professional combining over five years of enterprise BI leadership, KPI reporting, and financial analysis with advanced geospatial systems, relational database design, and Python/SQL workflow automation. Currently maintaining enterprise geodatabases and building automated Python data-cleaning pipelines for the Department of National Defence (Environment Team). Previously directed data analytics and MIS reporting teams in the commercial banking sector, translating complex multi-platform datasets into interactive dashboards and executive decision-support tools. Backed by three Google Professional Certificates in Data Analytics, Advanced Data Analytics, and Business Intelligence alongside an MSc in Management, an MBA and BBA in Finance, and a BTech in GIS (in progress at BCIT).
-          </p>
-        </div>
-      </div>
-
-      <!-- 3 Core Pillar Cards -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif text-xl font-bold">Core Practice Pillars</h2>
-          <button onclick="navigateTo('experience')" class="no-print text-xs font-mono text-accent hover:underline">
-            Explore Full Experience &amp; Skills →
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Pillar 1 -->
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
+          <a href="gis-lab.html#distance" class="card card-link card-hover card-glow lab-tile reveal reveal-delay-1">
             <div>
-              <div class="w-9 h-9 rounded-lg subtle-box flex items-center justify-center text-accent mb-3">
-                <i class="fa-solid fa-chart-line"></i>
-              </div>
-              <h3 class="font-serif font-bold text-base">Data Analytics &amp; Business Intelligence</h3>
-              <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
-                5+ years designing KPI reports, executive briefings, and interactive dashboards (Power BI, Tableau, Advanced Excel), statistical and regression modelling (Python, R, SPSS), and corporate financial/credit analysis.
-              </p>
+              <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+              <div class="card-kicker">No-PHP Port of distance.php</div>
+              <h3>Geodesic Distance Calculator</h3>
+              <p class="small muted mb-0">Click-to-measure Haversine great-circle arcs, Nominatim geocoding, bearings, local history table &amp; CSV export.</p>
             </div>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="w-9 h-9 rounded-lg subtle-box flex items-center justify-center text-accent mb-3">
-                <i class="fa-solid fa-database"></i>
-              </div>
-              <h3 class="font-serif font-bold text-base">Database Architecture &amp; ETL Automation</h3>
-              <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
-                Relational database design and administration (PostgreSQL/PostGIS, pgAdmin 4, DBeaver, MS Access, MySQL, enterprise geodatabases), SQL querying, and automated Python/FME data-cleaning pipelines.
-              </p>
-            </div>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="w-9 h-9 rounded-lg subtle-box flex items-center justify-center text-accent mb-3">
-                <i class="fa-solid fa-map-location-dot"></i>
-              </div>
-              <h3 class="font-serif font-bold text-base">Geospatial Analysis &amp; Custom Toolboxes</h3>
-              <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
-                Multi-criteria decision analysis (MCDA), Species at Risk habitat modelling, CAD-to-GIS integration, Esri Field Maps workflows, and open-source ArcGIS Pro script tools (<code>ArcGIS_Script_Tools.atbx</code>).
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Featured Highlight Banner: Three Google Data & BI Professional Certificates -->
-      <div class="surface-card rounded-xl p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-color);">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">Verified Data &amp; BI Credentials (Completed August 2026)</span>
-            <h2 class="font-serif text-xl font-bold mt-0.5">Three Google Data Analytics &amp; Business Intelligence Professional Certificates</h2>
-          </div>
-          <button onclick="navigateTo('certifications')" class="no-print text-xs font-mono text-accent hover:underline">
-            All Course Breakdowns →
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Cert 1 -->
-          <div class="subtle-box rounded-lg p-4 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-mono text-accent font-semibold">7 Courses • Aug 12, 2026</div>
-              <h3 class="font-serif font-bold text-sm sm:text-base mt-1">Google Advanced Data Analytics Professional Certificate</h3>
-              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">
-                Data science foundations, statistical power, regression modelling, machine learning, and Python analytics capstone.
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/professional-cert/4GA65QVI137E" target="_blank" rel="noopener noreferrer" class="mt-3 pt-2.5 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify: 4GA65QVI137E</span>
-              <span>↗</span>
-            </a>
-          </div>
-
-          <!-- Cert 2 -->
-          <div class="subtle-box rounded-lg p-4 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-mono text-accent font-semibold">4 Courses • Aug 11, 2026</div>
-              <h3 class="font-serif font-bold text-sm sm:text-base mt-1">Google Business Intelligence Professional Certificate</h3>
-              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">
-                BI foundations, relational data models, ETL pipelines, and executive decision-support dashboard design.
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/professional-cert/2ZDSWBAV2GTJ" target="_blank" rel="noopener noreferrer" class="mt-3 pt-2.5 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify: 2ZDSWBAV2GTJ</span>
-              <span>↗</span>
-            </a>
-          </div>
-
-          <!-- Cert 3 -->
-          <div class="subtle-box rounded-lg p-4 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-mono text-accent font-semibold">9 Courses • Aug 10, 2026</div>
-              <h3 class="font-serif font-bold text-sm sm:text-base mt-1">Google Data Analytics Professional Certificate</h3>
-              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">
-                End-to-end data preparation, cleaning, SQL querying, Tableau visualisation, and Python data analysis.
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/professional-cert/UVCBF8P9180H" target="_blank" rel="noopener noreferrer" class="mt-3 pt-2.5 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify: UVCBF8P9180H</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Featured Callout Banner: ArcGIS_Script_Tools.atbx -->
-      <div class="accent-box rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div class="space-y-1.5">
-          <div class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-            ArcGIS Pro Geoprocessing Toolbox
-          </div>
-          <h2 class="font-serif text-xl font-bold">
-            Download Custom ArcGIS Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)
-          </h2>
-          <p class="text-xs sm:text-sm leading-relaxed max-w-xl" style="color: var(--text-secondary);">
-            Includes five custom Python (<code>arcpy</code>) script tools: <strong>StringSearcher</strong>, <strong>SearchAndExtract</strong>, <strong>OSMDownloader</strong>, <strong>BasemapLoader</strong>, and <strong>BatchConvertPytToAtbx</strong>.
-          </p>
-        </div>
-        <div class="no-print flex flex-wrap gap-2.5 shrink-0">
-          <a href="./ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" onclick="notifyToolboxDownload()" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2">
-            <i class="fa-solid fa-download"></i>
-            <span>Download .atbx</span>
+            <span class="link-arrow xsmall">Measure Distance <i class="fa-solid fa-arrow-right"></i></span>
           </a>
-          <button onclick="navigateTo('toolbox')" class="btn-outline px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium">
-            Tool Descriptions →
-          </button>
+
+          <a href="gis-lab.html#climate" class="card card-link card-hover card-glow lab-tile reveal reveal-delay-2">
+            <div>
+              <div class="card-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+              <div class="card-kicker">ECCC Normals · 3 Stations</div>
+              <h3>Vancouver Climate Dashboard</h3>
+              <p class="small muted mb-0">Interactive Metro Vancouver station map (YVR, Harbour, Burnaby SFU) paired with dual-axis climographs &amp; tables.</p>
+            </div>
+            <span class="link-arrow xsmall">Explore Climate <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="gis-lab.html#journey" class="card card-link card-hover card-glow lab-tile reveal">
+            <div>
+              <div class="card-icon"><i class="fa-solid fa-earth-americas"></i></div>
+              <div class="card-kicker">Upgraded Origin &amp; Habitat</div>
+              <h3>Global Journey Map Gallery</h3>
+              <p class="small muted mb-0">Animated fly-to journey from Dhaka &amp; New Delhi through Stockholm &amp; Warsaw to Vancouver, Burnaby &amp; Chilliwack.</p>
+            </div>
+            <span class="link-arrow xsmall">Fly Through Journey <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="gis-lab.html#wms" class="card card-link card-hover card-glow lab-tile reveal reveal-delay-1">
+            <div>
+              <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="card-kicker">OGC WMS · DataBC &amp; Basemaps</div>
+              <h3>Web GIS &amp; WMS Explorer</h3>
+              <p class="small muted mb-0">Five selectable basemaps, live GeoBC OpenMaps WMS overlays (DRA roads, parks, lakes), and coordinate click inspector.</p>
+            </div>
+            <span class="link-arrow xsmall">Inspect WMS Layers <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="gis-lab.html#dictionary" class="card card-link card-hover card-glow lab-tile reveal reveal-delay-2">
+            <div>
+              <div class="card-icon"><i class="fa-solid fa-book-atlas"></i></div>
+              <div class="card-kicker">No-PHP Port of learning.php</div>
+              <h3>GIS Dictionary &amp; Word Cloud</h3>
+              <p class="small muted mb-0">63 curated GIS/BI definitions, interactive 3D pill word cloud, category filter, and live Free Dictionary API fallback.</p>
+            </div>
+            <span class="link-arrow xsmall">Browse Glossary <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
         </div>
       </div>
-
     </section>
 
-    <!-- ========================================================================
-         PAGE 2: EXPERIENCE & SKILLS (#experience)
-         ======================================================================== -->
-    <section id="page-experience" class="page-section space-y-8">
-      
-      <div class="border-b pb-4 flex flex-wrap items-end justify-between gap-4" style="border-color: var(--border-color);">
-        <div>
-          <p class="text-xs font-mono uppercase tracking-wider text-accent">Competency Matrix &amp; Career History</p>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Experience &amp; Technical Skills</h1>
-        </div>
-      </div>
-
-      <!-- Interactive Core Competency Matrix (5 Categories) -->
-      <div class="surface-card rounded-xl p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-color);">
-          <h2 class="font-serif text-xl font-bold">Core Competency Matrix</h2>
-          <span class="font-mono text-xs text-accent">5 Specialised Domains</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
-          <!-- Category 1 -->
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <h3 class="font-serif font-bold text-base flex items-center gap-2" style="color: var(--text-primary);">
-              <i class="fa-solid fa-chart-pie text-accent text-xs"></i>
-              <span>Data Analytics &amp; Business Intelligence</span>
-            </h3>
-            <p style="color: var(--text-secondary);">
-              Power BI, Tableau, Advanced Microsoft Excel (PivotTables, VLOOKUP, complex modelling, dashboarding), KPI Reporting, Statistical &amp; Regression Analysis, Predictive Modelling, Machine Learning Foundations, SPSS, R.
+    <!-- ====================================================================
+         INTERACTIVE ORIGIN -> EUROPE -> HABITAT MAP PREVIEW
+         ==================================================================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="split" style="align-items:center;">
+          <div class="reveal">
+            <span class="eyebrow">Inspired by My Original Origin &amp; Habitat Map</span>
+            <h2 class="mt-1">Three Continents of Academic &amp; Analytical Perspective</h2>
+            <p class="muted">
+              Click any region below to smoothly fly across my academic and professional footprint — from finance &amp; BI leadership in Dhaka, through European graduate studies in Stockholm &amp; Warsaw, to geospatial engineering in British Columbia.
             </p>
+            <div class="flex flex-wrap gap-sm mt-3">
+              <button type="button" class="btn btn-sm btn-origin-sm" data-home-fly="origin"><i class="fa-solid fa-plane-departure"></i> Origin (Dhaka)</button>
+              <button type="button" class="btn btn-sm btn-europe-sm" data-home-fly="europe"><i class="fa-solid fa-graduation-cap"></i> Europe (Stockholm / Warsaw)</button>
+              <button type="button" class="btn btn-sm btn-habitat-sm" data-home-fly="habitat"><i class="fa-brands fa-canadian-maple-leaf"></i> Habitat (BC, Canada)</button>
+              <button type="button" class="btn btn-sm" data-home-fly="world"><i class="fa-solid fa-globe"></i> Full Route</button>
+            </div>
           </div>
-
-          <!-- Category 2 -->
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <h3 class="font-serif font-bold text-base flex items-center gap-2" style="color: var(--text-primary);">
-              <i class="fa-solid fa-server text-accent text-xs"></i>
-              <span>Database &amp; Data Engineering (ETL)</span>
-            </h3>
-            <p style="color: var(--text-secondary);">
-              SQL, Python (Data Cleaning, Automation, Pandas/SciPy workflows, ArcPy), Safe Software FME, Relational Schema Design, PostgreSQL/PostGIS, pgAdmin 4, DBeaver, MS Access, MySQL, pgModeler, Attribute QA/QC, Data Governance Protocols.
-            </p>
-          </div>
-
-          <!-- Category 3 -->
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <h3 class="font-serif font-bold text-base flex items-center gap-2" style="color: var(--text-primary);">
-              <i class="fa-solid fa-earth-americas text-accent text-xs"></i>
-              <span>GIS &amp; Spatial Systems</span>
-            </h3>
-            <p style="color: var(--text-secondary);">
-              ArcGIS Pro, ArcGIS Enterprise, ArcGIS Online, QGIS, Esri Field Maps, ModelBuilder, Cartographic Design, Map Series Automation, Multi-Criteria Decision Analysis (MCDA), Terrain &amp; Slope Raster Analysis, Remote Sensing, CAD for GIS.
-            </p>
-          </div>
-
-          <!-- Category 4 -->
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <h3 class="font-serif font-bold text-base flex items-center gap-2" style="color: var(--text-primary);">
-              <i class="fa-solid fa-scale-balanced text-accent text-xs"></i>
-              <span>Financial &amp; Business Analysis</span>
-            </h3>
-            <p style="color: var(--text-secondary);">
-              Corporate Financial Statement Analysis, Credit Risk &amp; Fundamental Industry Analysis, Budgetary Revenue Harmonisation, Business Requirements Analysis, Standard Operating Procedures (SOPs), Audit-Ready Documentation.
-            </p>
-          </div>
-
-          <!-- Category 5 -->
-          <div class="subtle-box rounded-lg p-4 space-y-1.5 md:col-span-2">
-            <h3 class="font-serif font-bold text-base flex items-center gap-2" style="color: var(--text-primary);">
-              <i class="fa-solid fa-users-gear text-accent text-xs"></i>
-              <span>Leadership &amp; Project Delivery</span>
-            </h3>
-            <p style="color: var(--text-secondary);">
-              Analytics Team Leadership &amp; Mentorship, Project Lifecycle Management, Cross-Departmental Deliverable Tracking, Stakeholder &amp; Executive Briefing, OCAP® Principles &amp; Indigenous Data Sovereignty familiarity.
-            </p>
+          <div class="card reveal reveal-delay-1" style="padding:0.75rem;">
+            <div id="home-journey-map" class="journey-mini-map"></div>
           </div>
         </div>
       </div>
-
-      <!-- Professional Experience Header & Filter Pills -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <h2 class="font-serif text-xl sm:text-2xl font-bold">Professional Experience Timeline</h2>
-
-        <div class="no-print flex flex-wrap items-center gap-1.5 text-xs">
-          <button onclick="filterExperience('all')" id="exp-filter-all" class="filter-pill active px-3 py-1.5 rounded-lg">
-            All Roles (7)
-          </button>
-          <button onclick="filterExperience('gis')" id="exp-filter-gis" class="filter-pill px-3 py-1.5 rounded-lg">
-            GIS &amp; Spatial Data (2)
-          </button>
-          <button onclick="filterExperience('other')" id="exp-filter-other" class="filter-pill px-3 py-1.5 rounded-lg">
-            Data Analytics, BI &amp; Finance (5)
-          </button>
-        </div>
-      </div>
-
-      <!-- 7 Professional Experience Cards -->
-      <div class="space-y-4" id="experience-list">
-
-        <!-- Role 1: DND -->
-        <article data-exp-category="gis" class="exp-card surface-card rounded-xl p-6 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">GIS &amp; Spatial Data Automation</span>
-              <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">GIS Specialist / Student, Environment Team</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                Department of National Defence (CFB Suffield Detachment), Chilliwack, BC
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Jun 2026 – Present</span>
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Maintain enterprise geodatabase layers covering environmental monitoring, restricted land-use buffers, and federal regulatory compliance reporting.</li>
-            <li>Run multi-criteria spatial data analysis to delineate Species at Risk (SAR) critical habitat, authoring geospatial reports used in resource management and land access decisions.</li>
-            <li>Built automated algorithm-based Python data-processing pipelines (AddaxAI, Perch 2.0) that parse, clean, and standardise ecological field survey data for geodatabase loading, eliminating manual entry errors and shortening review cycles.</li>
-            <li>Acquire, quality-control, reproject, and integrate provincial (DataBC, GeoBC) and federal (CanVec) datasets to maintain current regional topographic and cadastral base layers.</li>
-          </ul>
-        </article>
-
-        <!-- Role 2: Renewal Development -->
-        <article data-exp-category="gis" class="exp-card surface-card rounded-xl p-6 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">GIS &amp; Relational Database Design</span>
-              <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">GIS and Planning Specialist (Practicum)</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                Renewal Development, Vancouver, BC
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Jan 2026 – May 2026</span>
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Planned, designed, and deployed a central relational geodatabase from scratch with standard attribute schemas, entity relationships, and access controls for tracking multiple properties.</li>
-            <li>Built a Python data-cleaning workflow to resolve field-collected Esri Field Maps entries into analysis-ready records and authored SOPs for data capture, QA/QC, and field verification.</li>
-            <li>Developed a multi-criteria decision analysis (MCDA) model combining zoning bylaws, slope rasters, road-network data, infrastructure corridors, and clearance buffers to rank parcel suitability and support strategic relocation decisions.</li>
-            <li>Wrote custom ArcPy scripts to split a master map into per-layer maps, resolve polygon overlaps by priority score, and harmonise string attributes on habitat layers.</li>
-          </ul>
-        </article>
-
-        <!-- Role 3: TD Canada Trust -->
-        <article data-exp-category="other" class="exp-card surface-card rounded-xl p-6 space-y-2.5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Financial Services &amp; Regulatory Compliance</span>
-              <h3 class="font-serif text-lg font-bold mt-0.5">Financial Services Representative</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                TD Canada Trust, British Columbia
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Mar 2022 – Jul 2025</span>
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Conducted frontline client needs assessments and delivered tailored, data-informed financial solutions in a high-volume, regulated banking environment.</li>
-            <li>Resolved complex documentation discrepancies, maintained audit-ready records, and ensured strict compliance with regulatory and data-privacy standards.</li>
-          </ul>
-        </article>
-
-        <!-- Role 4: EBL Team Lead BI & MIS -->
-        <article data-exp-category="other" class="exp-card surface-card rounded-xl p-6 space-y-2.5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Data Analytics, Business Intelligence &amp; MIS Leadership</span>
-              <h3 class="font-serif text-lg font-bold mt-0.5">Team Lead, Business Intelligence &amp; Management Information Systems (Senior Associate Manager)</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                Eastern Bank Limited (EBL), Dhaka, Bangladesh
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Mar 2017 – Jan 2020</span>
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Directed and mentored a team of data analysts; established project schedules, assigned analytical workflows, and tracked cross-departmental deliverables for the corporate banking division.</li>
-            <li>Engineered and administered relational MIS databases, enforcing data-governance protocols, operating manuals, and quality-control standards that met internal audit requirements.</li>
-            <li>Designed and deployed interactive, data-driven dashboards and weekly, monthly, quarterly, and annual KPI review reports consumed by senior leadership and executive management.</li>
-            <li>Partnered with the financial planning team to harmonise corporate banking performance with budgeted revenue targets and allocate business goals across corporate units.</li>
-          </ul>
-        </article>
-
-        <!-- Role 5: EBL Associate Relationship Manager -->
-        <article data-exp-category="other" class="exp-card surface-card rounded-xl p-6 space-y-2.5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Quantitative Financial &amp; Credit Analysis</span>
-              <h3 class="font-serif text-lg font-bold mt-0.5">Associate Relationship Manager, Commercial &amp; Corporate Banking</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                Eastern Bank Limited (EBL), Dhaka, Bangladesh
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Jan 2012 – Jul 2014</span>
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Executed quantitative financial, credit, and fundamental industry analysis on large corporate datasets, translating financial statements and secondary market research into data-driven credit proposals, memos, and annual review reports.</li>
-            <li>Maintained customer information data repositories, conducted site inspections, and reviewed title boundaries, lease agreements, and developer commitments.</li>
-          </ul>
-        </article>
-
-        <!-- Role 6: EBL Management Trainee Officer -->
-        <article data-exp-category="other" class="exp-card surface-card rounded-xl p-6 space-y-2.5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Corporate Banking &amp; Financial Statement Analysis</span>
-              <h3 class="font-serif text-lg font-bold mt-0.5">Management Trainee Officer</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                Eastern Bank Limited (EBL), Dhaka, Bangladesh
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Jan 2011 – Dec 2011</span>
-          </div>
-          <ul class="space-y-1 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Completed rotational training across banking divisions (adjunct to Corporate Banking and HR Management), performing corporate financial statement analysis, preliminary credit assessments, and industry research.</li>
-          </ul>
-        </article>
-
-        <!-- Role 7: Reebok India Research Intern -->
-        <article data-exp-category="other" class="exp-card surface-card rounded-xl p-6 space-y-2.5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Primary Data Collection &amp; Quantitative/Qualitative Analysis</span>
-              <h3 class="font-serif text-lg font-bold mt-0.5">Research Intern</h3>
-              <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-                Reebok India
-              </p>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box shrink-0">Oct 2010 – Nov 2010</span>
-          </div>
-          <ul class="space-y-1 text-xs sm:text-sm list-disc list-outside ml-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li>Conducted primary data collection (surveys, focus group discussions, and interviews), quantitative/qualitative analysis, and report preparation for the joint Reebok and Grameen Creative Lab project.</li>
-          </ul>
-        </article>
-
-      </div>
-
-      <!-- Page Footer Navigation -->
-      <div class="no-print pt-4 flex items-center justify-between text-xs sm:text-sm">
-        <button onclick="navigateTo('overview')" class="btn-outline px-4 py-2 rounded-lg">
-          ← Back to Overview
-        </button>
-        <button onclick="navigateTo('toolbox')" class="btn-primary px-4 py-2 rounded-lg">
-          Next: ArcGIS Toolbox →
-        </button>
-      </div>
-
     </section>
 
-    <!-- ========================================================================
-         PAGE 3: ARCGIS PRO TOOLBOX (#toolbox)
-         ======================================================================== -->
-    <section id="page-toolbox" class="page-section space-y-8">
-      
-      <!-- Header -->
-      <div class="border-b pb-4" style="border-color: var(--border-color);">
-        <p class="text-xs font-mono uppercase tracking-wider text-accent">ArcGIS Pro Script Tools</p>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">
-          Custom ArcGIS Pro Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)
-        </h1>
-        <p class="text-sm sm:text-base mt-2 leading-relaxed" style="color: var(--text-secondary);">
-          Download my ArcGIS Pro toolbox (<code>.atbx</code>) containing five Python (<code>arcpy</code>) script tools for attribute string searching, spatial subset extraction, OpenStreetMap feature downloading, basemap loading, and batch <code>.pyt</code>-to-<code>.atbx</code> conversion.
-        </p>
-      </div>
-
-      <!-- Dedicated Download Banner for ArcGIS_Script_Tools.atbx -->
-      <div class="accent-box rounded-xl p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-2 font-mono text-xs text-accent font-semibold">
-              <i class="fa-solid fa-box-archive"></i>
-              <span>ArcGIS_Script_Tools.atbx</span>
-            </div>
-            <h2 class="font-serif text-xl font-bold">Download Complete 5-Tool Geoprocessing Toolbox</h2>
-            <p class="text-xs font-mono" style="color: var(--text-secondary);">
-              Format: ArcGIS Pro Toolbox (<code>.atbx</code>) &nbsp;|&nbsp; Requires: ArcGIS Pro &amp; Python 3 (<code>arcpy</code>) &nbsp;|&nbsp; Tools Included: 5
-            </p>
-          </div>
-
-          <div class="no-print flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
-            <a href="./ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" onclick="notifyToolboxDownload()" class="btn-primary px-5 py-3 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 shadow-sm">
-              <i class="fa-solid fa-download"></i>
-              <span>Download .atbx Toolbox</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Concise 3-Step Installation Box -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t text-xs" style="border-color: var(--accent-border);">
+    <!-- ====================================================================
+         VERIFIED GOOGLE CERTIFICATES SPOTLIGHT
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap mb-4">
           <div>
-            <span class="font-mono font-semibold text-accent">Step 1 — Download File:</span>
-            <span class="block mt-0.5" style="color: var(--text-secondary);">Save <code>ArcGIS_Script_Tools.atbx</code> into your ArcGIS Pro project folder.</span>
+            <span class="eyebrow">Verified Credentials · Completed August 2026</span>
+            <h2 class="mt-1 mb-0">Three Google Data Analytics &amp; BI Professional Certificates</h2>
           </div>
-          <div>
-            <span class="font-mono font-semibold text-accent">Step 2 — Add in Catalog Pane:</span>
-            <span class="block mt-0.5" style="color: var(--text-secondary);">In ArcGIS Pro, open the <strong>Catalog Pane</strong> → right-click <strong>Toolboxes</strong> → <strong>Add Toolbox</strong>.</span>
+          <a href="education.html#certifications" class="link-arrow">All Degrees, Transcripts &amp; Certs <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card card-hover card-accent reveal">
+            <span class="card-kicker">7 Courses · Aug 12, 2026</span>
+            <h3 class="mt-1">Google Advanced Data Analytics</h3>
+            <p class="small muted">Statistical power, regression analysis, predictive machine learning, and Python analytics capstone.</p>
+            <div class="card-footer">
+              <span class="mono xsmall faint">4GA65QVI137E</span>
+              <a href="https://coursera.org/verify/professional-cert/4GA65QVI137E" target="_blank" rel="noopener" class="link-arrow xsmall">Verify ↗</a>
+            </div>
           </div>
-          <div>
-            <span class="font-mono font-semibold text-accent">Step 3 — Run Tools:</span>
-            <span class="block mt-0.5" style="color: var(--text-secondary);">Open any of the 5 script tools in the Geoprocessing pane or connect them in ModelBuilder.</span>
+
+          <div class="card card-hover card-accent reveal reveal-delay-1">
+            <span class="card-kicker">4 Courses · Aug 11, 2026</span>
+            <h3 class="mt-1">Google Business Intelligence</h3>
+            <p class="small muted">BI strategy, relational data modelling, automated ETL pipelines, and executive decision-support dashboards.</p>
+            <div class="card-footer">
+              <span class="mono xsmall faint">2ZDSWBAV2GTJ</span>
+              <a href="https://coursera.org/verify/professional-cert/2ZDSWBAV2GTJ" target="_blank" rel="noopener" class="link-arrow xsmall">Verify ↗</a>
+            </div>
+          </div>
+
+          <div class="card card-hover card-accent reveal reveal-delay-2">
+            <span class="card-kicker">9 Courses · Aug 10, 2026</span>
+            <h3 class="mt-1">Google Data Analytics</h3>
+            <p class="small muted">End-to-end data wrangling, dirty-to-clean QA/QC, SQL querying, Tableau visual storytelling &amp; Python.</p>
+            <div class="card-footer">
+              <span class="mono xsmall faint">UVCBF8P9180H</span>
+              <a href="https://coursera.org/verify/professional-cert/UVCBF8P9180H" target="_blank" rel="noopener" class="link-arrow xsmall">Verify ↗</a>
+            </div>
           </div>
         </div>
       </div>
-
-      <!-- Interactive Search / Filter Bar for the 5 Tools -->
-      <div class="no-print flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div class="relative flex-grow">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color: var(--text-muted);"></i>
-          <input
-            type="text"
-            id="tool-search-input"
-            oninput="filterTools()"
-            placeholder="Filter tools by name or keyword (e.g., StringSearcher, OSM, Basemap, .pyt)..."
-            class="w-full pl-9 pr-4 py-2 rounded-lg text-xs sm:text-sm surface-card focus:outline-none"
-          />
-        </div>
-        <button onclick="toggleAllTools()" id="toggle-all-tools-btn" class="btn-outline px-3.5 py-2 rounded-lg text-xs font-mono shrink-0">
-          Expand All Details
-        </button>
-      </div>
-
-      <!-- 5 Tool Specification Cards -->
-      <div class="space-y-4" id="toolbox-cards-container">
-
-        <!-- TOOL 1: StringSearcher -->
-        <div class="tool-card surface-card rounded-xl p-5 space-y-3" data-keywords="stringsearcher attribute string searcher regex regular expression cursor qaqc audit">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs px-2 py-0.5 rounded subtle-box text-accent font-semibold">Tool 01</span>
-                <h3 class="font-mono text-base font-bold">StringSearcher</h3>
-                <span class="text-xs" style="color: var(--text-muted);">— Attribute String Searcher (<code>StringSearcher.tool</code>)</span>
-              </div>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Searches one or more text fields in a feature class or table for a target substring or regular expression pattern and reports matching ObjectIDs, field names, and match counts in the Geoprocessing messages pane.
-              </p>
-            </div>
-            <button onclick="copyToolSnippet('StringSearcher')" class="no-print btn-outline px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 shrink-0">
-              <i class="fa-regular fa-copy text-accent"></i>
-              <span>Copy Example Snippet</span>
-            </button>
-          </div>
-
-          <details class="tool-detail subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>Tool Structure &amp; Script Files</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-3" style="border-color: var(--border-color);">
-              <div>
-                <div class="font-mono font-semibold mb-1">Key Inputs</div>
-                <ul class="space-y-1 font-mono text-[11px]" style="color: var(--text-secondary);">
-                  <li>• Input dataset (Feature Layer / Table View)</li>
-                  <li>• Target text fields to inspect</li>
-                  <li>• Search string or regular expression pattern</li>
-                </ul>
-              </div>
-              <div>
-                <div class="font-mono font-semibold mb-1">Archived Scripts in .atbx</div>
-                <p class="leading-relaxed" style="color: var(--text-secondary);">
-                  Includes <code>StringSearcher.tool/tool.script.execute.py</code> and <code>StringSearcher.tool/tool.script.validate.py</code> for dynamic field validation and cursor-based string inspection.
-                </p>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- TOOL 2: SearchAndExtract -->
-        <div class="tool-card surface-card rounded-xl p-5 space-y-3" data-keywords="searchandextract attribute search spatial extractor exportfeatures gdb sql query">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs px-2 py-0.5 rounded subtle-box text-accent font-semibold">Tool 02</span>
-                <h3 class="font-mono text-base font-bold">SearchAndExtract</h3>
-                <span class="text-xs" style="color: var(--text-muted);">— Attribute Search &amp; Feature Extractor (<code>SearchAndExtract.tool</code>)</span>
-              </div>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Queries selected text fields in an input feature layer for a target keyword or pattern and exports the matching records directly to a new geodatabase feature class.
-              </p>
-            </div>
-            <button onclick="copyToolSnippet('SearchAndExtract')" class="no-print btn-outline px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 shrink-0">
-              <i class="fa-regular fa-copy text-accent"></i>
-              <span>Copy Example Snippet</span>
-            </button>
-          </div>
-
-          <details class="tool-detail subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>Tool Structure &amp; Script Files</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-3" style="border-color: var(--border-color);">
-              <div>
-                <div class="font-mono font-semibold mb-1">Key Inputs &amp; Outputs</div>
-                <ul class="space-y-1 font-mono text-[11px]" style="color: var(--text-secondary);">
-                  <li>• Input Feature Layer</li>
-                  <li>• Target String Field(s) &amp; Query Keyword</li>
-                  <li>• Output Feature Class path</li>
-                </ul>
-              </div>
-              <div>
-                <div class="font-mono font-semibold mb-1">Archived Scripts in .atbx</div>
-                <p class="leading-relaxed" style="color: var(--text-secondary);">
-                  Includes <code>SearchAndExtract.tool/tool.script.execute.py</code>, <code>tool.script.validate.py</code>, and <code>tool.content</code> metadata definitions.
-                </p>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- TOOL 3: OSMDownloader -->
-        <div class="tool-card surface-card rounded-xl p-5 space-y-3" data-keywords="osmdownloader openstreetmap spatial downloader highways buildings waterways aoi">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs px-2 py-0.5 rounded subtle-box text-accent font-semibold">Tool 03</span>
-                <h3 class="font-mono text-base font-bold">OSMDownloader</h3>
-                <span class="text-xs" style="color: var(--text-muted);">— OpenStreetMap Spatial Downloader (<code>OSMDOwnloader.tool</code>)</span>
-              </div>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Downloads OpenStreetMap vector features for a specified area of interest and converts the extracted geometries into geodatabase feature classes for use in ArcGIS Pro.
-              </p>
-            </div>
-            <button onclick="copyToolSnippet('OSMDownloader')" class="no-print btn-outline px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 shrink-0">
-              <i class="fa-regular fa-copy text-accent"></i>
-              <span>Copy Example Snippet</span>
-            </button>
-          </div>
-
-          <details class="tool-detail subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>Tool Structure &amp; Script Files</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-3" style="border-color: var(--border-color);">
-              <div>
-                <div class="font-mono font-semibold mb-1">Key Inputs &amp; Outputs</div>
-                <ul class="space-y-1 font-mono text-[11px]" style="color: var(--text-secondary);">
-                  <li>• Area of Interest extent or boundary layer</li>
-                  <li>• Target OSM feature categories / tags</li>
-                  <li>• Output Geodatabase workspace</li>
-                </ul>
-              </div>
-              <div>
-                <div class="font-mono font-semibold mb-1">Archived Scripts in .atbx</div>
-                <p class="leading-relaxed" style="color: var(--text-secondary);">
-                  Includes <code>OSMDOwnloader.tool/tool.script.execute.py</code>, <code>tool.script.validate.py</code>, and <code>tool.content</code> configuration files.
-                </p>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- TOOL 4: BasemapLoader -->
-        <div class="tool-card surface-card rounded-xl p-5 space-y-3" data-keywords="basemaploader automated basemap reference layer loader arcpy.mp">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs px-2 py-0.5 rounded subtle-box text-accent font-semibold">Tool 04</span>
-                <h3 class="font-mono text-base font-bold">BasemapLoader</h3>
-                <span class="text-xs" style="color: var(--text-muted);">— Basemap &amp; Reference Layer Loader (<code>BasemapLoader.tool</code>)</span>
-              </div>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Automates loading basemaps and reference layers into an active ArcGIS Pro map project (<code>arcpy.mp.ArcGISProject</code>) to speed up map setup and standardise project layouts.
-              </p>
-            </div>
-            <button onclick="copyToolSnippet('BasemapLoader')" class="no-print btn-outline px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 shrink-0">
-              <i class="fa-regular fa-copy text-accent"></i>
-              <span>Copy Example Snippet</span>
-            </button>
-          </div>
-
-          <details class="tool-detail subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>Tool Structure &amp; Script Files</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-3" style="border-color: var(--border-color);">
-              <div>
-                <div class="font-mono font-semibold mb-1">Key Inputs</div>
-                <ul class="space-y-1 font-mono text-[11px]" style="color: var(--text-secondary);">
-                  <li>• Target ArcGIS Pro Map Frame</li>
-                  <li>• Basemap / Reference Layer selection</li>
-                </ul>
-              </div>
-              <div>
-                <div class="font-mono font-semibold mb-1">Archived Scripts in .atbx</div>
-                <p class="leading-relaxed" style="color: var(--text-secondary);">
-                  Includes <code>BasemapLoader.tool/tool.script.execute.py</code>, <code>tool.content</code>, and <code>tool.content.rc</code> resource definitions.
-                </p>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- TOOL 5: BatchConvertPytToAtbx -->
-        <div class="tool-card surface-card rounded-xl p-5 space-y-3" data-keywords="batchconvertpyttoatbx batch pyt to atbx toolbox converter migration">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs px-2 py-0.5 rounded subtle-box text-accent font-semibold">Tool 05</span>
-                <h3 class="font-mono text-base font-bold">BatchConvertPytToAtbx</h3>
-                <span class="text-xs" style="color: var(--text-muted);">— Batch <code>.pyt</code> to <code>.atbx</code> Converter (<code>BatchConvertPytToAtbx.tool</code>)</span>
-              </div>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Batch-converts Python toolboxes (<code>.pyt</code>) in a folder or workspace into modern ArcGIS Pro toolboxes (<code>.atbx</code>).
-              </p>
-            </div>
-            <button onclick="copyToolSnippet('BatchConvertPytToAtbx')" class="no-print btn-outline px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 shrink-0">
-              <i class="fa-regular fa-copy text-accent"></i>
-              <span>Copy Example Snippet</span>
-            </button>
-          </div>
-
-          <details class="tool-detail subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>Tool Structure &amp; Script Files</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-3" style="border-color: var(--border-color);">
-              <div>
-                <div class="font-mono font-semibold mb-1">Key Inputs &amp; Outputs</div>
-                <ul class="space-y-1 font-mono text-[11px]" style="color: var(--text-secondary);">
-                  <li>• Input folder or <code>.pyt</code> toolbox files</li>
-                  <li>• Output folder for generated <code>.atbx</code> files</li>
-                </ul>
-              </div>
-              <div>
-                <div class="font-mono font-semibold mb-1">Archived Scripts in .atbx</div>
-                <p class="leading-relaxed" style="color: var(--text-secondary);">
-                  Includes <code>BatchConvertPytToAtbx.tool/tool.script.execute.py</code>, <code>tool.script.validate.py</code>, and <code>tool.content</code> metadata.
-                </p>
-              </div>
-            </div>
-          </details>
-        </div>
-
-      </div>
-
-      <!-- Page Footer Navigation -->
-      <div class="no-print pt-4 flex items-center justify-between text-xs sm:text-sm">
-        <button onclick="navigateTo('experience')" class="btn-outline px-4 py-2 rounded-lg">
-          ← Back to Experience &amp; Skills
-        </button>
-        <button onclick="navigateTo('education')" class="btn-primary px-4 py-2 rounded-lg">
-          Next: Education &amp; Coursework →
-        </button>
-      </div>
-
     </section>
-
-    <!-- ========================================================================
-         PAGE 4: EDUCATION & COURSEWORK (#education)
-         ======================================================================== -->
-    <section id="page-education" class="page-section space-y-8">
-      
-      <div class="border-b pb-4 flex flex-wrap items-end justify-between gap-4" style="border-color: var(--border-color);">
-        <div>
-          <p class="text-xs font-mono uppercase tracking-wider text-accent">Academic Credentials &amp; Official Transcripts</p>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Education &amp; Coursework</h1>
-          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
-            International graduate and undergraduate degrees evaluated as equivalent Canadian qualifications by World Education Services (WES).
-          </p>
-        </div>
-        <span class="font-mono text-xs px-3 py-1.5 rounded-lg subtle-box">
-          WES Evaluated Canadian Equivalency
-        </span>
-      </div>
-
-      <div class="space-y-5">
-
-        <!-- Degree 1: BCIT BTech in GIS -->
-        <div class="surface-card rounded-xl p-6 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">British Columbia Institute of Technology (BCIT), Burnaby, BC</span>
-              <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Bachelor of Technology (BTech) in Geographic Information Systems</h2>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">2025 – Expected 2027</span>
-          </div>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-            <strong>66.00 Credits Completed | Overall GPA: 78%</strong> (Fall 2025 GPA: 76%, Winter 2026 GPA: 80%; all Advanced Diploma GIS technical coursework completed, remaining liberal studies in progress).<br />
-            <strong>Core Technical Coursework:</strong> Spatial Analysis (91%), Management Issues in GIS (89%), ArcGIS 1: Introduction (87%), ArcGIS 2: Data Management/Analysis (86%), GIS Digital Map/Cartography (84%), GIS Project (13.0 credits, 82%), GIS Computing and the Internet (82%), ArcGIS 3: Customisation/Modelling (81%), Geospatial Systems Management (81%), GIS Programming 1 &amp; 2, GIS Database Systems 1 &amp; 2, 3D GIS, GIS Remote Sensing, CAD for GIS.
-          </p>
-
-          <details class="subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>View Official BCIT Transcript Course List (66.00 Earned Credits, Overall GPA: 78%)</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5" style="border-color: var(--border-color);">
-              <div class="sm:col-span-2 font-mono font-semibold text-accent pb-1">
-                Fall 2025 (Earned Hours: 30.00 | Term GPA: 76%)
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7010 — GIS Programming 1 (3.00 Cr)</span>
-                <span class="font-mono">78%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7100 — Fundamentals of GIS (3.00 Cr)</span>
-                <span class="font-mono">68%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7108 — Fundamentals of Mapping (3.00 Cr)</span>
-                <span class="font-mono">65%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7111 — CAD For GIS (3.00 Cr)</span>
-                <span class="font-mono">73%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7120 — GIS Project/Practicum Planning (3.00 Cr)</span>
-                <span class="font-mono">76%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7128 — ArcGIS 1: Introduction (3.00 Cr)</span>
-                <span class="font-mono">87%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7130 — GIS Comp and the Internet (3.00 Cr)</span>
-                <span class="font-mono">82%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 7132 — GIS Database Systems 1 (3.00 Cr)</span>
-                <span class="font-mono">67%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8118 — GIS Remote Sensing (3.00 Cr)</span>
-                <span class="font-mono">74%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8128 — ArcGIS 2: Data Mgmt/Analysis (3.00 Cr)</span>
-                <span class="font-mono">86%</span>
-              </div>
-
-              <div class="sm:col-span-2 font-mono font-semibold text-accent pt-2 pb-1">
-                Winter 2026 (Earned Hours: 36.00 | Term GPA: 80%)
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8010 — GIS Programming 2 (3.00 Cr)</span>
-                <span class="font-mono">67%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8100 — 3D GIS (3.00 Cr)</span>
-                <span class="font-mono">78%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8106 — Spatial Analysis (3.00 Cr)</span>
-                <span class="font-mono">91%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8107 — GIS Digital Map/Cartography (3.00 Cr)</span>
-                <span class="font-mono">84%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8109 — Geospatial Systems Management (2.00 Cr)</span>
-                <span class="font-mono">81%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8110 — Management Issues in GIS (3.00 Cr)</span>
-                <span class="font-mono">89%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8125 — GIS Project (13.00 Cr)</span>
-                <span class="font-mono">82%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8132 — GIS Database Systems 2 (3.00 Cr)</span>
-                <span class="font-mono">65%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>GIST 8138 — ArcGIS 3: Customization/Model (3.00 Cr)</span>
-                <span class="font-mono">81%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b sm:col-span-2" style="border-color: var(--border-color);">
-                <span>Fall 2026 Work in Progress (13.00 Cr): BCST 1170 (Intro to Journalism), BUSA 7250 (Management Skills/Applications), LIBS 7001 (Critical Reading &amp; Writing), LIBS 7002 (Applied Ethics), TMGT 7133 (Law for Intelligence Business)</span>
-                <span class="font-mono shrink-0 ml-2">In Progress</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- Degree 2: Stockholm University MSc -->
-        <div class="surface-card rounded-xl p-6 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Stockholm University, Sweden (with Exchange at Warsaw School of Economics, Poland)</span>
-              <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Master of Science (MSc) in Management (Operations Management and Control)</h2>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">2014 – 2016 (120 ECTS / hp)</span>
-          </div>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-            <strong>120 ECTS / hp</strong> (Completed June 2, 2016), including 35.5 hp of credited exchange studies at the Warsaw School of Economics (SGH), Poland.<br />
-            <strong>Notable Analytical &amp; Management Coursework:</strong> Qualitative Research [A], Management Control and Financial Analysis [B], Purchasing and Distribution Logistics [B], Product and Service Design [B], Project Leadership and Change Management [B], Performance Management [C], plus SGH Warsaw exchange coursework in Big Data, Financial Engineering, Corporate Financial Risk Management, Logistics Management, and Fundamentals of Project Management.
-          </p>
-
-          <details class="subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>View Official MSc Transcript Course List (Stockholm University &amp; Warsaw School of Economics)</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5" style="border-color: var(--border-color);">
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5824 — Qualitative Research (7.5 hp)</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5429 — Management Control and Financial Analysis (7.5 hp)</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5432 — Purchasing and Distribution Logistics (7.5 hp)</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5430 — Product and Service Design (7.5 hp)</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5434 — Project Leadership and Change Management (7.5 hp)</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE4422 — Performance Management (7.5 hp)</span>
-                <span class="font-mono">C</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5428 — Production Management and Services Delivery (7.5 hp)</span>
-                <span class="font-mono">D</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5431 — Society and Industry in Transformation (7.5 hp)</span>
-                <span class="font-mono">D</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>FE5956 — Master's Dissertation in Management (30.0 hp)</span>
-                <span class="font-mono">D</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Warsaw School of Economics — 223091-0421 Big Data (3 ECTS / 3.0 hp)</span>
-                <span class="font-mono">Credited</span>
-              </div>
-              <div class="flex justify-between py-1 border-b sm:col-span-2" style="border-color: var(--border-color);">
-                <span>Warsaw School of Economics — Studies abroad in Business Administration (32.5 hp): Logistics Mgmt (3 ECTS), Financial Engineering (3 ECTS), Corporate Financial Risk Mgmt (3 ECTS), Fundamentals of Project Mgmt (3 ECTS), New Models of Urban Entrepreneurship (3 ECTS), Tools and techniques of Events organization (6 ECTS), Brand Mgmt in Intl Market (4.5 ECTS), Social Media Marketing Strategies (3 ECTS), Mgmt in a Logistic Company of the Future (CEMS) (4 ECTS)</span>
-                <span class="font-mono shrink-0 ml-2">Credited</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- Degree 3: IBA University of Dhaka MBA -->
-        <div class="surface-card rounded-xl p-6 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Institute of Business Administration (IBA), University of Dhaka, Bangladesh</span>
-              <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Master of Business Administration (MBA), Major in Finance</h2>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">2012 – 2017</span>
-          </div>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-            <strong>CGPA: 2.50 / 4.00</strong> (Admission: February 2012, Completion: June 2017; 9 foundation courses waived on the basis of prior IBA BBA degree).<br />
-            <strong>Notable Coursework:</strong> Financial Information Analysis [A], Managerial Communication [B+], Buyer Behavior [B+], Internship Program [B+], Market Research [B], Comprehensive Exam [B], Management of Organizations [C+], Financial Institutions &amp; Markets [C+], Statistics and Decision Analysis [C], Business Strategy [C].
-          </p>
-
-          <details class="subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>View Official MBA Transcript Course List (IBA, University of Dhaka)</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5" style="border-color: var(--border-color);">
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>F 608 — Financial Information Analysis</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>C 501 — Managerial Communication</span>
-                <span class="font-mono">B+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>M 603 — Buyer Behavior</span>
-                <span class="font-mono">B+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>M 609 — Market Research</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>W 501 — Management of Organizations</span>
-                <span class="font-mono">C+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>F 602 — Financial Institutions &amp; Markets</span>
-                <span class="font-mono">C+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>K 502 — Statistics and Decision Analysis</span>
-                <span class="font-mono">C</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>W 650 — Business Strategy</span>
-                <span class="font-mono">C</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>A 501 — Financial Accounting</span>
-                <span class="font-mono">D+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>F 603 — International Finance</span>
-                <span class="font-mono">D+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>F 605 — Portfolio Management and Investment Analysis</span>
-                <span class="font-mono">D+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Internship Program* &amp; Comprehensive Exam*</span>
-                <span class="font-mono">B+ / B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b sm:col-span-2" style="border-color: var(--border-color);">
-                <span>Waived Foundation Courses (W): K 501 (Business Math &amp; Probabilities), L 501 (Legal Env. of Business), A 502 (Management Accounting), E 501 (Managerial Economics), F 501 (Financial Theory &amp; Practices), H 501 (Managing People at Work), K 503 (Management Information Systems), M 501 (Marketing Theory &amp; Practices), P 501 (Managing Operations)</span>
-                <span class="font-mono shrink-0 ml-2">W</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- Degree 4: IBA University of Dhaka BBA -->
-        <div class="surface-card rounded-xl p-6 space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs text-accent font-semibold">Institute of Business Administration (IBA), University of Dhaka, Bangladesh</span>
-              <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Bachelor of Business Administration (BBA), Major in Finance</h2>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">2007 – 2011</span>
-          </div>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-            <strong>CGPA: 3.09 / 4.00</strong> (Admission: February 2007, Completion: June 2011).<br />
-            <strong>Notable Quantitative, Analytical &amp; Finance Coursework:</strong> Mathematics for Decision Making [A], Quantitative Analysis [A], Computer Applications [A], Operations Management [A], Introduction to Economic Geography [A], International Finance [A], Sociology [A], English Language [A], Econometrics [B+], Research Methods [B+], Financial Information Analysis [B+], Managerial Economics [B+], Corporate Finance [B+], Financial Management II [B+], Public Finance [B+], Taxation [B+], Management Information Systems [B].
-          </p>
-
-          <details class="subtle-box rounded-lg p-3.5 text-xs">
-            <summary class="cursor-pointer font-mono font-medium text-accent flex items-center justify-between">
-              <span>View Official BBA Transcript Course List (IBA, University of Dhaka)</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </summary>
-            <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5" style="border-color: var(--border-color);">
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Introduction to Economic Geography</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Quantitative Analysis</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Mathematics for Decision Making</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Operations Management</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Computer Applications</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>International Finance</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Sociology &amp; English Language</span>
-                <span class="font-mono">A</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Econometrics, Research Methods, Managerial Economics</span>
-                <span class="font-mono">B+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Corporate Finance, Financial Mgmt II, Financial Info Analysis, Public Finance, Taxation</span>
-                <span class="font-mono">B+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Marketing Mgmt, Entrepreneurship, HRM, Psychology, Bangladesh Studies</span>
-                <span class="font-mono">B+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Financial Accounting II, Legal Environment of Business, Management Accounting, Financial Mgmt I</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Business Ethics &amp; Leadership, Intl Business Environment, MIS, Business Strategy &amp; Policy</span>
-                <span class="font-mono">B</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Business Communication, Macro Economics, Business Statistics</span>
-                <span class="font-mono">C+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Organizational Behavior, Financial Accounting I, Intro to Humanities, Micro Economics, Financial Markets &amp; Institutions</span>
-                <span class="font-mono">C</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Principles of Management, Principles of Marketing, Portfolio Management</span>
-                <span class="font-mono">D+</span>
-              </div>
-              <div class="flex justify-between py-1 border-b" style="border-color: var(--border-color);">
-                <span>Comprehensive Examination* &amp; Internship Program*</span>
-                <span class="font-mono">B+ / B</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-      </div>
-
-      <!-- Page Footer Navigation -->
-      <div class="no-print pt-4 flex items-center justify-between text-xs sm:text-sm">
-        <button onclick="navigateTo('toolbox')" class="btn-outline px-4 py-2 rounded-lg">
-          ← Back to ArcGIS Toolbox
-        </button>
-        <button onclick="navigateTo('certifications')" class="btn-primary px-4 py-2 rounded-lg">
-          Next: Certifications →
-        </button>
-      </div>
-
-    </section>
-
-    <!-- ========================================================================
-         PAGE 5: CERTIFICATIONS & CONTINUING EDUCATION (#certifications)
-         ======================================================================== -->
-    <section id="page-certifications" class="page-section space-y-8">
-      
-      <div class="border-b pb-4" style="border-color: var(--border-color);">
-        <p class="text-xs font-mono uppercase tracking-wider text-accent">Verified Professional Credentials &amp; Training</p>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Certifications, Licences &amp; Scholarships</h1>
-      </div>
-
-      <!-- 1. Spotlight: Three Google Data Analytics & Business Intelligence Professional Certificates -->
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-serif text-xl font-bold">Google Data Analytics &amp; Business Intelligence Professional Certificates</h2>
-          <span class="font-mono text-xs text-accent">20 Verified Courses Completed (Aug 2026)</span>
-        </div>
-
-        <div class="space-y-4">
-          <!-- Google Cert 1: Advanced Data Analytics -->
-          <div class="surface-card rounded-xl p-6 space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <span class="font-mono text-xs text-accent font-semibold">Google / Coursera Professional Certificate • 7 Courses</span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Google Advanced Data Analytics Professional Certificate</h3>
-              </div>
-              <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">Issued Aug 12, 2026</span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-              <strong>Completed Courses (7):</strong> (1) Foundations of Data Science; (2) Go Beyond the Numbers: Translate Data into Insights; (3) The Power of Statistics; (4) Regression Analysis: Simplify Complex Data Relationships; (5) The Nuts and Bolts of Machine Learning; (6) Google Advanced Data Analytics Capstone; (7) Accelerate Your Job Search with AI.
-            </p>
-            <div class="pt-2 border-t flex items-center justify-between text-xs font-mono" style="border-color: var(--border-color);">
-              <span style="color: var(--text-muted);">Credential ID: 4GA65QVI137E</span>
-              <a href="https://coursera.org/verify/professional-cert/4GA65QVI137E" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-                Verify Certificate on Coursera ↗
-              </a>
-            </div>
-          </div>
-
-          <!-- Google Cert 2: Business Intelligence -->
-          <div class="surface-card rounded-xl p-6 space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <span class="font-mono text-xs text-accent font-semibold">Google / Coursera Professional Certificate • 4 Courses</span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Google Business Intelligence Professional Certificate</h3>
-              </div>
-              <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">Issued Aug 11, 2026</span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-              <strong>Completed Courses (4):</strong> (1) Foundations of Business Intelligence; (2) The Path to Insights: Data Models and Pipelines; (3) Decisions, Decisions: Dashboards and Reports; (4) Accelerate Your Job Search with AI.
-            </p>
-            <div class="pt-2 border-t flex items-center justify-between text-xs font-mono" style="border-color: var(--border-color);">
-              <span style="color: var(--text-muted);">Credential ID: 2ZDSWBAV2GTJ</span>
-              <a href="https://coursera.org/verify/professional-cert/2ZDSWBAV2GTJ" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-                Verify Certificate on Coursera ↗
-              </a>
-            </div>
-          </div>
-
-          <!-- Google Cert 3: Data Analytics -->
-          <div class="surface-card rounded-xl p-6 space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <span class="font-mono text-xs text-accent font-semibold">Google / Coursera Professional Certificate • 9 Courses</span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">Google Data Analytics Professional Certificate</h3>
-              </div>
-              <span class="font-mono text-xs px-2.5 py-1 rounded subtle-box">Issued Aug 10, 2026</span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-              <strong>Completed Courses (9):</strong> (1) Foundations: Data, Data, Everywhere; (2) Ask Questions to Make Data-Driven Decisions; (3) Prepare Data for Exploration; (4) Process Data from Dirty to Clean; (5) Analyze Data to Answer Questions; (6) Share Data Through the Art of Visualization; (7) Introduction to Data Analysis Using Python; (8) Google Data Analytics Capstone: Complete a Case Study; (9) Accelerate Your Job Search with AI.
-            </p>
-            <div class="pt-2 border-t flex items-center justify-between text-xs font-mono" style="border-color: var(--border-color);">
-              <span style="color: var(--text-muted);">Credential ID: UVCBF8P9180H</span>
-              <a href="https://coursera.org/verify/professional-cert/UVCBF8P9180H" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-                Verify Certificate on Coursera ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Additional Data, Python, Excel & Project Management Certificates -->
-      <div class="space-y-4">
-        <h2 class="font-serif text-xl font-bold">Python, Advanced Excel &amp; Project Management Credentials</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono" style="color: var(--text-muted);">Macquarie University / Coursera • Oct 15, 2023 (4 Courses)</div>
-              <h3 class="font-serif font-bold text-base mt-1">Excel Skills for Business Specialisation</h3>
-              <p class="text-xs mt-1.5" style="color: var(--text-secondary);">
-                Completed 4 courses: Essentials, Intermediate I, Intermediate II, and Advanced Excel Skills for Business (dashboards, data validation, automation, forecasting, and modelling).
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/specialization/USUPSTSDEBNL" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify Specialisation (USUPSTSDEBNL)</span>
-              <span>↗</span>
-            </a>
-          </div>
-
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono" style="color: var(--text-muted);">Google / Coursera • Oct 17, 2024</div>
-              <h3 class="font-serif font-bold text-base mt-1">Using Python to Interact with the Operating System</h3>
-              <p class="text-xs mt-1.5" style="color: var(--text-secondary);">
-                Regular expressions, file system manipulation, subprocess management, bash scripting, and automated Python workflow execution.
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/XJ0Q6AK84738" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify Course (XJ0Q6AK84738)</span>
-              <span>↗</span>
-            </a>
-          </div>
-
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono" style="color: var(--text-muted);">Google / Coursera • Apr 28, 2024</div>
-              <h3 class="font-serif font-bold text-base mt-1">Crash Course on Python</h3>
-              <p class="text-xs mt-1.5" style="color: var(--text-secondary);">
-                Python syntax, data structures, object-oriented programming foundations, and automation script design.
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/X8P97VKBCZNJ" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify Course (X8P97VKBCZNJ)</span>
-              <span>↗</span>
-            </a>
-          </div>
-
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono" style="color: var(--text-muted);">Google / Coursera • Aug 8, 2023</div>
-              <h3 class="font-serif font-bold text-base mt-1">Foundations of Project Management</h3>
-              <p class="text-xs mt-1.5" style="color: var(--text-secondary);">
-                Project lifecycle management, stakeholder alignment, milestone tracking, and organisational change management.
-              </p>
-            </div>
-            <a href="https://coursera.org/verify/Q5PUSHCD5DUM" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t font-mono text-xs text-accent hover:underline inline-flex items-center justify-between" style="border-color: var(--border-color);">
-              <span>Verify Course (Q5PUSHCD5DUM)</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Esri Geospatial & Spatial Data Science MOOCs -->
-      <div class="space-y-4">
-        <h2 class="font-serif text-xl font-bold">Esri Geospatial &amp; Spatial Data Science MOOCs</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-mono" style="color: var(--text-muted);">
-                <span>Esri MOOC (6 Weeks)</span>
-                <span>Completed Oct 28, 2026</span>
-              </div>
-              <h3 class="font-serif font-bold text-base mt-1.5">Make an Impact with Enterprise GIS</h3>
-            </div>
-            <div class="mt-4 pt-3 border-t text-xs font-mono text-accent" style="border-color: var(--border-color);">
-              Verified Esri Training Record
-            </div>
-          </div>
-
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-mono" style="color: var(--text-muted);">
-                <span>Esri MOOC (6 Weeks)</span>
-                <span>Completed Oct 6, 2026</span>
-              </div>
-              <h3 class="font-serif font-bold text-base mt-1.5">The ArcGIS Imagery MOOC: Foundations and Frontiers</h3>
-            </div>
-            <div class="mt-4 pt-3 border-t text-xs font-mono text-accent" style="border-color: var(--border-color);">
-              Verified Esri Training Record
-            </div>
-          </div>
-
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-mono" style="color: var(--text-muted);">
-                <span>Esri MOOC (6 Weeks)</span>
-                <span>Completed Oct 25, 2025</span>
-              </div>
-              <h3 class="font-serif font-bold text-base mt-1.5">Spatial Data Science: The New Frontier in Analytics</h3>
-            </div>
-            <div class="mt-4 pt-3 border-t text-xs font-mono text-accent" style="border-color: var(--border-color);">
-              Verified Esri Official Learning Transcript
-            </div>
-          </div>
-
-          <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-mono" style="color: var(--text-muted);">
-                <span>Esri MOOC (6 Weeks)</span>
-                <span>Completed Mar 7, 2025</span>
-              </div>
-              <h3 class="font-serif font-bold text-base mt-1.5">Going Places with Spatial Analysis</h3>
-            </div>
-            <div class="mt-4 pt-3 border-t text-xs font-mono text-accent" style="border-color: var(--border-color);">
-              Verified Esri Official Learning Transcript
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Banking, Financial Analysis, Licences & International Scholarships -->
-      <div class="surface-card rounded-xl p-6 space-y-4">
-        <h2 class="font-serif text-xl font-bold border-b pb-2" style="border-color: var(--border-color);">
-          Licences, Financial Analysis Training &amp; International Scholarships
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <div class="font-mono text-xs text-accent font-semibold uppercase">Regulatory Licences</div>
-            <ul class="list-disc list-outside ml-4 space-y-1">
-              <li>Pilot Certificate – Small Remotely Piloted Aircraft (VLOS), Basic Operations (Transport Canada RPAS Licence)</li>
-              <li>Valid BC Class 5 Driver's Licence</li>
-            </ul>
-          </div>
-
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <div class="font-mono text-xs text-accent font-semibold uppercase">Banking &amp; Credit Analysis</div>
-            <ul class="list-disc list-outside ml-4 space-y-1">
-              <li>Credit Skills Assessment — Omega Performance (Mar 2018)</li>
-              <li>Treasury Management in Banks — Financial Excellence Ltd. (Nov 2013)</li>
-              <li>Financial Analysis for Bankers &amp; Foundation Training Course on Banking — BIBM (2011–2012)</li>
-            </ul>
-          </div>
-
-          <div class="subtle-box rounded-lg p-4 space-y-1.5">
-            <div class="font-mono text-xs text-accent font-semibold uppercase">International Scholarships</div>
-            <ul class="list-disc list-outside ml-4 space-y-1">
-              <li>Swedish Institute Study Scholarship (2014)</li>
-              <li>Erasmus Study Scholarship for Exchange Students (2015)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Page Footer Navigation -->
-      <div class="no-print pt-4 flex items-center justify-between text-xs sm:text-sm">
-        <button onclick="navigateTo('education')" class="btn-outline px-4 py-2 rounded-lg">
-          ← Back to Education &amp; Coursework
-        </button>
-        <button onclick="navigateTo('overview')" class="btn-outline px-4 py-2 rounded-lg">
-          Return to Overview ↑
-        </button>
-      </div>
-
-    </section>
-
   </main>
 
-  <!-- ==========================================================================
-       CALM, MINIMAL FOOTER
-       ========================================================================== -->
-  <footer class="no-print border-t py-6 text-xs" style="border-color: var(--border-color); color: var(--text-muted);">
-    <div class="max-w-[920px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>
-        © 2026 Esha Karim • British Columbia, Canada
-      </div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="mailto:ekarim4@my.bcit.ca" class="hover:underline">ekarim4@my.bcit.ca</a>
-        <span>•</span>
-        <a href="https://www.linkedin.com/in/eshakarim" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>
-        <span>•</span>
-        <a href="https://github.com/EshaKarim" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
-      </div>
-    </div>
-  </footer>
+  <footer id="site-footer"></footer>
 
-  <!-- SUBTLE NOTIFICATION TOAST -->
-  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden surface-card rounded-lg px-4 py-3 shadow-lg text-xs max-w-sm">
-    <div class="flex items-center gap-2.5">
-      <i class="fa-solid fa-circle-check text-accent"></i>
-      <span id="toast-text" class="font-medium"></span>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       SCRIPTS: MULTI-PAGE ROUTING, ADAPTIVE THEME & FILTERS
-       ========================================================================== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/gis-data.js"></script>
   <script>
-    // 1. Multi-Page Navigation Router
-    const validPages = ['overview', 'experience', 'toolbox', 'education', 'certifications'];
+    document.addEventListener("DOMContentLoaded", () => {
+      const mapEl = document.getElementById("home-journey-map");
+      if (!mapEl || typeof L === "undefined") return;
+      const map = L.map(mapEl, { scrollWheelZoom: false }).setView([40, 5], 2);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 18
+      }).addTo(map);
 
-    function navigateTo(pageId, updateHash = true) {
-      if (!validPages.includes(pageId)) pageId = 'overview';
-
-      document.querySelectorAll('.page-section').forEach(sec => {
-        sec.classList.remove('active');
+      const stops = window.EK_DATA.JOURNEY_STOPS;
+      const latlngs = stops.map((s) => s.coords);
+      L.polyline(latlngs, { color: "#0f766e", weight: 2, dashArray: "6 6", opacity: 0.75 }).addTo(map);
+      stops.forEach((s) => {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div style="width:14px;height:14px;border-radius:50%;background:${s.color};border:2.5px solid #fff;box-shadow:0 0 12px ${s.color}"></div>`,
+          iconSize: [14, 14], iconAnchor: [7, 7]
+        });
+        L.marker(s.coords, { icon }).addTo(map).bindPopup(`<strong>${s.name}</strong><br><span class="xsmall mono">${s.years} · ${s.tag}</span>`);
       });
-      const targetSection = document.getElementById('page-' + pageId);
-      if (targetSection) targetSection.classList.add('active');
 
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
+      const views = {
+        origin: [[24.2, 89.8], 6],
+        europe: [[55.8, 19.5], 5],
+        habitat: [[49.24, -122.5], 9],
+        world: [[40, 5], 2]
+      };
+      document.querySelectorAll("[data-home-fly]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [center, zoom] = views[btn.dataset.homeFly];
+          map.flyTo(center, zoom, { duration: 1.1 });
+        });
       });
-      const activeNav = document.getElementById('nav-' + pageId);
-      if (activeNav) activeNav.classList.add('active');
-
-      if (updateHash) {
-        history.replaceState(null, null, '#' + pageId);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const initialHash = window.location.hash.replace('#', '');
-      if (validPages.includes(initialHash)) {
-        navigateTo(initialHash, false);
-      }
-      initTheme();
     });
-
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (validPages.includes(hash)) {
-        navigateTo(hash, false);
-      }
-    });
-
-    // 2. Adaptive Theme System (Auto / Light / Dark)
-    let currentThemeMode = localStorage.getItem('ek_theme_mode') || 'auto';
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function applyTheme(mode) {
-      const htmlEl = document.documentElement;
-      const isSystemDark = mediaQuery.matches;
-      const shouldBeDark = mode === 'dark' || (mode === 'auto' && isSystemDark);
-
-      if (shouldBeDark) {
-        htmlEl.classList.add('dark');
-      } else {
-        htmlEl.classList.remove('dark');
-      }
-
-      ['auto', 'light', 'dark'].forEach(m => {
-        const btn = document.getElementById('theme-' + m);
-        if (!btn) return;
-        if (m === mode) {
-          btn.style.backgroundColor = 'var(--bg-surface)';
-          btn.style.color = 'var(--accent)';
-          btn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.06)';
-        } else {
-          btn.style.backgroundColor = 'transparent';
-          btn.style.color = 'var(--text-secondary)';
-          btn.style.boxShadow = 'none';
-        }
-      });
-    }
-
-    function setThemeMode(mode) {
-      currentThemeMode = mode;
-      localStorage.setItem('ek_theme_mode', mode);
-      applyTheme(mode);
-    }
-
-    function initTheme() {
-      applyTheme(currentThemeMode);
-      mediaQuery.addEventListener('change', () => {
-        if (currentThemeMode === 'auto') {
-          applyTheme('auto');
-        }
-      });
-    }
-
-    // 3. Experience Role Filter (All | GIS | Other)
-    function filterExperience(category) {
-      ['all', 'gis', 'other'].forEach(cat => {
-        const btn = document.getElementById('exp-filter-' + cat);
-        if (btn) {
-          btn.classList.toggle('active', cat === category);
-        }
-      });
-
-      document.querySelectorAll('.exp-card').forEach(card => {
-        const cardCat = card.getAttribute('data-exp-category');
-        if (category === 'all' || cardCat === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // 4. Toolbox Interactive Search & Expand/Collapse All
-    function filterTools() {
-      const query = (document.getElementById('tool-search-input').value || '').toLowerCase().trim();
-      document.querySelectorAll('.tool-card').forEach(card => {
-        const text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
-        card.style.display = text.includes(query) ? 'block' : 'none';
-      });
-    }
-
-    let allToolsExpanded = false;
-    function toggleAllTools() {
-      allToolsExpanded = !allToolsExpanded;
-      document.querySelectorAll('.tool-detail').forEach(detail => {
-        detail.open = allToolsExpanded;
-      });
-      const btn = document.getElementById('toggle-all-tools-btn');
-      if (btn) {
-        btn.textContent = allToolsExpanded ? 'Collapse All Details' : 'Expand All Details';
-      }
-    }
-
-    // 5. Copyable Python Snippets for Each of the 5 Tools
-    const toolSnippets = {
-      StringSearcher: `import arcpy, re
-# StringSearcher: Multi-field regex/substring search
-with arcpy.da.SearchCursor(in_dataset, ["OID@"] + search_fields) as cur:
-    for row in cur:
-        for idx, fld in enumerate(search_fields, 1):
-            if row[idx] and re.search(search_pattern, str(row[idx]), re.I):
-                arcpy.AddMessage(f"OID {row[0]} | {fld}: {row[idx]}")`,
-      SearchAndExtract: `import arcpy
-# SearchAndExtract: Multi-field query & feature export
-clauses = [f"UPPER({arcpy.AddFieldDelimiters(in_fc, f)}) LIKE '%{kw.upper()}%'" for f in fields]
-arcpy.conversion.ExportFeatures(in_fc, out_fc, where_clause=" OR ".join(clauses))`,
-      OSMDownloader: `import arcpy
-# OSMDownloader: Extract & project OpenStreetMap features within study AOI
-aoi_wgs84 = arcpy.Describe(aoi_layer).extent.projectAs(arcpy.SpatialReference(4326))
-arcpy.management.Project(raw_osm_fc, out_gdb_fc, arcpy.SpatialReference(3005))`,
-      BasemapLoader: `import arcpy
-# BasemapLoader: Load basemap & set CRS in active ArcGIS Pro map
-aprx = arcpy.mp.ArcGISProject("CURRENT")
-m = aprx.activeMap
-m.addBasemap("Topographic")
-m.spatialReference = arcpy.SpatialReference(3005)`,
-      BatchConvertPytToAtbx: `import arcpy, os, glob
-# BatchConvertPytToAtbx: Convert .pyt toolboxes in workspace to .atbx
-for pyt_path in glob.glob(os.path.join(in_workspace, "*.pyt")):
-    arcpy.AddMessage(f"Converting {os.path.basename(pyt_path)} to .atbx...")`
-    };
-
-    function copyToolSnippet(toolName) {
-      const code = toolSnippets[toolName] || '';
-      copyToClipboard(code, `Copied ${toolName} Python snippet`);
-    }
-
-    function copyToClipboard(text, label) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      el.style.position = 'fixed';
-      el.style.opacity = '0';
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand('copy');
-        showToast(label);
-      } catch (e) {
-        showToast(label);
-      }
-      document.body.removeChild(el);
-    }
-
-    function notifyToolboxDownload() {
-      showToast('Downloading ArcGIS_Script_Tools.atbx (Ensure ArcGIS_Script_Tools.atbx is uploaded to your GitHub repo root).');
-    }
-
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const text = document.getElementById('toast-text');
-      text.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3800);
-    }
   </script>
 </body>
 </html>

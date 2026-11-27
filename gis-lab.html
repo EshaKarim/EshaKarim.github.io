@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Web GIS Lab &amp; Dashboards | Esha Karim</title>
+  <meta name="description" content="Six live 100% client-side Web GIS dashboards and tools by Esha Karim — Vancouver Kingsway 2021 Census Dashboard, Geodesic Distance Calculator, Climate Normals, Global Journey Map, WMS Explorer &amp; GIS Dictionary." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .lab-tab {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); font-weight: 600; font-size: 0.88rem;
+      transition: all 0.18s var(--ease);
+    }
+    .lab-tab:hover { border-color: var(--accent-border); color: var(--text); transform: translateY(-1px); }
+    .lab-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 8px 20px -8px var(--accent); }
+    html.dark .lab-tab[aria-selected="true"] { color: #04201d; }
+    .lab-panel { display: none; }
+    .lab-panel.is-active { display: block; animation: fadeUp 0.25s var(--ease); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .elev-ctrl {
+      background: rgba(8, 22, 40, 0.9); color: #e9f9ff; border: 1px solid rgba(0, 242, 255, 0.35);
+      border-radius: 10px; padding: 6px 10px; font-family: var(--font-mono); font-size: 0.78rem;
+      display: flex; align-items: center; gap: 6px; backdrop-filter: blur(8px);
+    }
+    .elev-ctrl input {
+      width: 72px; background: rgba(255,255,255,0.08); border: 1px solid rgba(0, 242, 255, 0.4);
+      border-radius: 6px; color: #00f2ff; font-weight: 700; text-align: right; padding: 2px 6px; font-family: var(--font-mono);
+    }
+
+    .word-cloud {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem;
+      padding: 1.75rem; border-radius: var(--radius); background: var(--bg-sunken); border: 1px solid var(--border);
+    }
+    .wc-pill {
+      border: 1px solid var(--border-strong); background: var(--bg-elev); color: var(--text);
+      border-radius: 999px; font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease);
+      box-shadow: 0 3px 0 var(--border-strong);
+    }
+    .wc-pill:hover, .wc-pill.is-active {
+      background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 18px -4px var(--accent-glow);
+    }
+    html.dark .wc-pill:hover, html.dark .wc-pill.is-active { color: #04201d; }
+    .wc-s1 { font-size: 0.78rem; padding: 0.3rem 0.7rem; }
+    .wc-s2 { font-size: 0.86rem; padding: 0.36rem 0.85rem; }
+    .wc-s3 { font-size: 0.96rem; padding: 0.42rem 0.95rem; }
+    .wc-s4 { font-size: 1.08rem; padding: 0.48rem 1.1rem; }
+    .wc-s5 { font-size: 1.24rem; padding: 0.55rem 1.25rem; }
+
+    .ac-wrap { position: relative; }
+    .ac-list {
+      position: absolute; left: 0; right: 0; top: 100%; z-index: 50; margin-top: 4px;
+      background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 10px;
+      box-shadow: var(--shadow-lg); max-height: 220px; overflow-y: auto; display: none;
+    }
+    .ac-list.is-open { display: block; }
+    .ac-item { padding: 0.55rem 0.85rem; font-size: 0.84rem; cursor: pointer; border-bottom: 1px solid var(--border); }
+    .ac-item:last-child { border-bottom: 0; }
+    .ac-item:hover { background: var(--accent-soft); color: var(--accent); }
+
+    .freq-row { cursor: pointer; }
+    .freq-row.is-selected { background: var(--accent-soft) !important; font-weight: 600; }
+    .swatch { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid rgba(0,0,0,0.2); }
+    .journey-btn-origin { background: linear-gradient(135deg, #006a4e, #047857); color: #fff; border: 0; }
+    .journey-btn-europe { background: linear-gradient(135deg, #1d4ed8, #4338ca); color: #fff; border: 0; }
+    .journey-btn-habitat { background: linear-gradient(135deg, #b91c1c, #dc2626); color: #fff; border: 0; }
+    .journey-btn-origin:hover, .journey-btn-europe:hover, .journey-btn-habitat:hover { color: #fff; filter: brightness(1.1); }
+  </style>
+</head>
+<body data-page="gis-lab">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero page-hero">
+      <canvas class="topo-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Interactive Web GIS Lab</span>
+        </nav>
+        <div class="eyebrow">100% Static GitHub Pages · Zero PHP Required</div>
+        <h1 class="glow-title mt-1">Interactive Web GIS Lab &amp; Spatial Dashboards</h1>
+        <p class="lede mt-2">
+          Every interactive mapping project, chart dashboard, distance calculator, and GIS dictionary from my BCIT Web GIS coursework — re-engineered into fast, client-side JavaScript running natively on GitHub Pages with real Statistics Canada 2021 Census &amp; ECCC climate datasets.
+        </p>
+
+        <div class="tags mt-3">
+          <span class="badge badge-live">Live Interactive Apps (6)</span>
+          <span class="badge"><i class="fa-solid fa-layer-group"></i> Leaflet 1.9.4</span>
+          <span class="badge"><i class="fa-solid fa-chart-pie"></i> Chart.js 4</span>
+          <span class="badge"><i class="fa-solid fa-database"></i> 674 Real Census Blocks</span>
+          <span class="badge"><i class="fa-solid fa-code"></i> PHP → Client JS Port</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab Switcher -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="lab-tabs" role="tablist" aria-label="GIS Lab Applications">
+          <button type="button" class="lab-tab" role="tab" data-tab="census" aria-selected="true">
+            <i class="fa-solid fa-map"></i> <span>1. Census 2021 Dashboard</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" data-tab="distance" aria-selected="false">
+            <i class="fa-solid fa-route"></i> <span>2. Distance Calculator</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" data-tab="climate" aria-selected="false">
+            <i class="fa-solid fa-cloud-sun-rain"></i> <span>3. Vancouver Climate</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" data-tab="journey" aria-selected="false">
+            <i class="fa-solid fa-earth-americas"></i> <span>4. Origin &amp; Habitat Map</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" data-tab="wms" aria-selected="false">
+            <i class="fa-solid fa-layer-group"></i> <span>5. Web GIS &amp; WMS</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" data-tab="dictionary" aria-selected="false">
+            <i class="fa-solid fa-book-atlas"></i> <span>6. GIS Dictionary</span>
+          </button>
+        </div>
+
+        <!-- ==============================================================
+             TAB 1: VANCOUVER KINGSWAY 2021 CENSUS DASHBOARD
+             ============================================================== -->
+        <section class="lab-panel is-active mt-3" id="panel-census" role="tabpanel">
+          <div class="card mb-3">
+            <div class="flex flex-wrap items-center justify-between gap">
+              <div>
+                <span class="card-kicker">Statistics Canada 2021 Census · Vancouver Kingsway</span>
+                <h2 class="mt-1 mb-0" style="font-size:1.75rem;">Population Density Spatial Dashboard</h2>
+                <p class="small muted mt-1 mb-0">
+                  Interactive upgrade of my original BCIT Leaflet Choropleth, Bar Chart, Doughnut Chart &amp; Frequency Table (<code>onepager.html</code> / <code>combined_dashboard.html</code>). Click any density class in the table to cross-filter the map, or type a viewing altitude in metres in the bottom-left elevation box.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-sm">
+                <button type="button" class="btn btn-sm" id="census-reset-btn"><i class="fa-solid fa-rotate-left"></i> Show All 674 Blocks</button>
+                <a href="data/vancouver_kingsway_census2021.csv" download class="btn btn-sm btn-primary"><i class="fa-solid fa-file-csv"></i> Download CSV</a>
+              </div>
+            </div>
+
+            <div class="stats mt-3" id="census-kpis">
+              <div class="stat"><div class="stat-value" id="kpi-blocks">674</div><div class="stat-label">Dissemination Blocks Displayed</div></div>
+              <div class="stat"><div class="stat-value" id="kpi-pop">108,054</div><div class="stat-label">Total 2021 Population</div></div>
+              <div class="stat"><div class="stat-value" id="kpi-avg">7,044</div><div class="stat-label">Weighted Avg Density (ppl/km²)</div></div>
+              <div class="stat"><div class="stat-value" id="kpi-max">77,000</div><div class="stat-label">Peak Block Density (ppl/km²)</div></div>
+            </div>
+          </div>
+
+          <!-- Interactive Leaflet Map -->
+          <div class="card mb-3" style="padding:1rem;">
+            <div class="flex flex-wrap items-center justify-between gap-sm mb-2">
+              <div class="small"><strong><i class="fa-solid fa-map-location-dot text-accent"></i> Spatial Distribution</strong> — 674 Dissemination Blocks (11-Class Blue Ramp · Hover &amp; Click to Inspect)</div>
+              <span class="badge" id="census-filter-label">Filter: All Density Classes</span>
+            </div>
+            <div id="census-map" class="map-frame tall"></div>
+          </div>
+
+          <!-- Synchronized Charts + Frequency Table -->
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-kicker">Chart 01 · Histogram</div>
+              <h3>Frequency Distribution</h3>
+              <p class="xsmall muted">Dissemination blocks across 11 population density bins.</p>
+              <div class="chart-box"><canvas id="census-bar-chart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Chart 02 · Composition</div>
+              <h3>Density Proportions</h3>
+              <p class="xsmall muted">Proportional share of blocks per density class.</p>
+              <div class="chart-box"><canvas id="census-donut-chart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Table · Cross-Filter</div>
+              <h3>Grouped Frequency Table</h3>
+              <p class="xsmall muted">Click any row to filter blocks on the map.</p>
+              <div class="table-wrap" style="max-height:320px;">
+                <table class="table" id="census-freq-table">
+                  <thead>
+                    <tr><th>Class (ppl/km²)</th><th class="num">Blocks</th><th class="num">Share</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 2: GEODESIC DISTANCE CALCULATOR (NO-PHP PORT)
+             ============================================================== -->
+        <section class="lab-panel mt-3" id="panel-distance" role="tabpanel">
+          <div class="callout mb-3">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>GitHub Pages Static Upgrade (Ported from <code>distance.php</code>):</strong> All geocoding (OpenStreetMap Nominatim), Haversine great-circle calculations, geodesic arc rendering, and persistent calculation history (<code>localStorage</code> + CSV export) now run 100% in your browser with zero PHP server required.
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="card stack">
+              <div>
+                <span class="card-kicker">Interactive Geodesic Tool</span>
+                <h2 class="mt-1 mb-0" style="font-size:1.6rem;">Distance "As the Crow Flies"</h2>
+                <p class="small muted mt-1 mb-0">Click anywhere on the map (1st click = Origin <span style="color:var(--success)">●</span>, 2nd click = Destination <span style="color:var(--danger)">●</span>), type a place name, or pick a quick preset route.</p>
+              </div>
+
+              <div class="pills" id="dist-presets">
+                <button type="button" class="pill" data-p1="Dhaka, Bangladesh" data-lat1="23.7771" data-lon1="90.3994" data-p2="Vancouver, BC, Canada" data-lat2="49.2827" data-lon2="-123.1207">Dhaka → Vancouver</button>
+                <button type="button" class="pill" data-p1="BCIT Burnaby, BC" data-lat1="49.2500" data-lon1="-123.0014" data-p2="Chilliwack, BC (DND)" data-lat2="49.1579" data-lon2="-121.9514">BCIT → Chilliwack</button>
+                <button type="button" class="pill" data-p1="Stockholm University, Sweden" data-lat1="59.3652" data-lon1="18.0550" data-p2="Warsaw School of Economics, Poland" data-lat2="52.2089" data-lon2="21.0086">Stockholm → Warsaw</button>
+                <button type="button" class="pill" data-p1="Vancouver, BC" data-lat1="49.2827" data-lon1="-123.1207" data-p2="Squamish, BC" data-lat2="49.7016" data-lon2="-123.1558">Vancouver → Squamish</button>
+              </div>
+
+              <form id="dist-form" class="stack">
+                <div class="field ac-wrap">
+                  <label for="dist-p1"><i class="fa-solid fa-location-dot" style="color:var(--success)"></i> Origin</label>
+                  <input id="dist-p1" class="input" type="text" placeholder="Click map or search origin (3+ chars)…" autocomplete="off" required />
+                  <div id="dist-ac1" class="ac-list"></div>
+                  <input type="hidden" id="dist-lat1" /><input type="hidden" id="dist-lon1" />
+                </div>
+
+                <div class="field ac-wrap">
+                  <label for="dist-p2"><i class="fa-solid fa-location-dot" style="color:var(--danger)"></i> Destination</label>
+                  <input id="dist-p2" class="input" type="text" placeholder="Click map or search destination (3+ chars)…" autocomplete="off" required />
+                  <div id="dist-ac2" class="ac-list"></div>
+                  <input type="hidden" id="dist-lat2" /><input type="hidden" id="dist-lon2" />
+                </div>
+
+                <div class="flex flex-wrap gap-sm">
+                  <button type="submit" class="btn btn-primary" id="dist-calc-btn"><i class="fa-solid fa-calculator"></i> Calculate &amp; Log Route</button>
+                  <button type="button" class="btn" id="dist-reset-btn"><i class="fa-solid fa-rotate-left"></i> Reset Map</button>
+                </div>
+              </form>
+
+              <div id="dist-result" class="card card-accent hidden">
+                <div class="card-kicker">Geodesic Computation</div>
+                <div class="grid grid-3 mt-2" style="gap:0.75rem;">
+                  <div><div class="mono" style="font-size:1.35rem;font-weight:700;color:var(--accent)" id="res-km">—</div><div class="xsmall muted">Kilometres</div></div>
+                  <div><div class="mono" style="font-size:1.35rem;font-weight:700" id="res-mi">—</div><div class="xsmall muted">Statute Miles</div></div>
+                  <div><div class="mono" style="font-size:1.35rem;font-weight:700" id="res-nm">—</div><div class="xsmall muted">Nautical Miles</div></div>
+                </div>
+                <div class="xsmall mono muted mt-2" id="res-meta"></div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:1rem;">
+              <div id="dist-map" class="map-frame tall"></div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="flex flex-wrap items-center justify-between gap-sm mb-2">
+              <div>
+                <h3 class="mb-0">Calculation History (Saved Locally)</h3>
+                <p class="xsmall muted mb-0">Replaces the legacy server-side <code>distances.csv</code> with browser persistence + instant CSV export.</p>
+              </div>
+              <div class="flex gap-sm">
+                <button type="button" class="btn btn-sm" id="dist-export-csv"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                <button type="button" class="btn btn-sm" id="dist-clear-hist"><i class="fa-regular fa-trash-can"></i> Clear</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="dist-history-table">
+                <thead>
+                  <tr><th>Timestamp</th><th>Origin</th><th>Destination</th><th class="num">Distance (km)</th><th class="num">Bearing</th><th>Action</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 3: VANCOUVER CLIMATE NORMALS DASHBOARD
+             ============================================================== -->
+        <section class="lab-panel mt-3" id="panel-climate" role="tabpanel">
+          <div class="card mb-3">
+            <div class="flex flex-wrap items-center justify-between gap">
+              <div>
+                <span class="card-kicker">Environment &amp; Climate Change Canada · Metro Vancouver</span>
+                <h2 class="mt-1 mb-0" style="font-size:1.75rem;">Vancouver Climate Normals Dashboard</h2>
+                <p class="small muted mt-1 mb-0">
+                  Rebuilt from my original <code>vancouver_climate.js</code> lab with multi-station switching across YVR Airport, Vancouver Harbour, and Burnaby SFU (elevation 365 m orographic rainfall contrast!).
+                </p>
+              </div>
+              <div class="pills" id="climate-station-pills"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-2 mb-3">
+            <div class="card" style="padding:1rem;">
+              <div class="small mb-2"><strong><i class="fa-solid fa-location-crosshairs text-accent"></i> Weather Monitoring Stations</strong> — Click any marker to switch dashboard</div>
+              <div id="climate-map" class="map-frame"></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Dual-Axis Climograph</div>
+              <h3>Monthly Precipitation vs. Mean Temperature</h3>
+              <p class="xsmall muted">Combined bar (mm) &amp; line (°C) seasonal signature for <strong id="climate-active-name">Vancouver International Airport</strong>.</p>
+              <div class="chart-box tall"><canvas id="climate-combined-chart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-kicker">Jan – Jun Breakdown</div>
+              <h3>First-Half Precipitation (mm)</h3>
+              <div class="chart-box"><canvas id="climate-precip-chart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Annual Thermal Curve</div>
+              <h3>Mean Daily High &amp; Low (°C)</h3>
+              <div class="chart-box"><canvas id="climate-temp-chart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Tabular Summary</div>
+              <h3>Monthly Normals Table</h3>
+              <div class="table-wrap" style="max-height:320px;">
+                <table class="table" id="climate-table">
+                  <thead>
+                    <tr><th>Month</th><th class="num">High °C</th><th class="num">Mean °C</th><th class="num">Precip mm</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 4: ORIGIN & HABITAT WORLD JOURNEY MAP
+             ============================================================== -->
+        <section class="lab-panel mt-3" id="panel-journey" role="tabpanel">
+          <div class="card mb-3">
+            <div class="flex flex-wrap items-center justify-between gap">
+              <div>
+                <span class="card-kicker">Upgraded Map Gallery · Inspired by Origin &amp; Habitat (map.js)</span>
+                <h2 class="mt-1 mb-0" style="font-size:1.75rem;">Global Academic &amp; Career Journey Map</h2>
+                <p class="small muted mt-1 mb-0">
+                  Interactive cartographic evolution of my original <code>mapgallery.html</code> Origin &amp; Habitat switcher — tracing 19 years across Dhaka, New Delhi, Stockholm, Warsaw, Vancouver, Burnaby &amp; Chilliwack.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-sm">
+                <button type="button" class="btn btn-sm journey-btn-origin" data-fly="origin"><i class="fa-solid fa-plane-departure"></i> Origin (Bangladesh)</button>
+                <button type="button" class="btn btn-sm journey-btn-europe" data-fly="europe"><i class="fa-solid fa-graduation-cap"></i> Europe (Sweden / Poland)</button>
+                <button type="button" class="btn btn-sm journey-btn-habitat" data-fly="habitat"><i class="fa-brands fa-canadian-maple-leaf"></i> Habitat (Canada · BC)</button>
+                <button type="button" class="btn btn-sm" data-fly="world"><i class="fa-solid fa-globe"></i> Full World View</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="card" style="padding:1rem;">
+              <div id="journey-map" class="map-frame tall"></div>
+            </div>
+            <div class="stack" id="journey-stops-list"></div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 5: MULTI-LAYER WEB GIS & WMS EXPLORER
+             ============================================================== -->
+        <section class="lab-panel mt-3" id="panel-wms" role="tabpanel">
+          <div class="card mb-3">
+            <div class="flex flex-wrap items-center justify-between gap">
+              <div>
+                <span class="card-kicker">OGC Web Map Service (WMS) · Multi-Basemap Explorer</span>
+                <h2 class="mt-1 mb-0" style="font-size:1.75rem;">Multi-Layer Web GIS &amp; BC Open WMS Explorer</h2>
+                <p class="small muted mt-1 mb-0">
+                  Re-engineered from my BCIT QGIS Server WMS lab (<code>leaflet_wms.html</code>). Combines five basemaps with live public <strong>DataBC / GeoBC OGC WMS</strong> overlays (British Columbia Digital Road Atlas, Lakes/Rivers &amp; Parks) plus an optional BCIT Student QGIS Server layer toggle and live coordinate inspector.
+                </p>
+              </div>
+              <div class="badge" id="wms-coords"><i class="fa-solid fa-crosshairs"></i> Click map for coordinates</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:1rem;">
+            <div id="wms-map" class="map-frame tall"></div>
+          </div>
+
+          <div class="callout mt-3">
+            <i class="fa-solid fa-server"></i>
+            <div>
+              <strong>About the Legacy BCIT QGIS Server Endpoint:</strong> My original lab connected to <code>gisweb.soce.bcit.ca/qgis-server</code> (which may require campus access or go offline between terms). Use the layer switcher in the top-right corner of the map to toggle reliable public <strong>GeoBC OpenMaps WMS</strong> layers (BC Roads, Waterbodies, Parks) or test the BCIT Student QGIS WMS overlay.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 6: GIS KNOWLEDGE BASE & 3D WORD CLOUD (NO-PHP PORT)
+             ============================================================== -->
+        <section class="lab-panel mt-3" id="panel-dictionary" role="tabpanel">
+          <div class="callout mb-3">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <div>
+              <strong>GitHub Pages Static Upgrade (Ported from <code>learning.php</code>):</strong> Contains all 49 terms from my original PHP GIS dictionary plus 14 enterprise GIS/BI/Practicum terms (63 total), instant category filtering, interactive Word Cloud, AND live client-side fallback to the public Free Dictionary API (<code>api.dictionaryapi.dev</code>) for any general English term!
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <form id="dict-form" class="flex flex-wrap gap-sm items-center">
+              <div class="input-icon" style="flex:1; min-width:240px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="dict-search" class="input" type="text" placeholder="Search GIS terms (e.g., ArcPy, PostGIS, Kriging, EPSG:3005, MCDA) or any English word…" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Define Term</button>
+            </form>
+
+            <div class="pills mt-2" id="dict-cats"></div>
+
+            <div id="dict-answer" class="card card-accent mt-3">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div>
+                  <span class="card-kicker" id="dict-source">Local GIS Dictionary</span>
+                  <h3 class="mt-1 mb-0" id="dict-title">GIS</h3>
+                </div>
+                <span class="tag tag-accent" id="dict-cat-badge">Core GIS</span>
+              </div>
+              <p class="mt-2 mb-0 muted" id="dict-def">Click any pill in the interactive word cloud below or search a term above.</p>
+            </div>
+
+            <div class="word-cloud mt-3" id="dict-cloud"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/gis-data.js"></script>
+  <script src="assets/js/gis-lab.js"></script>
+</body>
+</html>

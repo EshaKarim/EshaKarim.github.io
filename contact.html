@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Collaboration | Esha Karim</title>
+  <meta name="description" content="Get in touch with Esha Karim — GIS, Data Analytics &amp; Business Intelligence Specialist in British Columbia, Canada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-page="contact">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero page-hero">
+      <canvas class="topo-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Contact</span>
+        </nav>
+        <div class="eyebrow">Let's Collaborate · British Columbia, Canada</div>
+        <h1 class="glow-title mt-1">Get In Touch</h1>
+        <p class="lede mt-2">
+          Open to GIS Analyst, Spatial Data Engineer, Business Intelligence, and Data Analytics opportunities across public-sector, environmental, municipal, energy, forestry, and enterprise teams.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout mb-4">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Static GitHub Pages Port (Replacing <code>contact.php</code>):</strong> Because GitHub Pages serves static files without PHP, submitting the form validates your message, launches a pre-filled email straight to <code>ekarim4@my.bcit.ca</code> (or copies it in one click), and records a local inquiry log in your browser with CSV export — mirroring my original <code>contacts.csv</code> log without needing a PHP backend.
+          </div>
+        </div>
+
+        <div class="split">
+          <!-- Direct Channels -->
+          <div class="stack">
+            <div class="card card-accent">
+              <div class="card-kicker">Direct Channels</div>
+              <h2 class="mt-1" style="font-size:1.55rem;">Esha Karim</h2>
+              <p class="small muted">BTech GIS Candidate · MSc · MBA · BBA</p>
+
+              <dl class="kv mt-3">
+                <dt><i class="fa-solid fa-location-dot text-accent"></i> Location</dt>
+                <dd>British Columbia, Canada (Lower Mainland / Fraser Valley)</dd>
+
+                <dt><i class="fa-regular fa-envelope text-accent"></i> Email</dt>
+                <dd class="flex items-center gap-sm">
+                  <a href="mailto:ekarim4@my.bcit.ca" class="mono small">ekarim4@my.bcit.ca</a>
+                  <button type="button" class="btn btn-sm" style="padding:0.2rem 0.5rem;" data-copy="ekarim4@my.bcit.ca" data-copy-label="Email copied"><i class="fa-regular fa-copy"></i></button>
+                </dd>
+
+                <dt><i class="fa-solid fa-phone text-accent"></i> Phone</dt>
+                <dd class="flex items-center gap-sm">
+                  <a href="tel:+12369710731" class="mono small">236-971-0731</a>
+                  <button type="button" class="btn btn-sm" style="padding:0.2rem 0.5rem;" data-copy="236-971-0731" data-copy-label="Phone copied"><i class="fa-regular fa-copy"></i></button>
+                </dd>
+
+                <dt><i class="fa-brands fa-linkedin-in text-accent"></i> LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/eshakarim" target="_blank" rel="noopener">linkedin.com/in/eshakarim ↗</a></dd>
+
+                <dt><i class="fa-brands fa-github text-accent"></i> GitHub</dt>
+                <dd><a href="https://github.com/EshaKarim" target="_blank" rel="noopener">github.com/EshaKarim ↗</a></dd>
+              </dl>
+
+              <div class="flex flex-wrap gap-sm mt-3">
+                <button type="button" class="btn btn-primary" onclick="window.EK.downloadVCard()"><i class="fa-regular fa-address-card"></i> Download Contact vCard (.vcf)</button>
+                <a href="resume.html" class="btn"><i class="fa-regular fa-file-pdf"></i> Open Résumé</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-kicker">Focus Areas</div>
+              <h3>What I Can Help Your Team Build</h3>
+              <ul class="check-list mt-2">
+                <li>Enterprise geodatabase design, PostgreSQL/PostGIS schemas &amp; SSOT migrations</li>
+                <li>Automated Python / ArcPy &amp; FME spatial data-cleaning pipelines</li>
+                <li>Executive KPI reporting, Power BI / Tableau dashboards &amp; financial modelling</li>
+                <li>Interactive Leaflet web maps, MCDA suitability studies &amp; environmental GIS</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Static Message Composer -->
+          <div class="card">
+            <div class="card-kicker">Direct Message Composer</div>
+            <h2 class="mt-1" style="font-size:1.55rem;">Send a Message</h2>
+            <p class="small muted">Fill in your details below — we'll open your mail client pre-addressed to <code>ekarim4@my.bcit.ca</code> and provide an instant copy option if you prefer webmail.</p>
+
+            <form id="contact-form" class="stack mt-3">
+              <div class="field">
+                <label for="c-name">Your Name</label>
+                <input id="c-name" class="input" type="text" placeholder="Jane Doe" required />
+              </div>
+              <div class="field">
+                <label for="c-email">Your Email</label>
+                <input id="c-email" class="input" type="email" placeholder="jane@organisation.ca" required />
+              </div>
+              <div class="field">
+                <label for="c-subject">Subject</label>
+                <input id="c-subject" class="input" type="text" placeholder="GIS / Data Analytics Opportunity" required />
+              </div>
+              <div class="field">
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" class="textarea" placeholder="Tell me about the role, project, or collaboration…" required></textarea>
+              </div>
+              <div class="flex flex-wrap gap-sm">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Compose Email &amp; Save Draft</button>
+                <button type="button" class="btn" id="c-copy-btn"><i class="fa-regular fa-copy"></i> Copy Formatted Text</button>
+              </div>
+            </form>
+
+            <div id="contact-status" class="callout mt-3 hidden"></div>
+          </div>
+        </div>
+
+        <!-- Local Inquiry Log (No-PHP replacement for contacts.csv table) -->
+        <div class="card mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-sm mb-2">
+            <div>
+              <h3 class="mb-0">Local Message Log</h3>
+              <p class="xsmall muted mb-0">Stored privately in your browser's <code>localStorage</code> (replacing legacy <code>PHP/contact.php</code> + <code>contacts.csv</code>).</p>
+            </div>
+            <div class="flex gap-sm">
+              <button type="button" class="btn btn-sm" id="c-export-csv"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+              <button type="button" class="btn btn-sm" id="c-clear-log"><i class="fa-regular fa-trash-can"></i> Clear</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="contact-log-table">
+              <thead><tr><th>Timestamp</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const LOG_KEY = "ek_contact_log_v1";
+      const form = document.getElementById("contact-form");
+      const statusBox = document.getElementById("contact-status");
+
+      function getLog() {
+        try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch (_) { return []; }
+      }
+      function setLog(rows) {
+        localStorage.setItem(LOG_KEY, JSON.stringify(rows.slice(0, 30)));
+        renderLog();
+      }
+      function renderLog() {
+        const rows = getLog();
+        const tbody = document.querySelector("#contact-log-table tbody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center muted">No messages composed in this browser yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map((r) => `
+          <tr>
+            <td class="mono xsmall">${window.EK.escapeHtml(r.ts)}</td>
+            <td>${window.EK.escapeHtml(r.name)}</td>
+            <td class="mono xsmall">${window.EK.escapeHtml(r.email)}</td>
+            <td><strong>${window.EK.escapeHtml(r.subject)}</strong></td>
+            <td class="small muted">${window.EK.escapeHtml(r.msg)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function buildDraft() {
+        const name = document.getElementById("c-name").value.trim();
+        const email = document.getElementById("c-email").value.trim();
+        const subject = document.getElementById("c-subject").value.trim();
+        const msg = document.getElementById("c-msg").value.trim();
+        const body = `Hi Esha,\n\n${msg}\n\nBest regards,\n${name}\n(${email})`;
+        return { name, email, subject, msg, body };
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = buildDraft();
+        const ts = new Date().toISOString().replace("T", " ").slice(0, 16);
+        const rows = getLog();
+        rows.unshift({ ts, name: d.name, email: d.email, subject: d.subject, msg: d.msg });
+        setLog(rows);
+
+        const mailto = `mailto:ekarim4@my.bcit.ca?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+        statusBox.classList.remove("hidden");
+        statusBox.innerHTML = `<i class="fa-solid fa-circle-check"></i><div><strong>Draft prepared &amp; logged!</strong> Opening your email app… If it didn't open automatically, <a href="${mailto}">click here to launch email</a> or press <strong>Copy Formatted Text</strong>.</div>`;
+        window.location.href = mailto;
+        window.EK.showToast("Email draft ready for ekarim4@my.bcit.ca");
+      });
+
+      document.getElementById("c-copy-btn").addEventListener("click", () => {
+        const d = buildDraft();
+        window.EK.copyText(`To: ekarim4@my.bcit.ca\nSubject: ${d.subject}\n\n${d.body}`, "Copied formatted email text");
+      });
+
+      document.getElementById("c-export-csv").addEventListener("click", () => {
+        const rows = getLog();
+        const lines = [["Timestamp", "Name", "Email", "Subject", "Message"].join(",")];
+        rows.forEach((r) => lines.push([r.ts, `"${r.name.replace(/"/g, '""')}"`, r.email, `"${r.subject.replace(/"/g, '""')}"`, `"${r.msg.replace(/"/g, '""')}"`].join(",")));
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "esha_contact_log.csv"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        window.EK.showToast("Exported contact log CSV", "fa-file-csv");
+      });
+
+      document.getElementById("c-clear-log").addEventListener("click", () => {
+        setLog([]);
+        window.EK.showToast("Cleared local message log");
+      });
+
+      renderLog();
+    });
+  </script>
+</body>
+</html>
