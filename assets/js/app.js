@@ -474,35 +474,38 @@
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          const highlight = i % 4 === 0;
-          ctx.strokeStyle = highlight
-            ? `rgba(0, 242, 255, ${0.14 + (1 - Math.abs(ratio - 0.5)) * 0.14})`
-            : `rgba(45, 212, 191, ${0.05 + (1 - Math.abs(ratio - 0.5)) * 0.08})`;
-          ctx.lineWidth = highlight ? 1.35 : 0.85;
+          const tone = i % 3;
+          const alpha = 0.08 + (1 - Math.abs(ratio - 0.5)) * 0.14;
+          ctx.strokeStyle = tone === 0
+            ? `rgba(56, 232, 255, ${alpha})`
+            : tone === 1
+              ? `rgba(129, 140, 248, ${alpha * 0.95})`
+              : `rgba(246, 183, 60, ${alpha * 0.75})`;
+          ctx.lineWidth = i % 4 === 0 ? 1.4 : 0.9;
           ctx.stroke();
         }
 
-        // Subtle geospatial coordinate reticles
+        // Subtle geospatial coordinate reticles (Cyan, Periwinkle, Warm Gold)
         const points = [
-          { x: w * 0.16, y: h * 0.28, label: "49.2500° N" },
-          { x: w * 0.82, y: h * 0.34, label: "123.0600° W" },
-          { x: w * 0.74, y: h * 0.72, label: "EPSG:3005" }
+          { x: w * 0.16, y: h * 0.28, label: "49.2500° N", rgb: "129, 140, 248" },
+          { x: w * 0.82, y: h * 0.34, label: "123.0600° W", rgb: "56, 232, 255" },
+          { x: w * 0.74, y: h * 0.72, label: "EPSG:3005", rgb: "246, 183, 60" }
         ];
         ctx.font = "11px 'JetBrains Mono', monospace";
         points.forEach((p, idx) => {
           const pulse = 0.5 + 0.5 * Math.sin(t * 1.4 + idx * 2.1);
           ctx.beginPath();
           ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0, 242, 255, ${0.4 + pulse * 0.45})`;
+          ctx.fillStyle = `rgba(${p.rgb}, ${0.45 + pulse * 0.45})`;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, 8 + pulse * 5, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(0, 242, 255, ${0.22 - pulse * 0.12})`;
+          ctx.strokeStyle = `rgba(${p.rgb}, ${0.26 - pulse * 0.12})`;
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          ctx.fillStyle = "rgba(189, 247, 255, 0.35)";
+          ctx.fillStyle = `rgba(${p.rgb}, 0.52)`;
           ctx.fillText(p.label, p.x + 14, p.y + 4);
         });
 

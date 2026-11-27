@@ -67,16 +67,26 @@
     const map = L.map("census-map", { preferCanvas: true }).setView([49.245, -123.063], 13);
     maps.census = map;
 
-    const darkTiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 20
+    const styles = window.EK_DATA.MAP_STYLES;
+    const mk = (u, o) => window.EK_DATA.createTileLayer(L, u, o);
+    const darkTiles = mk(styles.darkMatterRaster, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 20
     }).addTo(map);
-    const lightTiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 20
+    const voyagerTiles = mk(styles.voyagerRaster, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 20
     });
-    const osmTiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap", maxZoom: 19
+    const lightTiles = mk(styles.positronRaster, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 20
     });
-    L.control.layers({ "CARTO Dark Matter": darkTiles, "CARTO Positron": lightTiles, "OpenStreetMap": osmTiles }, null, { position: "topleft" }).addTo(map);
+    const osmTiles = mk(styles.osmFallback, {
+      attribution: "&copy; OpenStreetMap contributors", maxZoom: 19
+    });
+    L.control.layers({
+      "CARTO Dark Matter": darkTiles,
+      "CARTO Voyager": voyagerTiles,
+      "CARTO Positron": lightTiles,
+      "OpenStreetMap": osmTiles
+    }, null, { position: "topleft" }).addTo(map);
 
     // Info panel (top right)
     const info = L.control({ position: "topright" });
@@ -335,8 +345,9 @@
   function initDistance() {
     const map = L.map("dist-map").setView([38, -20], 2);
     maps.distance = map;
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors", maxZoom: 19
+    const styles = window.EK_DATA.MAP_STYLES;
+    window.EK_DATA.createTileLayer(L, styles.voyagerRaster, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 19
     }).addTo(map);
 
     const p1El = document.getElementById("dist-p1");
@@ -571,8 +582,9 @@
   async function initClimate() {
     const map = L.map("climate-map").setView([49.25, -123.06], 11);
     maps.climate = map;
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors", maxZoom: 19
+    const styles = window.EK_DATA.MAP_STYLES;
+    window.EK_DATA.createTileLayer(L, styles.voyagerRaster, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 19
     }).addTo(map);
 
     let data;
@@ -668,8 +680,9 @@
   function initJourney() {
     const map = L.map("journey-map").setView([42, 10], 2);
     maps.journey = map;
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19
+    const styles = window.EK_DATA.MAP_STYLES;
+    window.EK_DATA.createTileLayer(L, styles.voyagerRaster, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 19
     }).addTo(map);
 
     const stops = window.EK_DATA.JOURNEY_STOPS;
@@ -735,13 +748,16 @@
      5. MULTI-LAYER WEB GIS & BC OPEN WMS EXPLORER
      ======================================================================== */
   function initWms() {
-    const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
-    const cartoDark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, attribution: "&copy; OSM &copy; CARTO" });
-    const cartoLight = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, attribution: "&copy; OSM &copy; CARTO" });
+    const styles = window.EK_DATA.MAP_STYLES;
+    const mk = (u, o) => window.EK_DATA.createTileLayer(L, u, o);
+    const cartoVoyager = mk(styles.voyagerRaster, { maxZoom: 20, attribution: "&copy; OSM &copy; CARTO" });
+    const cartoLight = mk(styles.positronRaster, { maxZoom: 20, attribution: "&copy; OSM &copy; CARTO" });
+    const cartoDark = mk(styles.darkMatterRaster, { maxZoom: 20, attribution: "&copy; OSM &copy; CARTO" });
+    const osm = mk(styles.osmFallback, { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
     const esriGray = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "&copy; Esri" });
     const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "&copy; Esri World Imagery" });
 
-    const map = L.map("wms-map", { center: [49.24, -123.02], zoom: 12, layers: [cartoLight] });
+    const map = L.map("wms-map", { center: [49.24, -123.02], zoom: 12, layers: [cartoVoyager] });
     maps.wms = map;
 
     const bcWms = "https://openmaps.gov.bc.ca/geo/pub/wms";
@@ -762,7 +778,7 @@
     bcParks.addTo(map);
 
     L.control.layers(
-      { "CARTO Positron": cartoLight, "OpenStreetMap": osm, "CARTO Dark Matter": cartoDark, "Esri Light Gray": esriGray, "Esri Satellite Imagery": esriSat },
+      { "CARTO Voyager": cartoVoyager, "CARTO Positron": cartoLight, "CARTO Dark Matter": cartoDark, "OpenStreetMap": osm, "Esri Light Gray": esriGray, "Esri Satellite Imagery": esriSat },
       { "GeoBC Digital Road Atlas (WMS)": draRoads, "GeoBC Parks & Protected Areas (WMS)": bcParks, "GeoBC Freshwater Lakes (WMS)": bcWater, "BCIT QGIS Server Census (Campus)": bcitQgis },
       { collapsed: false }
     ).addTo(map);

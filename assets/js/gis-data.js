@@ -258,5 +258,27 @@ window.EK_DATA = (function () {
     return "Standard Constraint";
   }
 
-  return { GIS_DICTIONARY, JOURNEY_STOPS, HAZARD_DOMAINS, classifyHazard };
+  const CARTO_API_KEY = "cb1_4moj_1_cca547bd1689263569db0d20";
+  const MAP_STYLES = {
+    cartoKey: CARTO_API_KEY,
+    voyagerGlStyle: `https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json?key=${CARTO_API_KEY}`,
+    voyagerRaster: `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
+    darkMatterRaster: `https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
+    positronRaster: `https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
+    osmFallback: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    esriFallback: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+  };
+
+  function createTileLayer(L, url, opts) {
+    const layer = L.tileLayer(url, Object.assign({ crossOrigin: true }, opts));
+    let swapped = false;
+    layer.on("tileerror", () => {
+      if (swapped) return;
+      swapped = true;
+      layer.setUrl(url === MAP_STYLES.voyagerRaster ? MAP_STYLES.esriFallback : MAP_STYLES.voyagerRaster);
+    });
+    return layer;
+  }
+
+  return { GIS_DICTIONARY, JOURNEY_STOPS, HAZARD_DOMAINS, classifyHazard, MAP_STYLES, createTileLayer };
 })();

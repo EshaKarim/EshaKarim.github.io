@@ -50,33 +50,33 @@
 
         <div class="split mb-4">
           <div class="grid grid-2">
-            <div class="card card-hover reveal">
-              <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="card card-hover card-top-amber reveal">
+              <div class="card-icon icon-amber"><i class="fa-solid fa-chart-pie"></i></div>
               <h3>Data Analytics &amp; Business Intelligence</h3>
               <p class="small muted">Power BI, Tableau, Advanced Microsoft Excel (PivotTables, VLOOKUP, complex modelling, dashboarding), KPI Reporting, Statistical &amp; Regression Analysis, Predictive Modelling, Machine Learning Foundations, SPSS, R.</p>
             </div>
 
-            <div class="card card-hover reveal reveal-delay-1">
-              <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+            <div class="card card-hover card-top-cobalt reveal reveal-delay-1">
+              <div class="card-icon icon-cobalt"><i class="fa-solid fa-server"></i></div>
               <h3>Database &amp; Data Engineering (ETL)</h3>
               <p class="small muted">SQL, Python (Data Cleaning, Automation, Pandas/SciPy, ArcPy), Safe Software FME, Relational Schema Design, PostgreSQL/PostGIS, pgAdmin 4, DBeaver, MS Access, MySQL, pgModeler, Attribute QA/QC, Data Governance.</p>
             </div>
 
-            <div class="card card-hover reveal reveal-delay-2">
+            <div class="card card-hover card-top-teal reveal reveal-delay-2">
               <div class="card-icon"><i class="fa-solid fa-earth-americas"></i></div>
               <h3>GIS &amp; Spatial Systems</h3>
               <p class="small muted">ArcGIS Pro, ArcGIS Enterprise, ArcGIS Online, QGIS, Esri Field Maps, ModelBuilder, Cartographic Design, Map Series Automation, MCDA, Terrain &amp; Slope Raster Analysis, Remote Sensing, AutoCAD Civil 3D for GIS.</p>
             </div>
 
-            <div class="card card-hover reveal reveal-delay-3">
-              <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="card card-hover card-top-rose reveal reveal-delay-3">
+              <div class="card-icon icon-rose"><i class="fa-solid fa-scale-balanced"></i></div>
               <h3>Financial &amp; Business Analysis</h3>
               <p class="small muted">Corporate Financial Statement Analysis, Credit Risk &amp; Fundamental Industry Analysis, Budgetary Revenue Harmonisation, Business Requirements Analysis, Standard Operating Procedures (SOPs), Audit-Ready Documentation.</p>
             </div>
 
-            <div class="card card-accent reveal" style="grid-column: 1 / -1;">
+            <div class="card card-cobalt card-top-cobalt reveal" style="grid-column: 1 / -1;">
               <div class="flex flex-wrap items-start gap">
-                <div class="card-icon mb-0"><i class="fa-solid fa-users-gear"></i></div>
+                <div class="card-icon icon-cobalt mb-0"><i class="fa-solid fa-users-gear"></i></div>
                 <div style="flex:1; min-width:240px;">
                   <h3>Leadership, Governance &amp; Project Delivery</h3>
                   <p class="small muted mb-0">Analytics Team Leadership &amp; Mentorship, Project Lifecycle Management, Cross-Departmental Deliverable Tracking, Stakeholder &amp; Executive Briefing, and familiarity with <strong>OCAP® Principles</strong> &amp; Indigenous Data Sovereignty.</p>
@@ -365,10 +365,12 @@
             datasets: [{
               label: "Proficiency Index",
               data: [94, 96, 90, 92, 93, 91],
-              backgroundColor: dark ? "rgba(0, 242, 255, 0.16)" : "rgba(15, 118, 110, 0.16)",
-              borderColor: dark ? "#00f2ff" : "#0f766e",
-              pointBackgroundColor: dark ? "#2dd4bf" : "#0f766e",
-              borderWidth: 2
+              backgroundColor: dark ? "rgba(125, 166, 255, 0.22)" : "rgba(41, 82, 179, 0.16)",
+              borderColor: dark ? "#7da6ff" : "#2952b3",
+              pointBackgroundColor: dark ? "#f6b73c" : "#c77714",
+              pointBorderColor: "#fff",
+              pointRadius: 4,
+              borderWidth: 2.2
             }]
           },
           options: {
