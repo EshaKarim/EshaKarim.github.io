@@ -3,370 +3,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArcGIS Pro Toolboxes &amp; Attribute Editor | Esha Karim</title>
-  <meta name="description" content="Download Esha Karim's standalone Attribute Editor for ArcGIS Pro (Python/ArcPy/Tkinter) and ArcGIS_Script_Tools.atbx 5-tool geoprocessing toolbox." />
+  <title>Applied Projects &amp; Open-Source GIS Tools | Esha Karim</title>
+  <meta name="description" content="Applied geospatial projects (VanVolt Team_SET, GIST 8125 Renewal Development report, DND bioacoustics) and open-source ArcGIS Pro tools (Attribute Editor &amp; ArcGIS_Script_Tools.atbx) by Esha Karim." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-  <meta name="theme-color" content="#0a1628" />
+  <meta name="theme-color" content="#fafaf8" />
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body data-page="toolbox">
   <header id="site-header"></header>
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero page-hero">
-      <canvas class="topo-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-lines" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>/</span> <span>ArcGIS Pro Toolboxes &amp; Desktop Apps</span>
-        </nav>
-        <div class="eyebrow">Open-Source ArcPy Engineering · Python 3 &amp; Tkinter</div>
-        <h1 class="glow-title mt-1">ArcGIS Pro Toolboxes &amp; Standalone GIS Utilities</h1>
-        <p class="lede mt-2">
-          Download my production-ready geospatial tools for ArcGIS Pro: a standalone, domain-aware <strong>Record-by-Record Attribute Editor</strong> desktop application (<code>Attribute_Editor.zip</code>) and my <strong>5-Tool Geoprocessing Toolbox</strong> (<code>ArcGIS_Script_Tools.atbx</code>).
-        </p>
+  <main id="main-content" class="container">
+    <!-- ====================================================================
+         PAGE HEADER
+         ==================================================================== -->
+    <header class="doc-header">
+      <div class="kicker">Applied Projects &amp; Open-Source Software</div>
+      <h1>Applied GIS Projects &amp; ArcGIS Pro Utilities</h1>
+      <p class="lede mb-0">
+        Collaborative spatial decision-support projects, applied GIS technical reports, and standalone Python (<code>arcpy</code> + <code>tkinter</code>) software developed for geodatabase QA/QC and automated geoprocessing.
+      </p>
 
-        <div class="flex flex-wrap gap mt-3">
-          <a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip" class="btn btn-light" id="dl-ae-hero">
-            <i class="fa-solid fa-download"></i> Download Attribute Editor (.zip, 24 KB)
-          </a>
-          <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-neon" id="dl-atbx-hero">
-            <i class="fa-solid fa-toolbox"></i> Download ArcGIS_Script_Tools.atbx (34 KB)
-          </a>
-          <a href="#atbx-tools" class="btn btn-neon">
-            <i class="fa-solid fa-arrow-down"></i> Jump to 5-Tool .atbx
-          </a>
-        </div>
+      <nav class="jump-nav" aria-label="Section navigation">
+        <span>Sections:</span>
+        <a href="#applied-projects">Applied Projects &amp; Reports</a>
+        <a href="#attribute-editor">Attribute Editor for ArcGIS Pro</a>
+        <a href="#atbx-tools">ArcGIS_Script_Tools.atbx (5 Tools)</a>
+        <a href="#web-gis">Web GIS Coursework</a>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         1. APPLIED PROJECTS & TECHNICAL REPORTS
+         ==================================================================== -->
+    <section class="sec" id="applied-projects">
+      <div class="sec-head">
+        <h2>Applied Projects &amp; Technical Reports</h2>
+      </div>
+
+      <div class="bib-list">
+        <article class="bib-item" id="vanvolt">
+          <div class="bib-year">Apr 2026</div>
+          <div class="bib-body">
+            <div>
+              <strong>VanVolt: Electric Vehicle Charging Infrastructure Locator &amp; Policymaker Spatial Dashboard for the City of Vancouver</strong><br />
+              <span class="bib-venue">Esri Canada Centres of Excellence (ECCE) App Challenge 2026 &middot; Group Project (<code>Team_SET</code>: Esha Karim, S. Satheesh, &amp; T. Kong), BCIT.</span>
+            </div>
+            <p class="bib-desc mb-0">
+              Sustainable-transportation Web GIS application combining EV charging station locations, spatial accessibility indices, and neighbourhood demographic indicators to evaluate charging equity and guide municipal deployment across Vancouver.
+            </p>
+            <div class="doc-links">
+              <a href="https://github.com/EsriCanada-CE/ecce-app-challenge-2026/tree/gh-pages/Team_SET" target="_blank" rel="noopener noreferrer">[GitHub Repository (Team_SET) &nearr;]</a>
+              <a href="research.html#talks">[App Challenge Presentation]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="bib-item">
+          <div class="bib-year">May 2026</div>
+          <div class="bib-body">
+            <div>
+              <strong>Relational Database Architecture &amp; Multi-Criteria Spatial Decision Analysis for Land Relocation</strong><br />
+              <span class="bib-venue">Applied GIS Project Report (GIST 8125, 13.0 credits, 23 pp.) &middot; Esha Karim &amp; Bob Zhang, BCIT &amp; Renewal Development. Supervisor: Josh MacDougall, MSc.</span>
+            </div>
+            <p class="bib-desc mb-0">
+              Designed a normalised PostgreSQL database on Oracle Cloud Infrastructure alongside an automated 35-domain ArcPy road-segment hazard typification and topological continuity pipeline across 336,000+ DataBC Digital Road Atlas segments (<code>EPSG:3005</code>).
+            </p>
+            <div class="doc-links">
+              <a href="capstone.html">[Read Full Project Report]</a>
+              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener">[PDF · 23 pp.]</a>
+              <a href="capstone.html#appendix-c">[Full Appendix C Python Script]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="bib-item">
+          <div class="bib-year">2026<br /><span class="xsmall faint">In progress</span></div>
+          <div class="bib-body">
+            <div>
+              <strong>Automated Bioacoustic &amp; Wildlife Data Pipelines for Autonomous Recording Units and Species at Risk Habitat Modelling</strong><br />
+              <span class="bib-venue">Applied Technical Project &middot; Environment Team, Department of National Defence (DND), Government of Canada. Supervisor: Angela Manweiler, MSc.</span>
+            </div>
+            <p class="bib-desc mb-0">
+              Python and R (<code>wildrtrax</code>) data workflows pairing autonomous recording units (ARUs) with machine-learning species classifiers (Google Perch, AddaxAI, Chirpity) and Species at Risk (SAR) critical habitat MCDA inside an enterprise geodatabase.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ====================================================================
-         FEATURED DESKTOP APP: ATTRIBUTE EDITOR FOR ARCGIS PRO
+         2. ATTRIBUTE EDITOR FOR ARCGIS PRO (No Live Preview; Full Source Links)
          ==================================================================== -->
-    <section class="section" id="attribute-editor">
-      <div class="container">
-        <div class="flex flex-wrap items-end justify-between gap mb-4 reveal">
-          <div>
-            <span class="eyebrow">Featured Desktop Application &amp; Python Toolbox (.pyt)</span>
-            <h2 class="mt-1 mb-0">Attribute Editor for ArcGIS Pro</h2>
-            <p class="lede mt-1 mb-0">
-              A 1,850+ line standalone Python (<code>arcpy</code> + <code>tkinter</code>) application designed for fast, audit-safe, record-by-record QA/QC and attribute editing across enterprise and local geodatabases — complete with domain validation, portable progress memory, and native Windows 10/11 dark mode.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-sm">
-            <a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip" class="btn btn-primary" id="dl-ae-btn">
-              <i class="fa-solid fa-file-zipper"></i> Download Bundle (.zip)
-            </a>
-            <a href="tools/Attribute_Editor/attribute_editor.py" target="_blank" rel="noopener" class="btn">
-              <i class="fa-brands fa-python"></i> Full Source (.py)
-            </a>
-            <a href="tools/Attribute_Editor/AttributeEditor.pyt" target="_blank" rel="noopener" class="btn">
-              <i class="fa-solid fa-code"></i> Toolbox (.pyt)
-            </a>
-            <a href="tools/Attribute_Editor/README.md" target="_blank" rel="noopener" class="btn">
-              <i class="fa-regular fa-file-lines"></i> README
-            </a>
-          </div>
-        </div>
+    <section class="sec" id="attribute-editor">
+      <div class="sec-head">
+        <h2>Attribute Editor for ArcGIS Pro</h2>
+        <span class="xsmall mono faint">Python 3 &middot; ArcPy &middot; Tkinter</span>
+      </div>
 
-        <!-- 4-Step Guided Workflow Pipeline -->
-        <div class="pipeline mb-4 reveal">
-          <div class="pipe-step">
-            <div class="num">STEP 01 · CHOOSE DATA</div>
-            <h4>Any Geodatabase</h4>
-            <p>Browse File GDB (<code>.gdb</code>), Enterprise <code>.sde</code>, Mobile <code>.geodatabase</code>, GeoPackage, SQLite, or shapefile folders — or reopen from <em>Recently edited</em>.</p>
-          </div>
-          <div class="pipe-step">
-            <div class="num">STEP 02 · PICK FIELDS</div>
-            <h4>Focused Schema</h4>
-            <p>Edit all fields or select a working subset; keep read-only fields (<code>ObjectID</code>, <code>Shape</code>, <code>GlobalID</code>) visible for reference. Selection persists per dataset.</p>
-          </div>
-          <div class="pipe-step">
-            <div class="num">STEP 03 · VALIDATE &amp; EDIT</div>
-            <h4>Guided QA/QC</h4>
-            <p>Every row displays an <em>Expected input</em> guide (type, max length, coded/range domain, NULL rules) and live status badges before writing via ArcPy cursors.</p>
-          </div>
-          <div class="pipe-step">
-            <div class="num">STEP 04 · RESUME ANYTIME</div>
-            <h4>Portable Memory</h4>
-            <p>Saves last viewed, last saved, and furthest edited index + <code>ObjectID</code> into a sidecar JSON beside the GDB so progress travels with shared data.</p>
-          </div>
-        </div>
+      <p class="prose">
+        A 1,850+ line standalone desktop utility and ArcGIS Pro Python Toolbox (<code>.pyt</code>) built for structured, record-by-record QA/QC and attribute editing across local and enterprise geodatabases, complete with pre-save domain validation and portable progress tracking.
+      </p>
 
-        <!-- 6 Engineering Feature Cards -->
-        <div class="grid grid-3 mb-4">
-          <div class="card card-hover reveal">
-            <div class="card-icon"><i class="fa-solid fa-shield-check"></i></div>
-            <h3>Strict Domain &amp; Type Enforcement</h3>
-            <p class="small muted mb-0">Parses and validates <code>SmallInteger</code>, <code>Integer</code>, <code>BigInteger</code>, floats, ISO dates/times/UTC offsets, <code>GUID</code> formatting, string lengths, coded-value dropdowns, and numeric range domains prior to saving.</p>
-          </div>
-          <div class="card card-hover reveal reveal-delay-1">
-            <div class="card-icon"><i class="fa-solid fa-code-branch"></i></div>
-            <h3>Versioned &amp; Topology Safe</h3>
-            <p class="small muted mb-0">Detects versioned, topology, or utility-network datasets and automatically retries updates inside a managed <code>arcpy.da.Editor</code> edit session — preventing runtime lock errors.</p>
-          </div>
-          <div class="card card-hover reveal reveal-delay-2">
-            <div class="card-icon"><i class="fa-solid fa-bookmark"></i></div>
-            <h3>ObjectID-Resilient Sidecar JSON</h3>
-            <p class="small muted mb-0">Writes <code>&lt;gdb&gt;_edit_progress.json</code> in the geodatabase's parent folder using relative dataset keys (with automatic <code>%APPDATA%</code> fallback on read-only shares) and re-matches positions via binary search on <code>ObjectID</code>.</p>
-          </div>
-          <div class="card card-hover reveal">
-            <div class="card-icon"><i class="fa-solid fa-window-restore"></i></div>
-            <h3>Detached Pro Launcher (<code>.pyt</code>)</h3>
-            <p class="small muted mb-0">Includes <code>AttributeEditor.pyt</code> to spawn Tkinter safely in an isolated process using Pro's active Python environment, plus <code>Launch_Attribute_Editor.bat</code> auto-detecting system &amp; per-user ArcGIS Pro installs.</p>
-          </div>
-          <div class="card card-hover reveal reveal-delay-1">
-            <div class="card-icon"><i class="fa-solid fa-moon"></i></div>
-            <h3>Native Windows 10/11 Dark Mode</h3>
-            <p class="small muted mb-0">Instant Light/Dark theme switcher persisted across sessions, complete with live widget re-colouring, high-DPI awareness, and native Windows DWM dark titlebars via <code>ctypes</code>.</p>
-          </div>
-          <div class="card card-hover reveal reveal-delay-2">
-            <div class="card-icon"><i class="fa-solid fa-keyboard"></i></div>
-            <h3>Power-User Keyboard Navigation</h3>
-            <p class="small muted mb-0">Rapid high-volume editing with <code>Ctrl+S</code> (Save), <code>Ctrl+Enter</code> (Save &amp; Next), <code>PageUp/PageDown</code> or <code>Alt+←/→</code> (Step), <code>Ctrl+G</code> (Jump to Index), and unsaved-change confirmation guards.</p>
-          </div>
-        </div>
+      <div class="doc-links mb-3">
+        <a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip">[Download Attribute_Editor.zip · 24 KB]</a>
+        <a href="tools/Attribute_Editor/attribute_editor.py" target="_blank" rel="noopener">[Full Source: attribute_editor.py]</a>
+        <a href="tools/Attribute_Editor/AttributeEditor.pyt" target="_blank" rel="noopener">[Toolbox: AttributeEditor.pyt]</a>
+        <a href="tools/Attribute_Editor/Launch_Attribute_Editor.bat" download>[Windows Launcher (.bat)]</a>
+        <a href="tools/Attribute_Editor/README.md" target="_blank" rel="noopener">[README.md]</a>
+      </div>
 
-        <!-- Expandable Package Contents & Shortcuts -->
-        <details class="acc reveal" open>
-          <summary>Package Contents, Installation Steps &amp; Keyboard Shortcuts</summary>
-          <div class="acc-body pt-2">
-            <div class="grid grid-2 small">
-              <div>
-                <strong>Cleaned Package Contents (<code>Attribute_Editor.zip</code>)</strong>
-                <ul class="check-list mt-1">
-                  <li><code>attribute_editor.py</code> — Core Python/ArcPy/Tkinter desktop app (1,850+ lines)</li>
-                  <li><code>AttributeEditor.pyt</code> — ArcGIS Pro Python Toolbox (<em>Launch Attribute Editor</em>)</li>
-                  <li><code>Launch_Attribute_Editor.bat</code> — Auto-detects system &amp; per-user <code>propy.bat</code></li>
-                  <li><code>README.md</code> — Complete setup, workflow, and limitation notes</li>
-                </ul>
-                <p class="xsmall muted mt-2 mb-0">
-                  <strong>How to run:</strong> Unzip all files into one folder → add <code>AttributeEditor.pyt</code> via ArcGIS Pro's Catalog Pane, or double-click <code>Launch_Attribute_Editor.bat</code> directly on Windows.
-                </p>
-              </div>
-              <div class="table-wrap">
-                <table class="table">
-                  <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
-                  <tbody>
-                    <tr><td class="mono">Ctrl + S</td><td>Validate &amp; save changes to current record</td></tr>
-                    <tr><td class="mono">Ctrl + Enter</td><td>Save changes and advance to next record</td></tr>
-                    <tr><td class="mono">PageUp / Alt+←</td><td>Previous record in ObjectID order</td></tr>
-                    <tr><td class="mono">PageDown / Alt+→</td><td>Next record in ObjectID order</td></tr>
-                    <tr><td class="mono">Ctrl + G</td><td>Focus the 1-based record index jump box</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </details>
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>Supported Workspaces</dt>
+          <dd>File Geodatabase (<code>.gdb</code>), Enterprise Geodatabase (<code>.sde</code>), Mobile Geodatabase (<code>.geodatabase</code>), GeoPackage, SQLite, and shapefile directories.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Domain &amp; Schema Validation</dt>
+          <dd>Enforces coded-value dropdowns, numeric range domains, string lengths, nullability rules, integer/float bounds, ISO date/UTC formats, and <code>GUID</code> syntax prior to writing via ArcPy cursors.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Versioned &amp; Topology Safety</dt>
+          <dd>Automatically detects versioned, topology, or utility-network datasets and executes updates inside a managed <code>arcpy.da.Editor</code> session with rollback protection.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Portable Progress Memory</dt>
+          <dd>Stores last viewed, last saved, and furthest edited record index + <code>ObjectID</code> in a sidecar <code>&lt;gdb&gt;_edit_progress.json</code> file (with <code>%APPDATA%</code> fallback on read-only network shares).</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Execution &amp; Shortcuts</dt>
+          <dd>Run from ArcGIS Pro's Catalog Pane via <code>AttributeEditor.pyt</code> or directly via <code>Launch_Attribute_Editor.bat</code>. Supports native Windows dark mode and keyboard navigation (<code>Ctrl+S</code> save, <code>Ctrl+Enter</code> save &amp; next, <code>PageUp/PageDown</code> step, <code>Ctrl+G</code> jump to index).</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ====================================================================
+         3. ARCGIS_SCRIPT_TOOLS.ATBX (5 Tools in Clean Booktabs Table)
+         ==================================================================== -->
+    <section class="sec" id="atbx-tools">
+      <div class="sec-head">
+        <h2>Custom Geoprocessing Suite (<code>ArcGIS_Script_Tools.atbx</code>)</h2>
+        <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="sec-more">Download .atbx (34 KB) &darr;</a>
+      </div>
+
+      <p class="prose">
+        Portable ArcGIS Pro 3.x toolbox bundling five self-contained Python (<code>arcpy</code>) script tools for enterprise attribute auditing, spatial subset extraction, OpenStreetMap vector ingestion, basemap automation, and toolbox migration. Add directly in ArcGIS Pro via <em>Catalog Pane &rarr; Toolboxes &rarr; Add Toolbox</em>.
+      </p>
+
+      <div class="booktabs-wrap mt-2">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th style="width:190px;">Script Tool</th>
+              <th>Geoprocessing Purpose &amp; Architecture</th>
+              <th style="width:230px;">Key Parameters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. SearchAndExtract</strong><br /><span class="xsmall faint">Enterprise Audit &amp; Clip</span></td>
+              <td>Identifies, audits, and extracts features matching substring, exact, or regex text rules across multiple workspaces, feature datasets, or feature classes with optional AOI clipping and target CRS reprojection.</td>
+              <td class="xsmall mono muted">in_data, search_string, search_mode, aoi_boundary, out_coordinate_system, field_filter</td>
+            </tr>
+            <tr>
+              <td><strong>02. OSMDownloader</strong><br /><span class="xsmall faint">Overpass API Ingestion</span></td>
+              <td>Queries the Overpass Turbo API for OpenStreetMap features within a study extent, filtering by geometry type (Point, Line, Polygon) and OSM tag key/value pairs to write clean geodatabase feature classes.</td>
+              <td class="xsmall mono muted">in_features (GPExtent), geom_type, osm_tag, osm_value, out_fc</td>
+            </tr>
+            <tr>
+              <td><strong>03. BasemapLoader</strong><br /><span class="xsmall faint">arcpy.mp Automation</span></td>
+              <td>Loads third-party web tile basemaps (Google Satellite/Hybrid/Terrain, CARTO Voyager, CartoDB Dark Matter &amp; Positron) directly into the active ArcGIS Pro map via <code>arcpy.mp.ArcGISProject("CURRENT")</code>.</td>
+              <td class="xsmall mono muted">basemap_provider, target_map</td>
+            </tr>
+            <tr>
+              <td><strong>04. BatchConvertPytToAtbx</strong><br /><span class="xsmall faint">Toolbox Packaging</span></td>
+              <td>Extracts tool classes and <code>ToolValidator</code> logic from legacy Python Toolboxes (<code>.pyt</code>), generates embedded shims, and packages them into a portable ArcGIS Pro <code>.atbx</code> archive.</td>
+              <td class="xsmall mono muted">in_pyt, target_atbx, selected_tools, metadata_dir, overwrite</td>
+            </tr>
+            <tr>
+              <td><strong>05. StringSearcher</strong><br /><span class="xsmall faint">Cursor QA/QC Auditor</span></td>
+              <td>High-speed <code>arcpy.da.SearchCursor</code> diagnostic scanning text fields for irregular strings or regex patterns and reporting matched ObjectIDs and summary counts to the Geoprocessing pane.</td>
+              <td class="xsmall mono muted">in_table, target_fields, pattern, use_regex</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <!-- ====================================================================
-         5-TOOL GEOPROCESSING TOOLBOX (ArcGIS_Script_Tools.atbx)
+         4. WEB GIS COURSEWORK ARCHIVE LINK
          ==================================================================== -->
-    <section class="section section-alt" id="atbx-tools">
-      <div class="container">
-        <div class="flex flex-wrap items-end justify-between gap mb-4 reveal">
-          <div>
-            <span class="eyebrow">ArcGIS Pro Geoprocessing Suite (.atbx)</span>
-            <h2 class="mt-1 mb-0">Custom 5-Tool Toolbox (<code>ArcGIS_Script_Tools.atbx</code>)</h2>
-            <p class="lede mt-1 mb-0">
-              Self-contained ArcGIS Pro toolbox bundling five Python (<code>arcpy</code>) utilities for enterprise attribute auditing, spatial subset extraction, Overpass Turbo OpenStreetMap downloading, multi-provider basemap loading, and <code>.pyt</code>-to-<code>.atbx</code> packaging.
-            </p>
-          </div>
-          <a href="ArcGIS_Script_Tools.atbx" download="ArcGIS_Script_Tools.atbx" class="btn btn-primary" id="dl-atbx-sec">
-            <i class="fa-solid fa-download"></i> Download .atbx (34 KB)
-          </a>
-        </div>
-
-        <div class="card card-accent mb-4 reveal">
-          <div class="card-kicker">Quick Start · ArcGIS Pro 3.x</div>
-          <h3 class="mt-1">3-Step Installation in ArcGIS Pro</h3>
-          <div class="grid grid-3 mt-2">
-            <div>
-              <div class="mono xsmall text-accent" style="font-weight:700;">STEP 01 · DOWNLOAD</div>
-              <p class="small muted mt-1 mb-0">Save <code>ArcGIS_Script_Tools.atbx</code> into your ArcGIS Pro project directory.</p>
-            </div>
-            <div>
-              <div class="mono xsmall text-accent" style="font-weight:700;">STEP 02 · ADD TOOLBOX</div>
-              <p class="small muted mt-1 mb-0">Open the <strong>Catalog Pane</strong> → right-click <strong>Toolboxes</strong> → <strong>Add Toolbox</strong> and select the file.</p>
-            </div>
-            <div>
-              <div class="mono xsmall text-accent" style="font-weight:700;">STEP 03 · RUN OR CHAIN</div>
-              <p class="small muted mt-1 mb-0">Execute tools directly in the Geoprocessing pane, batch-run via Python, or wire into ModelBuilder.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="flex flex-wrap items-center justify-between gap mb-3">
-          <div class="input-icon" style="flex:1; min-width:260px;">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="tool-filter" class="input" type="text" placeholder="Filter 5 .atbx tools by keyword (e.g., Overpass, regex, CARTO, .pyt, AOI, extract)…" />
-          </div>
-          <button type="button" class="btn btn-sm" id="expand-all-btn"><i class="fa-solid fa-angles-down"></i> Expand All</button>
-        </div>
-
-        <!-- 5 Tools -->
-        <div class="stack-lg" id="tools-list">
-          <!-- Tool 1 -->
-          <article class="card card-hover tool-card reveal" data-kw="searchandextract search report extract enterprise regex wildcard aoi coordinate system geodatabase">
-            <div class="flex flex-wrap items-center gap-sm mb-1">
-              <span class="badge">Tool 01</span>
-              <span class="card-kicker">Enterprise Attribute Audit &amp; Extraction</span>
-            </div>
-            <h3>SearchAndExtract — <em>Search, Report, and Extract</em></h3>
-            <p class="small muted mb-0">
-              Enterprise geoprocessing utility to identify, audit, and extract features matching complex text criteria across multiple feature classes, feature datasets, or entire geodatabase workspaces — with optional AOI boundary clipping, target CRS projection, wildcard field filters (<code>*NAME*</code>, <code>DESC</code>), and system-field exclusion.
-            </p>
-            <details class="acc mt-3">
-              <summary>Parameters &amp; Tool Architecture</summary>
-              <div class="acc-body pt-2 small">
-                <strong>Core Parameters (<code>SearchAndExtract.tool</code>)</strong>
-                <ul class="check-list mt-1">
-                  <li><code>in_data</code> — Multi-value Workspaces, Feature Classes, or Feature Datasets</li>
-                  <li><code>search_string</code> &amp; <code>search_mode</code> — Substring / Exact / Regex matching across text attributes</li>
-                  <li><code>aoi_boundary</code> &amp; <code>out_coordinate_system</code> — Optional spatial clip &amp; target CRS reprojection</li>
-                  <li><code>field_filter</code> &amp; <code>skip_sys_fields</code> — Wildcard column targeting &amp; automatic metadata hygiene</li>
-                </ul>
-              </div>
-            </details>
-          </article>
-
-          <!-- Tool 2 -->
-          <article class="card card-hover tool-card reveal" data-kw="osmdownloader openstreetmap overpass turbo highway building amenity landuse natural geometry">
-            <div class="flex flex-wrap items-center gap-sm mb-1">
-              <span class="badge">Tool 02</span>
-              <span class="card-kicker">OpenStreetMap Vector Ingestion</span>
-            </div>
-            <h3>OSMDownloader — <em>Overpass Turbo Spatial Downloader</em></h3>
-            <p class="small muted mb-0">
-              Queries the Overpass Turbo API for live OpenStreetMap features within any user-defined map extent or AOI boundary, filtering by geometry type (<code>Point</code>, <code>Line</code>, <code>Polygon</code>) and OSM tag keys (<code>amenity</code>, <code>building</code>, <code>highway</code>, <code>landuse</code>, <code>natural</code>), and outputs clean geodatabase feature classes.
-            </p>
-            <details class="acc mt-3">
-              <summary>Parameters &amp; Tool Architecture</summary>
-              <div class="acc-body pt-2 small">
-                <strong>Core Parameters (<code>OSMDOwnloader.tool</code>)</strong>
-                <ul class="check-list mt-1">
-                  <li><code>in_features</code> (<code>GPExtent</code>) — Study Area bounding extent projected automatically for Overpass queries</li>
-                  <li><code>geom_type</code> — Point, Line, or Polygon coded domain filter</li>
-                  <li><code>osm_tag</code> &amp; <code>osm_value</code> — Targeted OpenStreetMap key/value extraction</li>
-                  <li><code>out_fc</code> — Clean geodatabase feature class output ready for analysis</li>
-                </ul>
-              </div>
-            </details>
-          </article>
-
-          <!-- Tool 3 -->
-          <article class="card card-hover tool-card reveal" data-kw="basemaploader google satellite hybrid carto dark matter positron voyager basemap arcpy.mp">
-            <div class="flex flex-wrap items-center gap-sm mb-1">
-              <span class="badge">Tool 03</span>
-              <span class="card-kicker">Map Project Automation · arcpy.mp</span>
-            </div>
-            <h3>BasemapLoader — <em>Multi-Provider Tile Basemap Loader</em></h3>
-            <p class="small muted mb-0">
-              Automates loading curated third-party raster/vector basemaps — including <strong>Google Satellite Hybrid</strong>, <strong>Google Satellite Only</strong>, <strong>Google Standard Roadmap</strong>, <strong>Google Terrain</strong>, <strong>CARTO Voyager</strong>, <strong>CartoDB Dark Matter</strong>, and <strong>CartoDB Positron</strong> — straight into the active ArcGIS Pro map project.
-            </p>
-            <details class="acc mt-3">
-              <summary>Supported Providers &amp; Tool Architecture</summary>
-              <div class="acc-body pt-2 small">
-                <strong>Capabilities (<code>BasemapLoader.tool</code>)</strong>
-                <ul class="check-list mt-1">
-                  <li>Google Satellite Hybrid, Satellite Only, Roadmap, Streets &amp; Terrain tile endpoints</li>
-                  <li>CARTO Voyager (Raster &amp; Vector), CartoDB Dark Matter &amp; Positron Light styles</li>
-                  <li>Injects tile service layers directly into the active map via <code>arcpy.mp.ArcGISProject("CURRENT")</code></li>
-                </ul>
-              </div>
-            </details>
-          </article>
-
-          <!-- Tool 4 -->
-          <article class="card card-hover tool-card reveal" data-kw="batchconvertpyttoatbx pyt atbx toolbox converter migration validator shim">
-            <div class="flex flex-wrap items-center gap-sm mb-1">
-              <span class="badge">Tool 04</span>
-              <span class="card-kicker">Developer Tooling · Toolbox Packaging</span>
-            </div>
-            <h3>BatchConvertPytToAtbx — <em>PYT-to-Embedded-ATBX Converter</em></h3>
-            <p class="small muted mb-0">
-              Extracts tools from a legacy Python Toolbox (<code>.pyt</code>), builds embedded script shims, maps parameter schemas and <code>ToolValidator</code> classes automatically, and registers everything directly into a portable modern ArcGIS Pro <code>.atbx</code> archive.
-            </p>
-            <details class="acc mt-3">
-              <summary>Parameters &amp; Tool Architecture</summary>
-              <div class="acc-body pt-2 small">
-                <strong>Core Parameters (<code>BatchConvertPytToAtbx.tool</code>)</strong>
-                <ul class="check-list mt-1">
-                  <li><code>in_pyt</code> — Source Python Toolbox (<code>.pyt</code>) for deep-scope class &amp; dependency extraction</li>
-                  <li><code>target_atbx</code> — Destination ArcGIS Pro Toolbox (<code>.atbx</code>)</li>
-                  <li><code>selected_tools</code> — Optional selective tool migration list</li>
-                  <li><code>metadata_dir</code> &amp; <code>overwrite</code> — XML documentation preservation &amp; safe replace flags</li>
-                </ul>
-              </div>
-            </details>
-          </article>
-
-          <!-- Tool 5 -->
-          <article class="card card-hover tool-card reveal" data-kw="stringsearcher attribute regex cursor qa qc oid audit substring">
-            <div class="flex flex-wrap items-center gap-sm mb-1">
-              <span class="badge">Tool 05</span>
-              <span class="card-kicker">Cursor-Based Attribute QA/QC</span>
-            </div>
-            <h3>StringSearcher — <em>Multi-Field Regex &amp; Substring Auditor</em></h3>
-            <p class="small muted mb-0">
-              Lightweight, fast <code>arcpy.da.SearchCursor</code> utility scanning one or more text fields in any feature layer or standalone table for target substrings or regex patterns, logging exact ObjectIDs, matched field names, and summary counts straight into the Geoprocessing messages pane.
-            </p>
-            <details class="acc mt-3">
-              <summary>Parameters &amp; Tool Architecture</summary>
-              <div class="acc-body pt-2 small">
-                <strong>Archived Components (<code>StringSearcher.tool</code>)</strong>
-                <ul class="check-list mt-1">
-                  <li><code>tool.script.execute.py</code> — High-speed <code>SearchCursor</code> iteration &amp; regex audit reporting</li>
-                  <li><code>tool.script.validate.py</code> — Dynamic text-field discovery &amp; parameter validation</li>
-                  <li>Built for pre-ETL attribute QA/QC and irregular string diagnostics</li>
-                </ul>
-              </div>
-            </details>
-          </article>
-        </div>
+    <section class="sec" id="web-gis">
+      <div class="sec-head">
+        <h2>Web GIS Coursework Archive</h2>
+      </div>
+      <p class="prose mb-2">
+        Client-side web cartography exercises developed for BCIT's <em>GIS Computing and the Internet</em> (GIST 7130, 82%)—including a 674-block Statistics Canada 2021 Census choropleth for Vancouver Kingsway, a geodesic distance calculator, Environment Canada climate normals, OGC WMS overlays, and a 63-term GIS dictionary—are archived on a separate page.
+      </p>
+      <div class="doc-links">
+        <a href="gis-lab.html">[Open BCIT Web GIS Coursework Archive &rarr;]</a>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
-
   <script src="assets/js/app.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("tool-filter").addEventListener("input", (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        document.querySelectorAll(".tool-card").forEach((c) => {
-          const hay = (c.textContent + " " + (c.dataset.kw || "")).toLowerCase();
-          c.classList.toggle("hidden", !!q && !hay.includes(q));
-        });
-      });
-
-      let expanded = false;
-      const expandBtn = document.getElementById("expand-all-btn");
-      expandBtn.addEventListener("click", () => {
-        expanded = !expanded;
-        document.querySelectorAll("#tools-list details").forEach((d) => (d.open = expanded));
-        expandBtn.innerHTML = expanded ? `<i class="fa-solid fa-angles-up"></i> Collapse All` : `<i class="fa-solid fa-angles-down"></i> Expand All`;
-      });
-
-      ["dl-ae-hero", "dl-ae-btn"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("click", () => window.EK.showToast("Downloading Attribute_Editor.zip (24 KB)", "fa-file-zipper"));
-      });
-      ["dl-atbx-hero", "dl-atbx-sec"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("click", () => window.EK.showToast("Downloading ArcGIS_Script_Tools.atbx (34 KB)", "fa-download"));
-      });
-    });
-  </script>
 </body>
 </html>

@@ -3,471 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research &amp; Professional Experience | Esha Karim</title>
-  <meta name="description" content="Research experience and applied industry career across DND Environment Team, BCIT/Renewal Development, Stockholm University, IBA Dhaka, TD Canada Trust, Eastern Bank Limited &amp; Reebok/Grameen." />
+  <title>Research Experience, Software Skills &amp; Work History | Esha Karim</title>
+  <meta name="description" content="Research experience, geospatial &amp; analytical software skills, and industry work history of Esha Karim across DND Canada, BCIT/Renewal Development, Stockholm University, IBA Dhaka, TD Canada Trust, and Eastern Bank Limited." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-  <meta name="theme-color" content="#0a1628" />
+  <meta name="theme-color" content="#fafaf8" />
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body data-page="experience">
   <header id="site-header"></header>
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero page-hero">
-      <canvas class="topo-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-lines" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>/</span> <span>Research &amp; Professional Experience</span>
-        </nav>
-        <div class="eyebrow">Scholar-Practitioner Trajectory · 5 Competency Domains</div>
-        <h1 class="glow-title mt-1">Research &amp; Professional Experience, Technical Stack</h1>
-        <p class="lede mt-2">
-          Pairing federal bioacoustics, Species at Risk habitat modelling, and graduate mixed-methods / econometric research with five years of enterprise BI leadership, spatial database architecture, and financial risk analytics.
-        </p>
+  <main id="main-content" class="container">
+    <!-- ====================================================================
+         PAGE HEADER
+         ==================================================================== -->
+    <header class="doc-header">
+      <div class="kicker">Experience &amp; Technical Stack</div>
+      <h1>Research Experience, Software Skills &amp; Work History</h1>
+      <p class="lede mb-0">
+        Research appointments in federal ecological GIS, spatial hazard modelling, supply-chain governance, and corporate econometrics alongside five years of commercial banking business intelligence leadership and regulated financial operations.
+      </p>
 
-        <div class="flex flex-wrap gap mt-3">
-          <a href="#timeline" class="btn btn-light"><i class="fa-solid fa-timeline"></i> Research &amp; Work Timeline (9)</a>
-          <a href="#software" class="btn btn-neon"><i class="fa-solid fa-laptop-code"></i> Software &amp; Research Tools</a>
-          <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-neon"><i class="fa-regular fa-file-pdf"></i> Official Academic CV (PDF)</a>
-        </div>
+      <nav class="jump-nav" aria-label="Section navigation">
+        <span>Sections:</span>
+        <a href="#research-experience">Research Experience (5)</a>
+        <a href="#skills">Technical &amp; Software Skills</a>
+        <a href="#work-experience">Work Experience (4)</a>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         1. RESEARCH EXPERIENCE (CV Page 2)
+         ==================================================================== -->
+    <section class="sec" id="research-experience">
+      <span id="timeline" class="sr-only"></span>
+      <div class="sec-head">
+        <h2>Research Experience</h2>
+        <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="sec-more">Academic CV (PDF) &rarr;</a>
+      </div>
+
+      <div class="cv-list">
+        <article class="cv-entry">
+          <div class="cv-meta">06/2026 – Present<br />Chilliwack, BC</div>
+          <div class="cv-main">
+            <h3>GIS Student, Environment Team</h3>
+            <div class="cv-sub">Department of National Defence (DND), Government of Canada, CFB Suffield (Chilliwack Detachment) &middot; Supervisor: Angela Manweiler, MSc</div>
+            <ul>
+              <li>Species at Risk (SAR) critical habitat modelling (MCDA) and enterprise geodatabase administration for environmental monitoring and federal regulatory compliance.</li>
+              <li>Automated Python and R (<code>wildrtrax</code>) pipelines for bioacoustic and wildlife data using autonomous recording units (ARUs) and ML classifiers (Google Perch, AddaxAI, Chirpity).</li>
+              <li>ArcPy and FME Workbench workflows for data translation, field GPS ingestion, schema harmonisation, and QA/QC across provincial (DataBC, GeoBC) and federal (CanVec) datasets.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cv-entry">
+          <div class="cv-meta">01/2026 – 05/2026<br />Vancouver, BC</div>
+          <div class="cv-main">
+            <h3>Industry Practicum (GIST 8125), GIS and Spatial Planning</h3>
+            <div class="cv-sub">Renewal Development and BCIT &middot; Supervisor: Josh MacDougall, MSc</div>
+            <ul>
+              <li>Designed a centralised relational database (PostgreSQL on Oracle Cloud Infrastructure) with standardised schemas, link tables, and metadata rules for multi-site property and operations data.</li>
+              <li>Built a spatial multi-criteria decision analysis (MCDA) with automated 35-domain ArcPy road hazard typification, continuous network-topology rules, and passability scoring over 336,000+ DataBC Digital Road Atlas segments (<code>EPSG:3005</code>).</li>
+              <li>Wrote Esri Field Maps capture protocols and reference guides, and built automated QA/QC workflows validating field-submitted records.</li>
+            </ul>
+            <div class="doc-links">
+              <a href="capstone.html">[Read Applied Project Report]</a>
+              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener">[PDF · 23 pp.]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cv-entry">
+          <div class="cv-meta">01/2017 – 06/2017<br />Dhaka, Bangladesh</div>
+          <div class="cv-main">
+            <h3>Graduate Researcher, Credit Risk and Corporate Finance</h3>
+            <div class="cv-sub">MBA Internship, Institute of Business Administration (IBA), University of Dhaka &amp; Eastern Bank Limited (EBL) &middot; Supervisor: Mushtaque Ahmed</div>
+            <ul>
+              <li>Tested the Credit Risk Grading (CRG) and Credit Risk Rating (CRR) process advised by Bangladesh Bank against financial data from 35 EBL corporate borrowers using SPSS correlation screening and OLS &amp; binary logit regression in Gretl.</li>
+              <li>Found that CRR ratings did not closely track borrowers' raw financial ratios and documented sample-size constraints in automated delinquency prediction.</li>
+            </ul>
+            <div class="doc-links">
+              <a href="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" target="_blank" rel="noopener">[MBA Thesis PDF · 40 pp.]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cv-entry">
+          <div class="cv-meta">01/2016 – 06/2016<br />Stockholm, Sweden</div>
+          <div class="cv-main">
+            <h3>Graduate Researcher, Supply Chain Governance</h3>
+            <div class="cv-sub">MSc Dissertation (Operations Management), Stockholm Business School, Stockholm University &middot; Supervisor: Dr. Olov Isaksson</div>
+            <ul>
+              <li>Mixed-methods study of the effect of two transnational regulatory bodies, Accord and Alliance (2,325 factories monitored), on supply chain collaboration and CSR standards in Bangladesh's ready-made garment sector.</li>
+              <li>Combined 11 semi-structured stakeholder interviews (buyers, suppliers, industry association, NGO, bank, government inspector) with content analysis of public inspection databases.</li>
+            </ul>
+            <div class="doc-links">
+              <a href="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" target="_blank" rel="noopener">[MSc Dissertation PDF · 65 pp.]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cv-entry">
+          <div class="cv-meta">09/2010 – 11/2010<br />Bangladesh &amp; India</div>
+          <div class="cv-main">
+            <h3>Research Intern, One Dollar Shoe Project</h3>
+            <div class="cv-sub">Reebok, with Grameen Creative Lab</div>
+            <ul>
+              <li>Collected primary field data (surveys, focus groups, and stakeholder interviews), interpreted qualitative and quantitative results, and prepared the analytical report for a social-business pilot.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Core Competency Matrix + Radar -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Multidisciplinary Skillset</span>
-          <h2>5-Domain Research &amp; Technical Competency Matrix</h2>
-          <p class="lede">
-            Uniting spatial data science, bioacoustic informatics, relational database engineering, econometric/BI analysis, and regulatory governance.
-          </p>
-        </div>
+    <!-- ====================================================================
+         2. TECHNICAL & SOFTWARE SKILLS (CV Page 3)
+         ==================================================================== -->
+    <section class="sec" id="skills">
+      <span id="software" class="sr-only"></span>
+      <div class="sec-head">
+        <h2>Technical &amp; Software Skills</h2>
+      </div>
 
-        <div class="split mb-4">
-          <div class="grid grid-2">
-            <div class="card card-hover reveal">
-              <div class="card-icon"><i class="fa-solid fa-earth-americas"></i></div>
-              <h3>GIS, Remote Sensing &amp; Spatial MCDA</h3>
-              <p class="small muted">ArcGIS Pro, ArcGIS Enterprise, ArcGIS Online, Field Maps, Survey123, ArcGIS Experience Builder, ModelBuilder, QGIS, Agisoft Metashape, AutoCAD Map 3D / Civil 3D, MCDA, SAR Habitat Modelling, Custom <code>.atbx</code> / <code>.pyt</code> Toolboxes.</p>
-            </div>
-
-            <div class="card card-hover reveal reveal-delay-1">
-              <div class="card-icon"><i class="fa-solid fa-feather-pointed"></i></div>
-              <h3>Computational Ecology &amp; Bioacoustics</h3>
-              <p class="small muted">Automated ARU wildlife &amp; acoustic pipelines using <strong>Google Perch</strong>, <strong>AddaxAI</strong>, <strong>Chirpity</strong>, and <strong>R (<code>wildrtrax</code>)</strong>; Species at Risk critical habitat delineation and federal environmental compliance reporting.</p>
-            </div>
-
-            <div class="card card-hover reveal reveal-delay-2">
-              <div class="card-icon"><i class="fa-solid fa-server"></i></div>
-              <h3>Programming, Databases &amp; ETL</h3>
-              <p class="small muted">Python (ArcPy, Pandas, NumPy, SciPy, Tkinter, PyQt), R, SQL, Arcade, JavaScript, HTML/CSS; PostgreSQL/PostGIS, Microsoft SQL Server, FME Workbench, Oracle Cloud VM, pgAdmin 4, DBeaver, pgModeler, Make.com Webhooks.</p>
-            </div>
-
-            <div class="card card-hover reveal reveal-delay-3">
-              <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
-              <h3>Quantitative Research, BI &amp; Econometrics</h3>
-              <p class="small muted">OLS &amp; Binary Logit Regression (<strong>Gretl</strong>, <strong>IBM SPSS</strong>, R, Python), Mixed-Methods &amp; Content Analysis, Power BI, Tableau, Advanced Excel, KPI Architecture, Credit Risk &amp; Corporate Financial Analysis.</p>
-            </div>
-
-            <div class="card card-accent reveal" style="grid-column: 1 / -1;">
-              <div class="flex flex-wrap items-start gap">
-                <div class="card-icon mb-0"><i class="fa-solid fa-users-gear"></i></div>
-                <div style="flex:1; min-width:240px;">
-                  <h3>Governance, Mentorship &amp; Research Stewardship</h3>
-                  <p class="small muted mb-0">Directed &amp; mentored 5+ data analysts, authored institutional data-governance SOPs and field capture protocols, served on Stockholm Business School's Graduate Student Council, and applies <strong>OCAP® Principles</strong> &amp; Indigenous Data Sovereignty awareness.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card reveal">
-            <div class="card-kicker">Domain Balance Profile</div>
-            <h3>Cross-Disciplinary Footprint</h3>
-            <p class="xsmall muted">Relative focus across GIS &amp; spatial analysis, ecological/data pipelines, relational databases, quantitative/econometric research, BI analytics, and team governance.</p>
-            <div class="chart-box tall"><canvas id="competency-radar"></canvas></div>
-          </div>
-        </div>
+      <div class="booktabs-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Tools, Platforms &amp; Methods</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">GIS &amp; Remote Sensing</th>
+              <td>ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, ArcGIS Field Maps, Survey123, ArcGIS Experience Builder, ModelBuilder, QGIS, Agisoft Metashape, AutoCAD Map 3D / Civil 3D, LiDAR &amp; DEM terrain modelling</td>
+            </tr>
+            <tr>
+              <th scope="row">Bioacoustics &amp; Ecology</th>
+              <td>Google Perch, AddaxAI, Chirpity, R (<code>wildrtrax</code>), Autonomous Recording Unit (ARU) data pipelines, Species at Risk (SAR) critical habitat MCDA</td>
+            </tr>
+            <tr>
+              <th scope="row">Databases &amp; Data ETL</th>
+              <td>PostgreSQL / PostGIS, Microsoft SQL Server, FME Workbench, Oracle Cloud Infrastructure VM, pgAdmin 4, DBeaver, pgModeler, Make.com &amp; Zapier REST Webhooks</td>
+            </tr>
+            <tr>
+              <th scope="row">Programming &amp; Scripting</th>
+              <td>Python (ArcPy, Pandas, NumPy, SciPy, Tkinter, PyQt), R, SQL, Esri Arcade, JavaScript (Leaflet, Chart.js), HTML/CSS</td>
+            </tr>
+            <tr>
+              <th scope="row">Statistics, Econometrics &amp; BI</th>
+              <td>IBM SPSS, Gretl (OLS &amp; Binary Logit regression), Tableau, Power BI, Advanced Excel, corporate KPI &amp; MIS architecture</td>
+            </tr>
+            <tr>
+              <th scope="row">Governance, Field &amp; Languages</th>
+              <td>OCAP&reg; principles &amp; Indigenous data sovereignty awareness; Transport Canada Small RPAS Pilot Certificate (VLOS, Basic Operations); Red Cross Intermediate First Aid &amp; CPR C/AED; English &amp; Bengali (fluent)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Software & Platform Stack -->
-    <section class="section section-alt" id="software">
-      <div class="container">
-        <div class="flex flex-wrap items-end justify-between gap mb-3">
-          <div>
-            <span class="eyebrow">Hands-On Tooling</span>
-            <h2 class="mt-1 mb-0">Software, Bioacoustics, Languages &amp; Cloud Ecosystem</h2>
-          </div>
-          <div class="pills" id="sw-filters">
-            <button type="button" class="pill is-active" data-sw="all">All Tools</button>
-            <button type="button" class="pill" data-sw="gis">GIS &amp; Ecology</button>
-            <button type="button" class="pill" data-sw="data">Stats, BI &amp; DB</button>
-            <button type="button" class="pill" data-sw="code">Code &amp; Cloud</button>
-          </div>
-        </div>
-
-        <div class="grid grid-3" id="sw-grid">
-          <div class="card card-hover sw-item" data-sw="gis">
-            <div class="flex items-center justify-between mb-1"><strong>ArcGIS Pro / Enterprise / Experience Builder</strong><span class="mono xsmall text-accent">Expert</span></div>
-            <div class="bar-meter mb-2"><span style="width:95%"></span></div>
-            <p class="xsmall muted mb-0">Enterprise geodatabases, Field Maps, Survey123, ModelBuilder, Arcade, Map Series, custom <code>.atbx</code> &amp; <code>.pyt</code> tools.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="code">
-            <div class="flex items-center justify-between mb-1"><strong>Python (ArcPy, Pandas, NumPy, SciPy, Tkinter, PyQt)</strong><span class="mono xsmall text-accent">Advanced</span></div>
-            <div class="bar-meter mb-2"><span style="width:93%"></span></div>
-            <p class="xsmall muted mb-0">Automated ETL cleaning, hazard typification, ecological pipelines, desktop QA/QC GUI tools, regex &amp; cursor validation.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="gis">
-            <div class="flex items-center justify-between mb-1"><strong>Bioacoustics &amp; R (<code>wildrtrax</code>)</strong><span class="mono xsmall text-accent">Advanced</span></div>
-            <div class="bar-meter mb-2"><span style="width:88%"></span></div>
-            <p class="xsmall muted mb-0">Autonomous Recording Units (ARUs), <strong>Google Perch</strong>, <strong>AddaxAI</strong>, <strong>Chirpity</strong>, R <code>wildrtrax</code> workflows &amp; SAR habitat modelling.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="data">
-            <div class="flex items-center justify-between mb-1"><strong>PostgreSQL / PostGIS &amp; MS SQL Server</strong><span class="mono xsmall text-accent">Advanced</span></div>
-            <div class="bar-meter mb-2"><span style="width:90%"></span></div>
-            <p class="xsmall muted mb-0">Normalised ERD architecture, SQL DDL/DML, pgAdmin 4, DBeaver, pgModeler, Oracle Cloud VM hosting, MySQL, MS Access.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="data">
-            <div class="flex items-center justify-between mb-1"><strong>IBM SPSS, Gretl &amp; Statistical Modelling</strong><span class="mono xsmall text-accent">Advanced</span></div>
-            <div class="bar-meter mb-2"><span style="width:86%"></span></div>
-            <p class="xsmall muted mb-0">Econometric OLS &amp; binary logit regression, collinearity diagnostics, hypothesis testing, predictive ML foundations.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="data">
-            <div class="flex items-center justify-between mb-1"><strong>Power BI, Tableau &amp; Advanced Excel</strong><span class="mono xsmall text-accent">Expert</span></div>
-            <div class="bar-meter mb-2"><span style="width:95%"></span></div>
-            <p class="xsmall muted mb-0">5+ yrs corporate KPI dashboards, financial forecasting models, executive MIS suites (Macquarie Excel Specialisation).</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="gis">
-            <div class="flex items-center justify-between mb-1"><strong>QGIS, FME Workbench &amp; Web GIS</strong><span class="mono xsmall text-accent">Advanced</span></div>
-            <div class="bar-meter mb-2"><span style="width:88%"></span></div>
-            <p class="xsmall muted mb-0">QGIS, Safe Software FME schema translation &amp; QA/QC, Leaflet.js, Chart.js, GeoJSON, OGC WMS, HTML5/CSS3/JS.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="gis">
-            <div class="flex items-center justify-between mb-1"><strong>Remote Sensing, Metashape &amp; AutoCAD Map 3D</strong><span class="mono xsmall text-accent">Proficient</span></div>
-            <div class="bar-meter mb-2"><span style="width:83%"></span></div>
-            <p class="xsmall muted mb-0">Agisoft Metashape photogrammetry, AutoCAD Map 3D / Civil 3D, imagery classification, Transport Canada RPAS licence.</p>
-          </div>
-          <div class="card card-hover sw-item" data-sw="code">
-            <div class="flex items-center justify-between mb-1"><strong>Arcade, REST Webhooks &amp; Cloud Automation</strong><span class="mono xsmall text-accent">Proficient</span></div>
-            <div class="bar-meter mb-2"><span style="width:84%"></span></div>
-            <p class="xsmall muted mb-0">Esri Arcade expressions, Make.com &amp; Zapier JSON webhooks bridging ArcGIS Online / PostgreSQL with Zoho CRM V7.</p>
-          </div>
-        </div>
+    <!-- ====================================================================
+         3. INDUSTRY & WORK EXPERIENCE (CV Page 3)
+         ==================================================================== -->
+    <section class="sec" id="work-experience">
+      <div class="sec-head">
+        <h2>Work Experience</h2>
       </div>
-    </section>
 
-    <!-- Research & Professional Experience Timeline -->
-    <section class="section" id="timeline">
-      <div class="container">
-        <div class="flex flex-wrap items-end justify-between gap mb-4">
-          <div>
-            <span class="eyebrow">Academic CV &amp; Career History</span>
-            <h2 class="mt-1 mb-0">Research &amp; Professional Experience</h2>
+      <div class="cv-list">
+        <article class="cv-entry">
+          <div class="cv-meta">03/2022 – 09/2025<br />Greater Vancouver, BC</div>
+          <div class="cv-main">
+            <h3>Financial Services Representative</h3>
+            <div class="cv-sub">TD Canada Trust</div>
+            <p class="mb-0">Remote client service in a federally regulated Canadian banking environment: resolved complex documentation discrepancies and met quality-assurance and privacy standards across high-volume interactions.</p>
           </div>
-          <div class="pills" id="exp-filters">
-            <button type="button" class="pill is-active" data-cat="all">All Experience <span class="count">(9)</span></button>
-            <button type="button" class="pill" data-cat="research">Research &amp; Applied GIS <span class="count">(5)</span></button>
-            <button type="button" class="pill" data-cat="industry">Industry, BI &amp; Finance <span class="count">(4)</span></button>
+        </article>
+
+        <article class="cv-entry">
+          <div class="cv-meta">03/2017 – 01/2020<br />Dhaka, Bangladesh</div>
+          <div class="cv-main">
+            <h3>Manager, Business Intelligence and MIS (Team Lead)</h3>
+            <div class="cv-sub">Eastern Bank Limited (EBL)</div>
+            <p class="mb-0">Directed commercial banking business intelligence and relational MIS database design, authored data governance SOPs, and prepared budgets, forecasts, and KPI reports for senior leadership. Supervised, trained, and mentored a team of 5+ data analysts and technical specialists.</p>
           </div>
-        </div>
+        </article>
 
-        <ol class="timeline" id="exp-timeline">
-          <!-- Role 1: DND -->
-          <li class="tl-item is-current reveal" data-cat="research">
-            <span class="tl-dot"><i class="fa-solid fa-microscope"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Research &amp; Applied Ecological GIS · Current Role</span>
-                  <h3 class="tl-role">GIS Student, Environment Team</h3>
-                  <div class="tl-org">Department of National Defence (DND), Government of Canada · CFB Suffield (Chilliwack Detachment) &bull; Supervisor: Angela Manweiler, MSc</div>
-                </div>
-                <span class="badge badge-live">Jun 2026 – Present</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Conduct Species at Risk (SAR) critical habitat modelling (MCDA) and enterprise geodatabase administration for environmental monitoring, land-use buffers, and federal regulatory compliance.</li>
-                  <li>Develop automated Python and R (<code>wildrtrax</code>) pipelines for bioacoustic and wildlife data using autonomous recording units (ARUs) and ML classifiers (<strong>Google Perch</strong>, <strong>AddaxAI</strong>, <strong>Chirpity</strong>).</li>
-                  <li>Engineer ArcPy and FME Workbench workflows for data translation, field GPS ingestion, schema harmonisation, and QA/QC across provincial (DataBC, GeoBC) and federal (CanVec) datasets.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <div class="tags">
-                  <span class="tag tag-accent">SAR Habitat MCDA</span><span class="tag tag-accent">Google Perch / AddaxAI</span><span class="tag">Chirpity</span><span class="tag">R wildrtrax</span><span class="tag">FME / ArcPy</span>
-                </div>
-                <a href="research.html#reports" class="link-arrow xsmall">Applied Research Project <i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </article>
-          </li>
+        <article class="cv-entry">
+          <div class="cv-meta">01/2012 – 07/2014<br />Dhaka, Bangladesh</div>
+          <div class="cv-main">
+            <h3>Associate Financial Analyst and Associate Relationship Manager</h3>
+            <div class="cv-sub">Eastern Bank Limited (EBL)</div>
+            <p class="mb-0">Associate Financial Analyst (Principal Officer, 2012–2013) and Associate Relationship Manager (2013–2014). Prepared financial statement spreads, credit risk grading, credit memorandums, and facility structuring for corporate borrowers.</p>
+          </div>
+        </article>
 
-          <!-- Role 2: BCIT / Renewal Practicum -->
-          <li class="tl-item reveal" data-cat="research">
-            <span class="tl-dot"><i class="fa-solid fa-database"></i></span>
-            <article class="card card-hover card-accent">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Applied Spatial Research · BCIT Practicum (GIST 8125)</span>
-                  <h3 class="tl-role">Industry Practicum (GIST 8125), GIS and Spatial Planning</h3>
-                  <div class="tl-org">Renewal Development &amp; BCIT · Vancouver, BC &bull; Supervisor: Josh MacDougall, MSc</div>
-                </div>
-                <span class="badge">Jan 2026 – May 2026</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Designed and deployed a centralised relational PostgreSQL database (Oracle Cloud Infrastructure) with normalised schemas, link tables, and metadata rules for multi-site property and operations data.</li>
-                  <li>Built a spatial multi-criteria decision analysis (MCDA) with automated ArcPy road hazard typification (35 coded domains) and passability scoring over 336,000+ DataBC Digital Road Atlas segments in BC Albers (<code>EPSG:3005</code>), resolving disconnected street-name false positives via continuous network topology.</li>
-                  <li>Authored Esri Field Maps capture protocols and reference guides, built automated QA/QC validation workflows, and mapped Make.com/Zoho CRM REST webhook integrations.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <div class="tags">
-                  <span class="tag tag-accent">PostgreSQL / PostGIS</span><span class="tag tag-accent">ArcPy</span><span class="tag">DataBC DRA</span><span class="tag">MCDA</span><span class="tag">Esri Field Maps</span>
-                </div>
-                <a href="capstone.html" class="link-arrow xsmall">Read Full GIST 8125 Report <i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Role 3: TD Canada Trust -->
-          <li class="tl-item reveal" data-cat="industry">
-            <span class="tl-dot"><i class="fa-solid fa-building-columns"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Industry Experience · Regulated Financial Services</span>
-                  <h3 class="tl-role">Financial Services Representative</h3>
-                  <div class="tl-org">TD Canada Trust · Greater Vancouver, BC</div>
-                </div>
-                <span class="badge">Mar 2022 – Sep 2025</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Delivered remote client service and data-informed financial guidance in a federally regulated Canadian banking environment, resolving complex documentation discrepancies and maintaining quality-assurance and privacy compliance across high-volume interactions.</li>
-                </ul>
-              </div>
-              <div class="tags mt-2"><span class="tag">Regulatory Compliance</span><span class="tag">Quality Assurance</span><span class="tag">Data Privacy</span><span class="tag">Audit Documentation</span></div>
-            </article>
-          </li>
-
-          <!-- Role 4: EBL BI & MIS Manager -->
-          <li class="tl-item reveal" data-cat="industry">
-            <span class="tl-dot"><i class="fa-solid fa-chart-line"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Industry Experience · BI &amp; MIS Leadership</span>
-                  <h3 class="tl-role">Manager, Business Intelligence &amp; MIS (Team Lead)</h3>
-                  <div class="tl-org">Eastern Bank Limited (EBL) · Dhaka, Bangladesh</div>
-                </div>
-                <span class="badge">Mar 2017 – Jan 2020</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Directed commercial banking business intelligence and relational MIS database design, authored audit-compliant data governance SOPs, and prepared budgets, revenue forecasts, and interactive executive KPI reports for senior leadership.</li>
-                  <li>Supervised, trained, and mentored a team of 5+ data analysts and technical specialists, managing schedules and cross-departmental analytical deliverables.</li>
-                </ul>
-              </div>
-              <div class="tags mt-2"><span class="tag tag-accent">BI Team Lead (5+)</span><span class="tag">Relational MIS</span><span class="tag">Data Governance SOPs</span><span class="tag">KPI Forecasting</span></div>
-            </article>
-          </li>
-
-          <!-- Role 5: Graduate Researcher, IBA Credit Risk -->
-          <li class="tl-item reveal" data-cat="research">
-            <span class="tl-dot"><i class="fa-solid fa-chart-area"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Graduate Research · Econometrics &amp; Credit Risk</span>
-                  <h3 class="tl-role">Graduate Researcher, Credit Risk and Corporate Finance</h3>
-                  <div class="tl-org">MBA Internship, IBA (University of Dhaka) &amp; Eastern Bank Limited &bull; Supervisor: Mushtaque Ahmed</div>
-                </div>
-                <span class="badge">Jan 2017 – Jun 2017</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Tested Bangladesh Bank's Credit Risk Grading (CRG) and Credit Risk Rating (CRR) methodology against financial data from 35 EBL corporate borrowers using SPSS correlation screening and OLS &amp; binary logit regression in Gretl.</li>
-                  <li>Demonstrated that CRR ratings did not closely track raw financial ratios (dominated by qualitative sheet weights) and diagnosed sample-size constraints in automated delinquency prediction.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <div class="tags">
-                  <span class="tag tag-accent">Gretl Econometrics</span><span class="tag">OLS &amp; Binary Logit</span><span class="tag">IBM SPSS</span><span class="tag">Credit Risk</span>
-                </div>
-                <a href="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" target="_blank" rel="noopener" class="link-arrow xsmall">Read 40-Page Report (PDF) <i class="fa-regular fa-file-pdf"></i></a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Role 6: Graduate Researcher, Stockholm MSc -->
-          <li class="tl-item reveal" data-cat="research">
-            <span class="tl-dot"><i class="fa-solid fa-book"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Graduate Research · MSc Dissertation (30 HE Credits)</span>
-                  <h3 class="tl-role">Graduate Researcher, Supply Chain Governance</h3>
-                  <div class="tl-org">Stockholm Business School, Stockholm University, Sweden &bull; Supervisor: Dr. Olov Isaksson</div>
-                </div>
-                <span class="badge">Jan 2016 – Jun 2016</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Conducted an inductive mixed-methods study examining how two transnational regulatory bodies — Accord and Alliance (2,325 factories monitored) — reshaped supply chain collaboration and CSR compliance in Bangladesh's ready-made garment sector.</li>
-                  <li>Triangulated 11 semi-structured stakeholder interviews (buyers, suppliers, industry association, NGO, bank, government inspector) with quantitative content analysis of public inspection databases and export statistics.</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <div class="tags">
-                  <span class="tag tag-accent">Mixed-Methods</span><span class="tag">11 Stakeholder Interviews</span><span class="tag">Content Analysis</span><span class="tag">Regulatory Governance</span>
-                </div>
-                <a href="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" target="_blank" rel="noopener" class="link-arrow xsmall">Read 65-Page Thesis (PDF) <i class="fa-regular fa-file-pdf"></i></a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Role 7: EBL Associate Financial Analyst & RM -->
-          <li class="tl-item reveal" data-cat="industry">
-            <span class="tl-dot"><i class="fa-solid fa-file-invoice-dollar"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Industry Experience · Quantitative Corporate Finance</span>
-                  <h3 class="tl-role">Associate Financial Analyst &amp; Associate Relationship Manager</h3>
-                  <div class="tl-org">Eastern Bank Limited (EBL) · Dhaka, Bangladesh</div>
-                </div>
-                <span class="badge">Jan 2012 – Jul 2014</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Served as Associate Financial Analyst (Principal Officer, 2012–2013) and Associate Relationship Manager (2013–2014) in Commercial &amp; Corporate Banking.</li>
-                  <li>Prepared financial statement spreads, credit risk grading, credit memorandums, facility structuring, and physical site/title boundary reviews for corporate borrowers.</li>
-                </ul>
-              </div>
-              <div class="tags mt-2"><span class="tag">Financial Spreads</span><span class="tag">Credit Grading</span><span class="tag">Facility Structuring</span><span class="tag">Site Inspections</span></div>
-            </article>
-          </li>
-
-          <!-- Role 8: EBL Management Trainee -->
-          <li class="tl-item reveal" data-cat="industry">
-            <span class="tl-dot"><i class="fa-solid fa-briefcase"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Industry Experience · Corporate Banking</span>
-                  <h3 class="tl-role">Management Trainee</h3>
-                  <div class="tl-org">Eastern Bank Limited (EBL), Corporate Banking Division · Dhaka, Bangladesh</div>
-                </div>
-                <span class="badge">2011</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Completed selective rotational leadership training across banking divisions and in-house foundation training, conducting financial statement analysis, preliminary credit assessments, and sector research.</li>
-                </ul>
-              </div>
-            </article>
-          </li>
-
-          <!-- Role 9: Reebok / Grameen -->
-          <li class="tl-item reveal" data-cat="research">
-            <span class="tl-dot"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
-            <article class="card card-hover">
-              <div class="tl-head">
-                <div>
-                  <span class="card-kicker">Field Research · Social Business Pilot</span>
-                  <h3 class="tl-role">Research Intern, One Dollar Shoe Project</h3>
-                  <div class="tl-org">Reebok, with Grameen Creative Lab · Bangladesh</div>
-                </div>
-                <span class="badge">Sep 2010 – Nov 2010</span>
-              </div>
-              <div class="tl-body">
-                <ul>
-                  <li>Collected primary field data (surveys, focus group discussions, and stakeholder interviews), interpreted qualitative and quantitative results, and prepared the analytical report for a joint Reebok &amp; Grameen Creative Lab social-business pilot.</li>
-                </ul>
-              </div>
-            </article>
-          </li>
-        </ol>
+        <article class="cv-entry">
+          <div class="cv-meta">2011<br />Dhaka, Bangladesh</div>
+          <div class="cv-main">
+            <h3>Management Trainee</h3>
+            <div class="cv-sub">Eastern Bank Limited (EBL), Corporate Banking Division</div>
+            <p class="mb-0">Rotated across banking departments and completed in-house foundation training.</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="assets/js/app.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Radar Chart (Exact Original Calm Teal/Cyan Palette)
-      const ctx = document.getElementById("competency-radar");
-      let radar;
-      function drawRadar() {
-        const dark = document.documentElement.classList.contains("dark");
-        const gridColor = dark ? "rgba(148,197,255,0.14)" : "rgba(19,32,42,0.12)";
-        const labelColor = dark ? "#cbd5e1" : "#334155";
-        if (radar) radar.destroy();
-        radar = new Chart(ctx, {
-          type: "radar",
-          data: {
-            labels: ["GIS & Spatial MCDA", "Bioacoustics & Ecology", "SQL & Databases", "Python / R Pipelines", "Quantitative Research", "BI & Governance"],
-            datasets: [{
-              label: "Focus Profile",
-              data: [95, 88, 91, 93, 92, 94],
-              backgroundColor: dark ? "rgba(0, 242, 255, 0.16)" : "rgba(15, 118, 110, 0.16)",
-              borderColor: dark ? "#00f2ff" : "#0f766e",
-              pointBackgroundColor: dark ? "#2dd4bf" : "#0f766e",
-              pointBorderColor: "#fff",
-              pointRadius: 4,
-              borderWidth: 2
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              r: {
-                min: 0, max: 100, ticks: { display: false, stepSize: 20 },
-                grid: { color: gridColor }, angleLines: { color: gridColor },
-                pointLabels: { color: labelColor, font: { size: 11, weight: "600" } }
-              }
-            }
-          }
-        });
-      }
-      drawRadar();
-      window.addEventListener("ek:themechange", drawRadar);
-
-      // Software filter
-      document.querySelectorAll("#sw-filters .pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#sw-filters .pill").forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          const cat = btn.dataset.sw;
-          document.querySelectorAll(".sw-item").forEach((card) => {
-            card.classList.toggle("hidden", cat !== "all" && card.dataset.sw !== cat);
-          });
-        });
-      });
-
-      // Timeline filter
-      document.querySelectorAll("#exp-filters .pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#exp-filters .pill").forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          const cat = btn.dataset.cat;
-          document.querySelectorAll("#exp-timeline .tl-item").forEach((item) => {
-            item.classList.toggle("hidden", cat !== "all" && item.dataset.cat !== cat);
-          });
-        });
-      });
-    });
-  </script>
 </body>
 </html>

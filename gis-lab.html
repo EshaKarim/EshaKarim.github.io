@@ -11,21 +11,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-  <meta name="theme-color" content="#0a1628" />
+  <meta name="theme-color" content="#fafaf8" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
-    .lab-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; border-bottom: 1px solid var(--border); padding-bottom: 0.85rem; }
     .lab-tab {
-      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); font-weight: 600; font-size: 0.88rem;
-      transition: all 0.18s var(--ease);
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--bg-elev); color: var(--text-2); font-weight: 500; font-size: 0.85rem;
     }
-    .lab-tab:hover { border-color: var(--accent-border); color: var(--text); transform: translateY(-1px); }
-    .lab-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 8px 20px -8px var(--accent); }
-    html.dark .lab-tab[aria-selected="true"] { color: #04201d; }
+    .lab-tab:hover { border-color: var(--accent); color: var(--text); }
+    .lab-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    html.dark .lab-tab[aria-selected="true"] { color: #06221f; font-weight: 600; }
     .lab-panel { display: none; }
-    .lab-panel.is-active { display: block; animation: fadeUp 0.25s var(--ease); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .lab-panel.is-active { display: block; }
 
     .elev-ctrl {
       background: rgba(8, 22, 40, 0.9); color: #e9f9ff; border: 1px solid rgba(0, 242, 255, 0.35);
@@ -81,33 +79,22 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Hero -->
-    <section class="hero page-hero">
-      <canvas class="topo-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-lines" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>/</span> <span>Interactive Web GIS Lab</span>
-        </nav>
-        <div class="eyebrow">100% Static GitHub Pages · Zero PHP Required</div>
-        <h1 class="glow-title mt-1">Interactive Web GIS Lab &amp; Spatial Dashboards</h1>
-        <p class="lede mt-2">
-          Every interactive mapping project, chart dashboard, distance calculator, and GIS dictionary from my BCIT Web GIS coursework — re-engineered into fast, client-side JavaScript running natively on GitHub Pages with real Statistics Canada 2021 Census &amp; ECCC climate datasets.
+    <header class="doc-header">
+      <div class="container container-wide">
+        <div class="kicker">BCIT GIST 7130 Coursework Archive</div>
+        <h1>Web GIS &amp; Spatial Data Visualisation Coursework</h1>
+        <p class="lede mb-0">
+          Client-side web mapping and statistical dashboard exercises originally completed for BCIT's <em>GIS Computing and the Internet</em> (GIST 7130, 82%), using Statistics Canada 2021 Census dissemination blocks, Environment Canada climate normals, and GeoBC OGC WMS layers.
         </p>
-
-        <div class="tags mt-3">
-          <span class="badge badge-live">Live Interactive Apps (6)</span>
-          <span class="badge"><i class="fa-solid fa-layer-group"></i> Leaflet 1.9.4</span>
-          <span class="badge"><i class="fa-solid fa-chart-pie"></i> Chart.js 4</span>
-          <span class="badge"><i class="fa-solid fa-database"></i> 674 Real Census Blocks</span>
-          <span class="badge"><i class="fa-solid fa-code"></i> PHP → Client JS Port</span>
+        <div class="doc-links mt-2">
+          <a href="toolbox.html">[&larr; Back to Applied Projects &amp; Tools]</a>
         </div>
       </div>
-    </section>
+    </header>
 
     <!-- Lab Switcher -->
     <section class="section-sm">
-      <div class="container">
+      <div class="container container-wide">
         <div class="lab-tabs" role="tablist" aria-label="GIS Lab Applications">
           <button type="button" class="lab-tab" role="tab" data-tab="census" aria-selected="true">
             <i class="fa-solid fa-map"></i> <span>1. Census 2021 Dashboard</span>
