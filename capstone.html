@@ -13,17 +13,6 @@
   <meta name="theme-color" content="#0a1628" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
-    .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .arch-node { border-radius: var(--radius); padding: 1.25rem; background: var(--bg-elev); border: 1px solid var(--border); position: relative; }
-    .arch-node .node-badge { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.4rem; }
-    .sim-output { padding: 1.15rem; border-radius: var(--radius-sm); background: var(--bg-sunken); border: 1px solid var(--accent-border); }
-    .sim-domain { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
-    .sev-crit { background: rgba(194, 65, 12, 0.14); color: var(--danger); border-color: rgba(194, 65, 12, 0.35); }
-    .sev-mod { background: rgba(183, 121, 31, 0.14); color: var(--gold); border-color: rgba(183, 121, 31, 0.35); }
-    .sev-std { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-    .domain-chip { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); transition: all 0.2s ease; }
-    .domain-chip.is-hit { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(1.06); box-shadow: 0 0 14px -2px var(--accent-glow); }
-    html.dark .domain-chip.is-hit { color: #04201d; }
     .pdf-embed { width: 100%; height: 640px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-sunken); }
     .topo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     @media (max-width: 720px) { .topo-compare { grid-template-columns: 1fr; } }
@@ -65,11 +54,11 @@
           <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="btn btn-light">
             <i class="fa-solid fa-file-pdf"></i> Download Full Report (PDF, 23 pp.)
           </a>
-          <a href="#simulator" class="btn btn-neon">
-            <i class="fa-solid fa-flask"></i> Try Live ArcPy Hazard Classifier
+          <a href="#full-report" class="btn btn-neon">
+            <i class="fa-solid fa-book-open"></i> Read Full Report
           </a>
           <a href="#appendix-c" class="btn btn-neon">
-            <i class="fa-solid fa-code"></i> View Appendix C Code
+            <i class="fa-solid fa-code"></i> View Full Appendix C Script
           </a>
         </div>
 
@@ -172,76 +161,8 @@
       </div>
     </section>
 
-    <!-- Live Interactive ArcPy Hazard Classifier Simulator -->
-    <section class="section section-alt" id="simulator">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Interactive Code Demonstration (Appendix C Port)</span>
-          <h2>Live ArcPy Hazard Typification Simulator</h2>
-          <p class="lede">
-            Test the exact classification rules written in our Appendix C ArcPy script (<code>categorise_hazards</code>) right in your browser. Enter a raw field description and optional wire clearance height to see how unstructured notes map onto Renewal Development's 35 coded geodatabase domains.
-          </p>
-        </div>
-
-        <div class="split reveal">
-          <div class="card stack">
-            <div class="field">
-              <label for="haz-desc">Raw Field Hazard Description (<code>Description</code>)</label>
-              <input id="haz-desc" class="input" type="text" value="Low hanging overhead cable near intersection — measure clearance" placeholder="e.g., SkyTrain guideway, Telus fiber line, narrow road width..." />
-            </div>
-
-            <div class="grid grid-2">
-              <div class="field">
-                <label for="haz-ft">Wire Height — Feet (<code>Height_ft</code>, optional)</label>
-                <input id="haz-ft" class="input" type="number" step="0.5" min="0" max="100" value="14" placeholder="e.g., 14" />
-              </div>
-              <div class="field">
-                <label for="haz-in">Wire Height — Inches (<code>Height_in</code>, optional)</label>
-                <input id="haz-in" class="input" type="number" step="1" min="0" max="11" value="6" placeholder="e.g., 6" />
-              </div>
-            </div>
-
-            <div>
-              <div class="xsmall mono faint mb-1">TRY SAMPLE FIELD OBSERVATIONS:</div>
-              <div class="pills" id="haz-presets">
-                <button type="button" class="pill" data-desc="Low hanging overhead cable near intersection" data-ft="14" data-in="6">Low Cable (14'6")</button>
-                <button type="button" class="pill" data-desc="Overhead wire crossing arterial corridor" data-ft="24" data-in="0">Mid Wire (24')</button>
-                <button type="button" class="pill" data-desc="Telus fiber optic line across residential lane" data-ft="" data-in="">Telus Fiber</button>
-                <button type="button" class="pill" data-desc="Expo Line SkyTrain guideway clearance constraint" data-ft="" data-in="">SkyTrain</button>
-                <button type="button" class="pill" data-desc="Large cedar branch overhanging travel lane, needs trim" data-ft="" data-in="">Tree Overhang</button>
-                <button type="button" class="pill" data-desc="Traffic island chokepoint reducing turning width" data-ft="" data-in="">Chokepoint</button>
-                <button type="button" class="pill" data-desc="Concrete center median barrier along Kingsway" data-ft="" data-in="">Center Median</button>
-                <button type="button" class="pill" data-desc="Bridge load & clearance check 19.5 ft max height" data-ft="" data-in="">Bridge</button>
-                <button type="button" class="pill" data-desc="Max road lane width 11 ft near curb" data-ft="" data-in="">Max Rd Width</button>
-              </div>
-            </div>
-
-            <div class="sim-output" id="sim-result">
-              <div class="flex items-center justify-between flex-wrap gap-sm">
-                <div>
-                  <div class="xsmall mono faint">ASSIGNED CODED DOMAIN (<code>Hazard_Type_Corrected</code>)</div>
-                  <div class="sim-domain" id="sim-domain-val">Wire_Low</div>
-                </div>
-                <span class="tag sev-crit" id="sim-severity-badge">Critical Blocker</span>
-              </div>
-              <p class="small muted mt-2 mb-0" id="sim-rule-text">Matched rule trace appears here.</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="flex items-center justify-between gap-sm mb-2">
-              <h3 class="mb-0">35 Coded Geodatabase Domains</h3>
-              <span class="badge"><code>HazardTypes</code></span>
-            </div>
-            <p class="xsmall muted">The highlighted badge below updates live as you type or test presets.</p>
-            <div class="flex flex-wrap gap-xs mt-2" id="domain-grid"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Technical Problem-Solving Deep Dives (Section 3.10) -->
-    <section class="section">
+    <section class="section section-tint">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Section 3.10 · Engineering Deep Dives</span>
@@ -688,47 +609,8 @@ categorise_hazards(dimensioned_hazards, categorised_hazards)</code></pre>
   <footer id="site-footer"></footer>
 
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/gis-data.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const descEl = document.getElementById("haz-desc");
-      const ftEl = document.getElementById("haz-ft");
-      const inEl = document.getElementById("haz-in");
-      const domainVal = document.getElementById("sim-domain-val");
-      const sevBadge = document.getElementById("sim-severity-badge");
-      const ruleText = document.getElementById("sim-rule-text");
-      const domainGrid = document.getElementById("domain-grid");
-
-      // Render 35 coded domain chips
-      domainGrid.innerHTML = window.EK_DATA.HAZARD_DOMAINS.map(
-        (d) => `<span class="domain-chip" data-domain="${d}">${d}</span>`
-      ).join("");
-
-      function runSim() {
-        const res = window.EK_DATA.classifyHazard(descEl.value, ftEl.value, inEl.value, "");
-        domainVal.textContent = res.domain;
-        ruleText.innerHTML = `<strong>Rule trace:</strong> ${window.EK.escapeHtml(res.rule)}`;
-        sevBadge.textContent = res.severity;
-        sevBadge.className = "tag " + (res.severity === "Critical Blocker" ? "sev-crit" : res.severity === "Operational Review" ? "sev-mod" : "sev-std");
-        domainGrid.querySelectorAll(".domain-chip").forEach((c) => {
-          c.classList.toggle("is-hit", c.dataset.domain === res.domain);
-        });
-      }
-
-      [descEl, ftEl, inEl].forEach((el) => el.addEventListener("input", runSim));
-      document.querySelectorAll("#haz-presets .pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#haz-presets .pill").forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          descEl.value = btn.dataset.desc;
-          ftEl.value = btn.dataset.ft;
-          inEl.value = btn.dataset.in;
-          runSim();
-        });
-      });
-      runSim();
-
-      // Copy Appendix C code
       document.getElementById("copy-appendix-btn").addEventListener("click", () => {
         window.EK.copyText(document.getElementById("appendix-c-code").textContent, "Copied Appendix C ArcPy script");
       });

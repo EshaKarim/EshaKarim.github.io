@@ -158,106 +158,6 @@ window.EK_DATA = (function () {
     }
   ];
 
-  // 3. Appendix C ArcPy Hazard Classifier ported faithfully to JavaScript for interactive demo
-  const HAZARD_DOMAINS = [
-    "Barrier_Center", "Barrier_Side", "Bollard", "Bridge", "Chokepoint", "Gate", "Guy_Wire",
-    "Low_Volt_Wire", "Max_Rd_Width", "Max_Width", "Max_Measure", "Max_Height", "Other",
-    "Overpass", "Power_Line", "Power_Pole", "Railing", "Roundabout", "Skytrain", "Sound_Barrier",
-    "Street_Light", "Telecom_Bell", "Telecom_Telus", "Telecom", "Trolley", "Traffic_Light",
-    "Tree_Overhang", "Tree_NoOverhang", "Tunnel", "Wall", "Wire_Low", "Wire_Mid", "Wire_High",
-    "Wire", "Fence"
-  ];
-
-  function classifyHazard(description, heightFt, heightIn, origHazard) {
-    const cleanOrig = (origHazard || "").trim();
-    if (cleanOrig && HAZARD_DOMAINS.includes(cleanOrig)) {
-      return { domain: cleanOrig, rule: "Preserved valid existing coded domain from Hazard_Type", severity: getHazardSeverity(cleanOrig) };
-    }
-    const desc = String(description || "").toLowerCase().trim();
-    if (!desc || desc === "nan") {
-      return { domain: "Other", rule: "Empty or NaN description fallback", severity: "Low" };
-    }
-
-    let domain = "Other";
-    let rule = "Default fallback ('Other')";
-
-    if (desc.includes("skytrain") || desc.includes("skybridge")) {
-      domain = "Skytrain"; rule = "Matched transit guideway keyword ('skytrain' / 'skybridge')";
-    } else if (desc.includes("tunnel")) {
-      domain = "Tunnel"; rule = "Matched structural clearance keyword ('tunnel')";
-    } else if (desc.includes("overpass")) {
-      domain = "Overpass"; rule = "Matched overhead clearance keyword ('overpass')";
-    } else if (desc.includes("bridge")) {
-      domain = "Bridge"; rule = "Matched load/width constraint keyword ('bridge')";
-    } else if (desc.includes("roundabout") || desc.includes("rotary")) {
-      domain = "Roundabout"; rule = "Matched turning-radius keyword ('roundabout' / 'rotary')";
-    } else if (desc.includes("sound barrier")) {
-      domain = "Sound_Barrier"; rule = "Matched corridor edge keyword ('sound barrier')";
-    } else if (desc.includes("chokepoint") || desc.includes("traffic island")) {
-      domain = "Chokepoint"; rule = "Matched lateral constriction keyword ('chokepoint' / 'traffic island')";
-    } else if (desc.includes("light") || desc.includes("lamp")) {
-      domain = (desc.includes("traffic") || desc.includes("signal")) ? "Traffic_Light" : "Street_Light";
-      rule = domain === "Traffic_Light" ? "Matched lighting + signal context → Traffic_Light" : "Matched lighting keyword → Street_Light";
-    } else if (desc.includes("trolley")) {
-      domain = "Trolley"; rule = "Matched transit overhead catenary keyword ('trolley')";
-    } else if (/\bgate\b/.test(desc)) {
-      domain = "Gate"; rule = "Matched word-boundary regex /\\bgate\\b/";
-    } else if (["power line", "high tension", "high voltage"].some((k) => desc.includes(k))) {
-      domain = "Power_Line"; rule = "Matched high-voltage utility line keyword";
-    } else if (desc.includes("bollard") || desc.includes("pylon")) {
-      domain = "Bollard"; rule = "Matched roadside obstruction ('bollard' / 'pylon')";
-    } else if (desc.includes("tree") || desc.includes("vegetation")) {
-      domain = ["trim", "overhang", "branch"].some((k) => desc.includes(k)) ? "Tree_Overhang" : "Tree_NoOverhang";
-      rule = domain === "Tree_Overhang" ? "Matched vegetation + overhang/branch context" : "Matched vegetation without overhang indicator";
-    } else if (desc.includes("telecom") || desc.includes("fiber")) {
-      if (desc.includes("bell")) { domain = "Telecom_Bell"; rule = "Matched telecom utility carrier (Bell)"; }
-      else if (desc.includes("telus")) { domain = "Telecom_Telus"; rule = "Matched telecom utility carrier (Telus)"; }
-      else { domain = "Telecom"; rule = "Matched generic telecom/fiber line"; }
-    } else if (desc.includes("guy wire") || desc.includes("guide wire")) {
-      domain = "Guy_Wire"; rule = "Matched support cable ('guy wire' / 'guide wire')";
-    } else if (desc.includes("low volt")) {
-      domain = "Low_Volt_Wire"; rule = "Matched utility voltage descriptor ('low volt')";
-    } else if (desc.includes("wire") || desc.includes("cable")) {
-      domain = "Wire";
-      rule = "Matched overhead wire/cable keyword";
-      const ft = parseFloat(heightFt);
-      const inc = parseFloat(heightIn) || 0;
-      if (!isNaN(ft)) {
-        const totalFt = ft + inc / 12.0;
-        if (totalFt <= 15) { domain = "Wire_Low"; rule = `Wire height ${totalFt.toFixed(2)} ft (≤ 15 ft threshold) → Wire_Low`; }
-        else if (totalFt <= 30) { domain = "Wire_Mid"; rule = `Wire height ${totalFt.toFixed(2)} ft (15–30 ft band) → Wire_Mid`; }
-        else { domain = "Wire_High"; rule = `Wire height ${totalFt.toFixed(2)} ft (> 30 ft band) → Wire_High`; }
-      }
-    } else if (desc.includes("pole")) {
-      domain = "Power_Pole"; rule = "Matched roadside utility structure ('pole')";
-    } else if (desc.includes("k rail")) {
-      domain = "Railing"; rule = "Matched concrete jersey/k-rail barrier";
-    } else if (desc.includes("fence")) {
-      domain = "Fence"; rule = "Matched corridor boundary ('fence')";
-    } else if (desc.includes("wall") && !desc.includes("barrier")) {
-      domain = "Wall"; rule = "Matched retaining/corridor wall (excluding barrier)";
-    } else if (desc.includes("barrier") || desc.includes("median")) {
-      domain = (desc.includes("center") || desc.includes("median")) ? "Barrier_Center" : "Barrier_Side";
-      rule = `Matched barrier geometry → ${domain}`;
-    } else if (["width", "curb", "clearance"].some((k) => desc.includes(k))) {
-      domain = (desc.includes("road") || desc.includes("lane")) ? "Max_Rd_Width" : "Max_Width";
-      rule = `Matched geometric width constraint → ${domain}`;
-    } else if (/(\d+\.?\d*\s*(ft|m|feet|meters|inch|in\b))/.test(desc)) {
-      domain = desc.includes("height") ? "Max_Height" : "Max_Measure";
-      rule = `Matched numeric measurement regex → ${domain}`;
-    }
-
-    return { domain, rule, severity: getHazardSeverity(domain) };
-  }
-
-  function getHazardSeverity(domain) {
-    const critical = ["Skytrain", "Tunnel", "Overpass", "Bridge", "Power_Line", "Trolley", "Wire_Low", "Chokepoint", "Max_Height", "Max_Rd_Width"];
-    const moderate = ["Roundabout", "Traffic_Light", "Tree_Overhang", "Wire_Mid", "Low_Volt_Wire", "Telecom", "Telecom_Bell", "Telecom_Telus", "Barrier_Center", "Power_Pole", "Gate"];
-    if (critical.includes(domain)) return "Critical Blocker";
-    if (moderate.includes(domain)) return "Operational Review";
-    return "Standard Constraint";
-  }
-
   const CARTO_API_KEY = "cb1_4moj_1_cca547bd1689263569db0d20";
   const MAP_STYLES = {
     cartoKey: CARTO_API_KEY,
@@ -313,5 +213,5 @@ window.EK_DATA = (function () {
     return layer;
   }
 
-  return { GIS_DICTIONARY, JOURNEY_STOPS, HAZARD_DOMAINS, classifyHazard, MAP_STYLES, CLIMATE_NORMALS, createTileLayer };
+  return { GIS_DICTIONARY, JOURNEY_STOPS, MAP_STYLES, CLIMATE_NORMALS, createTileLayer };
 })();
