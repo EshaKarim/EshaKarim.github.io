@@ -40,10 +40,12 @@ EshaKarim.github.io/
 ├── ArcGIS_Script_Tools.atbx                             # Downloadable 5-tool ArcGIS Pro toolbox
 ├── assets/
 │   ├── css/main.css                                     # Shared responsive design system (Auto/Light/Dark)
-│   ├── img/logos/
-│   │   ├── bcit.png                                     # BCIT institutional logo
-│   │   ├── stockholm-university.png                     # Stockholm University crest
-│   │   └── iba-dhaka.png                                # IBA, University of Dhaka logo
+│   ├── img/
+│   │   ├── favicon.svg                                  # Custom SVG geospatial compass/contour titlebar icon
+│   │   └── logos/
+│   │       ├── bcit.png                                 # BCIT institutional logo
+│   │       ├── stockholm-university.png                 # Stockholm University crest
+│   │       └── iba-dhaka.png                            # IBA, University of Dhaka logo
 │   └── js/
 │       ├── app.js                                       # Shared navbar, footer, theme, Ctrl+K, topo canvas
 │       ├── gis-data.js                                  # 63-term dictionary, CARTO styles, journey & rules
