@@ -51,7 +51,9 @@ EshaKarim.github.io/
 │       ├── gis-data.js                                  # 63-term dictionary, CARTO styles, journey & rules
 │       └── gis-lab.js                                   # Controller for all 6 Web GIS Lab applications
 ├── data/
-│   ├── vancouver_kingsway_census2021.json               # 674 Statistics Canada 2021 Census blocks (JSON)
+│   ├── vancouver_kingsway_polygons.js                   # 674 Vancouver Kingsway MultiPolygon blocks (JS bundle)
+│   ├── vancouver_kingsway_census2021.geojson            # 674 Vancouver Kingsway MultiPolygon blocks (GeoJSON)
+│   ├── vancouver_kingsway_census2021.json               # 674 Statistics Canada 2021 Census attributes (JSON)
 │   ├── vancouver_kingsway_census2021.csv                # 674 Statistics Canada 2021 Census blocks (CSV)
 │   └── vancouver_climate_normals.json                   # ECCC climate normals (YVR, Harbour, Burnaby SFU)
 ├── docs/

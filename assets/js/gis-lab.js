@@ -40,31 +40,32 @@
   }
 
   /* ========================================================================
-     1. VANCOUVER KINGSWAY 2021 CENSUS DASHBOARD
+     1. VANCOUVER KINGSWAY 2021 CENSUS DASHBOARD (REAL MULTIPOLYGON CHOROPLETH)
      ======================================================================== */
   const CENSUS_BINS = [
-    { label: "Very Low", range: "0 – 500", short: "0-500", min: 0, max: 500, color: "#e2eef8" },
-    { label: "Low", range: "500 – 1,000", short: "500-1k", min: 500, max: 1000, color: "#d0e4f5" },
-    { label: "Low-Med", range: "1,000 – 2,000", short: "1k-2k", min: 1000, max: 2000, color: "#b6d4ec" },
-    { label: "Medium", range: "2,000 – 4,000", short: "2k-4k", min: 2000, max: 4000, color: "#9ecae1" },
-    { label: "Med-High", range: "4,000 – 6,000", short: "4k-6k", min: 4000, max: 6000, color: "#6baed6" },
-    { label: "High", range: "6,000 – 8,000", short: "6k-8k", min: 6000, max: 8000, color: "#4292c6" },
-    { label: "Very High", range: "8,000 – 10,000", short: "8k-10k", min: 8000, max: 10000, color: "#2171b5" },
-    { label: "Dense Urban", range: "10,000 – 15,000", short: "10k-15k", min: 10000, max: 15000, color: "#08519c" },
-    { label: "High Density", range: "15,000 – 20,000", short: "15k-20k", min: 15000, max: 20000, color: "#08306b" },
-    { label: "Extr. High", range: "20,000 – 30,000", short: "20k-30k", min: 20000, max: 30000, color: "#312e81" },
+    { label: "Very Low", range: "0 – 500", short: "0-500", min: 0, max: 500, color: "rgba(226, 238, 248, 0.35)" },
+    { label: "Low", range: "500 – 1,000", short: "500-1k", min: 500, max: 1000, color: "#f7fbff" },
+    { label: "Low-Med", range: "1,000 – 2,000", short: "1k-2k", min: 1000, max: 2000, color: "#deebf7" },
+    { label: "Medium", range: "2,000 – 4,000", short: "2k-4k", min: 2000, max: 4000, color: "#c6dbef" },
+    { label: "Med-High", range: "4,000 – 6,000", short: "4k-6k", min: 4000, max: 6000, color: "#9ecae1" },
+    { label: "High", range: "6,000 – 8,000", short: "6k-8k", min: 6000, max: 8000, color: "#6baed6" },
+    { label: "Very High", range: "8,000 – 10,000", short: "8k-10k", min: 8000, max: 10000, color: "#4292c6" },
+    { label: "Dense Urban", range: "10,000 – 15,000", short: "10k-15k", min: 10000, max: 15000, color: "#2171b5" },
+    { label: "High Density", range: "15,000 – 20,000", short: "15k-20k", min: 15000, max: 20000, color: "#08519c" },
+    { label: "Extr. High", range: "20,000 – 30,000", short: "20k-30k", min: 20000, max: 30000, color: "#08306b" },
     { label: "Peak Density", range: "30,000+", short: "30k+", min: 30000, max: 1e9, color: "#00f2ff" }
   ];
 
   function getCensusBinIndex(val) {
+    const v = Number(val) || 0;
     for (let i = 0; i < CENSUS_BINS.length; i++) {
-      if (val >= CENSUS_BINS[i].min && val < CENSUS_BINS[i].max) return i;
+      if (v >= CENSUS_BINS[i].min && v < CENSUS_BINS[i].max) return i;
     }
     return 0;
   }
 
   async function initCensus() {
-    const map = L.map("census-map", { preferCanvas: true }).setView([49.245, -123.063], 13);
+    const map = L.map("census-map").setView([49.245, -123.063], 13);
     maps.census = map;
 
     const styles = window.EK_DATA.MAP_STYLES;
@@ -95,13 +96,13 @@
       this.update();
       return this._div;
     };
-    info.update = function (b) {
-      this._div.innerHTML = `<h4><i class="fa-solid fa-users"></i> 2021 Census Block</h4>` +
-        (b
-          ? `<strong>DBUID ${b.id}</strong><br>
-             <span style="color:var(--accent);font-weight:700;font-size:1.1em">${b.dens.toLocaleString()}</span> ppl / km²<br>
-             <span class="xsmall muted">Pop: ${b.pop.toLocaleString()} · Area: ${b.area} km²</span>`
-          : `<span class="xsmall muted">Hover or click any block</span>`);
+    info.update = function (p) {
+      this._div.innerHTML = `<h4><i class="fa-solid fa-users"></i> Vancouver Kingsway (2021)</h4>` +
+        (p
+          ? `<strong>${window.EK.escapeHtml(p.CSD || "Vancouver")} · DBUID ${window.EK.escapeHtml(p.DBUID)}</strong><br>
+             <span style="color:var(--accent);font-weight:700;font-size:1.12em">${Number(p.DENS).toLocaleString()}</span> ppl / km²<br>
+             <span class="xsmall muted">Pop: ${Number(p.POP).toLocaleString()} · Dwellings: ${Number(p.DWELL || 0).toLocaleString()} · Area: ${p.AREA} km²</span>`
+          : `<span class="xsmall muted">Hover or click any dissemination block polygon</span>`);
     };
     info.addTo(map);
 
@@ -152,75 +153,101 @@
     };
     legend.addTo(map);
 
-    // Fetch real 674-block JSON
-    let blocks = [];
-    try {
-      const resp = await fetch("data/vancouver_kingsway_census2021.json");
-      const json = await resp.json();
-      blocks = json.blocks || [];
-    } catch (err) {
-      window.EK.showToast("Could not load census JSON (serve via HTTP/GitHub Pages).", "fa-triangle-exclamation");
-      return;
+    // Load real 674-polygon GeoJSON from preloaded JS bundle (works on file:// AND https://) with fetch fallback
+    let geojsonData = window.VANCOUVER_CENSUS_GEOJSON || null;
+    if (!geojsonData) {
+      try {
+        const resp = await fetch("data/vancouver_kingsway_census2021.geojson");
+        geojsonData = await resp.json();
+      } catch (err) {
+        window.EK.showToast("Could not load Vancouver Kingsway polygons.", "fa-triangle-exclamation");
+        return;
+      }
     }
 
-    const layerGroup = L.layerGroup().addTo(map);
+    const features = geojsonData.features || [];
+    let geoLayer = null;
     let selectedBin = null;
 
+    function blockStyle(feature) {
+      const p = feature.properties || {};
+      const binIdx = getCensusBinIndex(p.DENS);
+      const bin = CENSUS_BINS[binIdx];
+      return {
+        weight: selectedBin !== null ? 1.6 : 1,
+        opacity: 1,
+        color: selectedBin !== null ? "#00f2ff" : "rgba(0, 242, 255, 0.35)",
+        dashArray: selectedBin !== null ? "" : "3",
+        fillOpacity: 0.82,
+        fillColor: bin.color
+      };
+    }
+
     function renderMap(binFilter) {
-      layerGroup.clearLayers();
-      const visible = binFilter === null ? blocks : blocks.filter((b) => getCensusBinIndex(b.dens) === binFilter);
+      if (geoLayer) map.removeLayer(geoLayer);
+
+      const visibleFeatures = binFilter === null
+        ? features
+        : features.filter((f) => getCensusBinIndex((f.properties || {}).DENS) === binFilter);
 
       let popSum = 0, areaSum = 0, maxD = 0;
-      const bounds = [];
-
-      visible.forEach((b) => {
-        popSum += b.pop;
-        areaSum += b.area;
-        if (b.dens > maxD) maxD = b.dens;
-        const bin = CENSUS_BINS[getCensusBinIndex(b.dens)];
-        const radius = Math.max(4.5, Math.min(15, 3.8 + Math.sqrt(b.area) * 26));
-        const marker = L.circleMarker([b.y, b.x], {
-          radius,
-          fillColor: bin.color,
-          color: binFilter !== null ? "#00f2ff" : "rgba(255,255,255,0.45)",
-          weight: binFilter !== null ? 1.5 : 0.8,
-          fillOpacity: 0.86
-        });
-        marker.on("mouseover", () => {
-          marker.setStyle({ weight: 2.5, color: "#00f2ff", fillOpacity: 1 });
-          info.update(b);
-        });
-        marker.on("mouseout", () => {
-          marker.setStyle({ weight: binFilter !== null ? 1.5 : 0.8, color: binFilter !== null ? "#00f2ff" : "rgba(255,255,255,0.45)", fillOpacity: 0.86 });
-          info.update();
-        });
-        marker.bindPopup(`
-          <strong>${b.fed} (${b.csd})</strong><br>
-          <span class="mono">DBUID: ${b.id}</span><br>
-          <span class="mono">DAUID: ${b.da}</span><br>
-          <strong>Density:</strong> ${b.dens.toLocaleString()} ppl/km²<br>
-          <strong>Population (2021):</strong> ${b.pop.toLocaleString()}<br>
-          <strong>Land Area:</strong> ${b.area} km²<br>
-          <strong>Class:</strong> ${bin.label} (${bin.range})
-        `);
-        marker.addTo(layerGroup);
-        bounds.push([b.y, b.x]);
+      visibleFeatures.forEach((f) => {
+        const p = f.properties || {};
+        popSum += Number(p.POP) || 0;
+        areaSum += Number(p.AREA) || 0;
+        if ((Number(p.DENS) || 0) > maxD) maxD = Number(p.DENS) || 0;
       });
 
-      document.getElementById("kpi-blocks").textContent = visible.length.toLocaleString();
+      geoLayer = L.geoJSON(
+        { type: "FeatureCollection", features: visibleFeatures },
+        {
+          style: blockStyle,
+          onEachFeature: (feature, layer) => {
+            const p = feature.properties || {};
+            const bin = CENSUS_BINS[getCensusBinIndex(p.DENS)];
+            layer.on({
+              mouseover: (e) => {
+                const l = e.target;
+                l.setStyle({ weight: 2.8, color: "#ffffff", dashArray: "", fillOpacity: 0.94 });
+                if (l.bringToFront) l.bringToFront();
+                info.update(p);
+              },
+              mouseout: (e) => {
+                if (geoLayer) geoLayer.resetStyle(e.target);
+                info.update();
+              },
+              click: (e) => {
+                map.fitBounds(e.target.getBounds(), { maxZoom: 16, padding: [30, 30] });
+              }
+            });
+            layer.bindPopup(`
+              <strong>${window.EK.escapeHtml(p.FED || "Vancouver Kingsway")} (${window.EK.escapeHtml(p.CSD || "Vancouver")})</strong><br>
+              <span class="mono">DBUID: ${window.EK.escapeHtml(p.DBUID)}</span> · <span class="mono">DA: ${window.EK.escapeHtml(p.DAUID)}</span>${p.CT ? ` · <span class="mono">CT: ${window.EK.escapeHtml(p.CT)}</span>` : ""}<br>
+              <strong>Density:</strong> ${Number(p.DENS).toLocaleString()} ppl/km²<br>
+              <strong>Population (2021):</strong> ${Number(p.POP).toLocaleString()}<br>
+              <strong>Private Dwellings:</strong> ${Number(p.DWELL || 0).toLocaleString()} (${Number(p.OCC_DWELL || 0).toLocaleString()} occupied)<br>
+              <strong>Land Area:</strong> ${p.AREA} km²<br>
+              <strong>Class:</strong> ${bin.label} (${bin.range})
+            `);
+          }
+        }
+      ).addTo(map);
+
+      document.getElementById("kpi-blocks").textContent = visibleFeatures.length.toLocaleString();
       document.getElementById("kpi-pop").textContent = popSum.toLocaleString();
       document.getElementById("kpi-avg").textContent = areaSum > 0 ? Math.round(popSum / areaSum).toLocaleString() : "0";
       document.getElementById("kpi-max").textContent = Math.round(maxD).toLocaleString();
       document.getElementById("census-filter-label").textContent =
-        binFilter === null ? "Filter: All Density Classes (674)" : `Filter: ${CENSUS_BINS[binFilter].label} (${CENSUS_BINS[binFilter].range})`;
+        binFilter === null ? `Filter: All Density Classes (${features.length})` : `Filter: ${CENSUS_BINS[binFilter].label} (${CENSUS_BINS[binFilter].range})`;
 
-      if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
+      const b = geoLayer.getBounds();
+      if (b && b.isValid()) map.fitBounds(b, { padding: [20, 20], maxZoom: 15 });
     }
 
     // Compute bin counts for Charts & Table
     const counts = new Array(CENSUS_BINS.length).fill(0);
-    blocks.forEach((b) => counts[getCensusBinIndex(b.dens)]++);
-    const total = blocks.length || 1;
+    features.forEach((f) => counts[getCensusBinIndex((f.properties || {}).DENS)]++);
+    const total = features.length || 1;
 
     // Bar chart
     new Chart(document.getElementById("census-bar-chart"), {
@@ -587,13 +614,15 @@
       attribution: "&copy; OpenStreetMap contributors &copy; CARTO", maxZoom: 19
     }).addTo(map);
 
-    let data;
-    try {
-      const resp = await fetch("data/vancouver_climate_normals.json");
-      data = await resp.json();
-    } catch (_) {
-      window.EK.showToast("Could not load climate normals JSON.", "fa-triangle-exclamation");
-      return;
+    let data = window.EK_DATA.CLIMATE_NORMALS || null;
+    if (!data) {
+      try {
+        const resp = await fetch("data/vancouver_climate_normals.json");
+        data = await resp.json();
+      } catch (_) {
+        window.EK.showToast("Could not load climate normals JSON.", "fa-triangle-exclamation");
+        return;
+      }
     }
 
     const months = data.meta.months;
