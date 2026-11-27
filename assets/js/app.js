@@ -17,7 +17,7 @@
 
   const PALETTE_ITEMS = [
     { group: "Pages", label: "Home & Scholarly Overview", hint: "index.html", icon: "fa-house", href: "index.html" },
-    { group: "Pages", label: "Research Interests, Theses, Reports & Talks", hint: "research.html", icon: "fa-microscope", href: "research.html" },
+    { group: "Pages", label: "Research Pillars, Theses & Fall 2027 MSc Profile", hint: "4 Pillars · Theses · CV", icon: "fa-microscope", href: "research.html" },
     { group: "Pages", label: "Experience, Competencies & Software Stack", hint: "Research & Industry Roles", icon: "fa-briefcase", href: "experience.html" },
     { group: "Pages", label: "GIST 8125 Capstone Final Report — Renewal Development", hint: "Interactive Report + PDF", icon: "fa-file-lines", href: "capstone.html" },
     { group: "Pages", label: "Custom ArcGIS Pro Toolbox (.atbx) & Attribute Editor", hint: "5 Tools + Desktop App", icon: "fa-toolbox", href: "toolbox.html" },
@@ -243,7 +243,7 @@
               </span>
             </a>
             <p>
-              Geospatial researcher and GIS analyst in Maple Ridge, BC (BCIT ECCE Student Associate) — bridging spatial data science, computational ecology &amp; bioacoustics, and regulatory systems across academic inquiry and applied analytics.
+              Geospatial researcher in Maple Ridge, BC (BCIT ECCE Student Associate · DND Environment Team) — pursuing a thesis-based MSc (Fall 2027) in spatial data science, wildfire &amp; multi-hazard modelling, and computational ecology.
             </p>
             <div class="socials">
               <a href="https://www.linkedin.com/in/eshakarim" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>

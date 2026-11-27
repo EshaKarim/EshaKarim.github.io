@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research, Theses &amp; Talks | Esha Karim</title>
-  <meta name="description" content="Research agenda, graduate theses (Stockholm University MSc &amp; IBA University of Dhaka MBA), applied geospatial &amp; bioacoustic research reports, talks, and fellowships of Esha Karim." />
+  <title>Research Interests, Theses &amp; Publications | Esha Karim</title>
+  <meta name="description" content="Research overview, four core research pillars (Multi-Hazard &amp; Wildfire Modelling, Geospatial Data Science &amp; MCDA, Computational Ecology &amp; Bioacoustics, Resilient Infrastructure &amp; Governance), graduate theses, and Fall 2027 MSc profile of Esha Karim." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
+    .pillar-card { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+    .pillar-list { list-style: none; padding: 0; margin: 0.85rem 0 1rem; display: grid; gap: 0.6rem; font-size: 0.9rem; color: var(--text-2); }
+    .pillar-list li { position: relative; padding-left: 1.15rem; line-height: 1.55; }
+    .pillar-list li::before {
+      content: ""; position: absolute; left: 0; top: 0.58em; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--accent);
+    }
+    .pillar-list strong { color: var(--text); }
+    .pillar-bridge {
+      padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); background: var(--bg-sunken);
+      border-left: 3px solid var(--accent); font-size: 0.8rem; color: var(--text-2); margin-bottom: 0.9rem;
+    }
     .citation-box {
       padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: var(--bg-sunken);
       border-left: 3px solid var(--accent); font-size: 0.88rem; color: var(--text-2);
@@ -25,103 +37,311 @@
     .pdf-frame { width: 100%; height: 580px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-sunken); }
     .talk-item { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 1.15rem 1.25rem; }
     .talk-date { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--accent); min-width: 92px; padding-top: 0.15rem; }
+    .methods-table th { width: 230px; font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); background: var(--bg-sunken); }
+    @media (max-width: 640px) { .methods-table th { width: auto; display: block; border-bottom: 0; padding-bottom: 0.2rem; } .methods-table td { display: block; padding-top: 0.25rem; } }
   </style>
 </head>
 <body data-page="research">
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Hero -->
+    <!-- ====================================================================
+         HERO — RESEARCH OVERVIEW
+         ==================================================================== -->
     <section class="hero page-hero">
       <canvas class="topo-canvas" aria-hidden="true"></canvas>
       <div class="hero-grid-lines" aria-hidden="true"></div>
       <div class="container hero-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>/</span> <span>Research, Theses &amp; Talks</span>
+          <a href="index.html">Home</a> <span>/</span> <span>Research Interests, Theses &amp; Studies</span>
         </nav>
-        <div class="eyebrow">Scholarly Agenda · ECCE Student Associate · Geospatial &amp; Ecological Research</div>
-        <h1 class="glow-title mt-1">Research Interests, Graduate Theses &amp; Applied Studies</h1>
-        <p class="lede mt-2">
-          My work sits at the intersection of <strong>geospatial data science</strong>, <strong>computational ecology &amp; bioacoustics</strong>, and <strong>environmental &amp; regulatory governance</strong> — uniting empirical mixed-methods and econometric graduate research with reproducible spatial pipelines.
+        <div class="eyebrow">Prospective MSc Applicant (Fall 2027) · Geography, GIScience &amp; Geomatics</div>
+        <h1 class="glow-title mt-1" style="max-width:26ch;">Bridging Spatial Data Science, Environmental Resilience, and Operational Decision-Making</h1>
+        <p class="lede mt-2" style="max-width:72ch;">
+          My research examines how Geographic Information Systems (GIS), quantitative spatial modelling, and automated data workflows can prepare communities and ecosystems for complex environmental challenges—from large-scale hazards such as wildfires, cyclones, and earthquakes to conservation monitoring and infrastructure resilience. Drawing on an interdisciplinary background in GIS, operations management, finance, and business intelligence, I focus on turning messy spatial and observational data into practical, proactive decision-support tools.
         </p>
+
+        <div class="tags mt-3">
+          <span class="badge badge-live">Seeking Thesis-Based MSc Supervision · Fall 2027</span>
+          <span class="badge"><i class="fa-solid fa-certificate"></i> BCIT ECCE Student Associate</span>
+          <span class="badge"><i class="fa-solid fa-shield-halved"></i> DND Environment Team</span>
+          <span class="badge"><i class="fa-solid fa-helicopter"></i> Transport Canada RPAS Pilot</span>
+        </div>
 
         <div class="flex flex-wrap gap-sm mt-3">
           <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-light">
-            <i class="fa-regular fa-file-pdf"></i> Official Academic CV (PDF, 3 pp.)
+            <i class="fa-regular fa-file-pdf"></i> Download Academic CV (PDF)
           </a>
+          <a href="#pillars" class="btn btn-neon"><i class="fa-solid fa-compass"></i> 4 Research Pillars</a>
           <a href="#theses" class="btn btn-neon"><i class="fa-solid fa-book"></i> Graduate Theses (2)</a>
-          <a href="#reports" class="btn btn-neon"><i class="fa-solid fa-flask"></i> Applied Research (3)</a>
-          <a href="#talks" class="btn btn-neon"><i class="fa-solid fa-chalkboard-user"></i> Talks &amp; Defences (4)</a>
+          <a href="toolbox.html" class="btn btn-neon"><i class="fa-solid fa-toolbox"></i> Explore GIS Tools</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         1. CORE RESEARCH PILLARS (4-CARD 2x2 LAYOUT)
+         ==================================================================== -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Core Research Agenda</span>
+          <h2>Four Interconnected Research Pillars</h2>
+          <p class="lede">
+            Connecting predictive hazard modelling, reproducible GeoAI/MCDA pipelines, computational ecology, and resilient infrastructure governance.
+          </p>
         </div>
 
-        <div class="stats mt-4">
+        <div class="grid grid-2">
+          <!-- Pillar 1 -->
+          <article class="card card-hover card-accent pillar-card reveal">
+            <div>
+              <div class="flex items-center justify-between gap-sm mb-2">
+                <div class="card-icon mb-0"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <span class="badge">Pillar 01</span>
+              </div>
+              <h3>Multi-Hazard Emergency &amp; Wildfire Spatial Modelling</h3>
+              <p class="small muted mb-0">
+                Applying spatial analysis and predictive modelling across the disaster lifecycle—shifting emergency planning from reactive response to proactive preparedness.
+              </p>
+              <ul class="pillar-list">
+                <li><strong>Proactive Wildfire Risk:</strong> Identifying wildfire-prone landscapes upstream and linking high-risk ignition zones with population clusters and constrained road networks before fire season begins.</li>
+                <li><strong>Dynamic Evacuation &amp; Mobility:</strong> Combining network optimisation, route-choice behaviour, and spatial data science to anticipate bottlenecks during wildfires, cyclones, and earthquakes.</li>
+                <li><strong>3D Terrain Visualisation:</strong> Exploring 3D terrain modelling and simulation to support evacuation planning and help wildland firefighters train on complex topography.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="pillar-bridge">
+                <strong>Completed Foundation:</strong> Built an automated 336,000+ segment DataBC road-constraint &amp; topology pipeline (<a href="capstone.html">GIST 8125</a>), earned <strong>91% in Spatial Analysis</strong> &amp; completed <strong>3D GIS</strong> at BCIT, and mapped 674 Census population density blocks (<a href="gis-lab.html#census">GIS Lab</a>).
+              </div>
+              <div class="tags">
+                <span class="tag tag-accent">Wildfire Susceptibility</span>
+                <span class="tag">Evacuation Routing</span>
+                <span class="tag">Multi-Hazard Risk</span>
+                <span class="tag">3D Terrain Simulation</span>
+                <span class="tag">Decision-Support Systems</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="card card-hover card-accent pillar-card reveal reveal-delay-1">
+            <div>
+              <div class="flex items-center justify-between gap-sm mb-2">
+                <div class="card-icon mb-0"><i class="fa-solid fa-diagram-project"></i></div>
+                <span class="badge">Pillar 02</span>
+              </div>
+              <h3>Geospatial Data Science, MCDA &amp; Workflow Automation</h3>
+              <p class="small muted mb-0">
+                Building reproducible geospatial pipelines and analytical models that connect enterprise data science with spatial problem-solving.
+              </p>
+              <ul class="pillar-list">
+                <li><strong>Multi-Criteria Decision Analysis (MCDA):</strong> Structuring transparent spatial weighting frameworks for hazard typification, site suitability, and resource prioritisation.</li>
+                <li><strong>GeoAI &amp; Spatial Data Mining:</strong> Pairing statistical analysis, machine learning, and spatio-temporal pattern mining with enterprise geodatabases.</li>
+                <li><strong>Automated Geoprocessing:</strong> Designing custom Python and ArcPy toolboxes and automated data-ingestion pipelines to eliminate manual bottlenecks in environmental and operational GIS workflows.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="pillar-bridge">
+                <strong>Completed Foundation:</strong> Authored the 1,850-line <a href="toolbox.html#attribute-editor">Attribute Editor</a> desktop QA/QC app and 5-tool <a href="toolbox.html#atbx-tools"><code>.atbx</code> toolbox</a>, plus the Google Advanced Data Analytics Professional Certificate (ML &amp; regression).
+              </div>
+              <div class="tags">
+                <span class="tag tag-accent">Spatial Data Science</span>
+                <span class="tag">MCDA</span>
+                <span class="tag">GeoAI</span>
+                <span class="tag">Python &amp; ArcPy Automation</span>
+                <span class="tag">Geodatabase Pipelines</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="card card-hover card-accent pillar-card reveal">
+            <div>
+              <div class="flex items-center justify-between gap-sm mb-2">
+                <div class="card-icon mb-0"><i class="fa-solid fa-feather-pointed"></i></div>
+                <span class="badge">Pillar 03</span>
+              </div>
+              <h3>Computational Ecology, Bioacoustics &amp; Conservation GIS</h3>
+              <p class="small muted mb-0">
+                Using spatial computation, remote sensing, and field-collected data to track ecological change and protect vulnerable habitats.
+              </p>
+              <ul class="pillar-list">
+                <li><strong>Habitat &amp; Species Monitoring:</strong> Mapping species-at-risk habitats and conducting field-to-GIS spatial surveys for invasive species management.</li>
+                <li><strong>Wildlife Bioacoustics &amp; Ecological Data:</strong> Integrating spatial analysis with ecological observation datasets and acoustic monitoring (Google Perch, AddaxAI, Chirpity, R <code>wildrtrax</code>) to understand wildlife distributions.</li>
+                <li><strong>High-Resolution Terrain &amp; Sensing:</strong> Leveraging LiDAR, high-resolution Digital Elevation Models (DEMs), photogrammetry, and Remotely Piloted Aircraft Systems (RPAS) for fine-scale landscape analysis.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="pillar-bridge">
+                <strong>Completed Foundation:</strong> Active Species-at-Risk &amp; ARU bioacoustic pipeline developer with <strong>DND Environment Team</strong>; Transport Canada Small RPAS Pilot + Red Cross Intermediate First Aid (valid to Oct 2029).
+              </div>
+              <div class="tags">
+                <span class="tag tag-accent">Computational Ecology</span>
+                <span class="tag">Wildlife Bioacoustics</span>
+                <span class="tag">Species-at-Risk</span>
+                <span class="tag">Invasive Species Mapping</span>
+                <span class="tag">LiDAR &amp; RPAS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="card card-hover card-accent pillar-card reveal reveal-delay-1">
+            <div>
+              <div class="flex items-center justify-between gap-sm mb-2">
+                <div class="card-icon mb-0"><i class="fa-solid fa-city"></i></div>
+                <span class="badge">Pillar 04</span>
+              </div>
+              <h3>Resilient Infrastructure, Urban Spatial Analytics &amp; Environmental Governance</h3>
+              <p class="small muted mb-0">
+                Investigating how physical infrastructure, urban service networks, and institutional rules interact with geographic risk.
+              </p>
+              <ul class="pillar-list">
+                <li><strong>Transportation &amp; Hazard Tagging:</strong> Designing relational databases and road-segment hazard classification models (such as integrating GIS with operational CRM workflows).</li>
+                <li><strong>Urban Infrastructure Equity &amp; Gaps:</strong> Analysing spatial accessibility and coverage shortfalls across urban systems, including electric-vehicle charging networks (<em>VanVolt</em>) and demographic distributions.</li>
+                <li><strong>Environmental Governance:</strong> Studying how regulatory frameworks, public policy, and institutional coordination shape environmental compliance and disaster resilience.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="pillar-bridge">
+                <strong>Completed Foundation:</strong> Co-authored <em>VanVolt</em> (Esri Canada App Challenge), deployed an Oracle Cloud PostgreSQL SSOT (<a href="capstone.html">GIST 8125</a>), and defended a 65-page <a href="#msc-thesis">Stockholm MSc thesis</a> on regulatory governance.
+              </div>
+              <div class="tags">
+                <span class="tag tag-accent">Infrastructure Resilience</span>
+                <span class="tag">Road Hazard Modelling</span>
+                <span class="tag">Urban Spatial Analytics</span>
+                <span class="tag">Web GIS</span>
+                <span class="tag">Environmental Governance</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ================================================================
+             RESEARCH METHODS & TECHNICAL FOUNDATION (COMPACT TABLE / STRIP)
+             ================================================================ -->
+        <div class="mt-4 pt-2 reveal" id="methods">
+          <div class="divider-label mt-0 mb-3">Research Methods &amp; Technical Foundation</div>
+          <div class="table-wrap">
+            <table class="table methods-table">
+              <tbody>
+                <tr>
+                  <th><i class="fa-solid fa-compass-drafting"></i> Research Approaches</th>
+                  <td>Quantitative &amp; qualitative research design, literature synthesis, spatial statistics, econometrics (OLS &amp; binary logit regression), Multi-Criteria Decision Analysis (MCDA), network &amp; route optimisation</td>
+                </tr>
+                <tr>
+                  <th><i class="fa-solid fa-layer-group"></i> Geospatial &amp; Data Stack</th>
+                  <td>ArcGIS Pro, ArcGIS Enterprise, ArcPy, QGIS, FME Workbench, PostgreSQL/PostGIS, Python (Pandas, NumPy, SciPy, Tkinter), R (<code>wildrtrax</code>), SQL, Esri Experience Builder, Business Intelligence &amp; Advanced Data Analytics</td>
+                </tr>
+                <tr>
+                  <th><i class="fa-solid fa-satellite-dish"></i> Field &amp; Acquisition</th>
+                  <td>Environmental field spatial surveys (Esri Field Maps / Survey123), automated bioacoustic &amp; wildlife observation ingestion (Perch, AddaxAI, Chirpity), LiDAR/DEM &amp; Agisoft Metashape workflows, Transport Canada Small RPAS (Basic Operations), Red Cross Intermediate First Aid &amp; BC Class 5 Licence</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Graduate Supervision Readiness Snapshot -->
+        <div class="grid grid-4 mt-3 reveal">
           <div class="stat">
-            <div class="stat-value">3</div>
-            <div class="stat-label">Core interdisciplinary research themes</div>
+            <div class="stat-value">91<span class="unit">%</span></div>
+            <div class="stat-label">Grade in BCIT Spatial Analysis (80% Winter 2026 Term GPA)</div>
           </div>
           <div class="stat">
-            <div class="stat-value">2</div>
-            <div class="stat-label">Full-length graduate theses archived (105 pp. total)</div>
+            <div class="stat-value">30<span class="unit">ECTS</span></div>
+            <div class="stat-label">Prior MSc dissertation defended at Stockholm University</div>
           </div>
           <div class="stat">
-            <div class="stat-value">3</div>
-            <div class="stat-label">2026 applied spatial &amp; bioacoustic technical studies</div>
+            <div class="stat-value">RPAS</div>
+            <div class="stat-label">Transport Canada drone pilot + First Aid (2029) + Class 5</div>
           </div>
           <div class="stat">
-            <div class="stat-value">4</div>
-            <div class="stat-label">Academic defences, app-challenge &amp; GIS community talks</div>
+            <div class="stat-value">Fall '27</div>
+            <div class="stat-label">Target MSc intake in Geography, GIScience, or Geomatics</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         1. RESEARCH INTERESTS (3 CORE PILLARS FROM ACADEMIC CV)
+         2. APPLIED RESEARCH REPORTS & WORK IN PROGRESS (2026)
          ==================================================================== -->
-    <section class="section" id="interests">
+    <section class="section section-alt" id="reports">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Research Agenda</span>
-          <h2>Three Core Research Interests</h2>
+          <span class="eyebrow">Geospatial &amp; Ecological Research · 2026</span>
+          <h2>Applied Geospatial &amp; Ecological Research Reports</h2>
           <p class="lede">
-            Drawn from formal graduate training in operations governance and quantitative finance alongside advanced BTech geospatial science at BCIT.
+            Recent empirical and technical studies demonstrating end-to-end geoprocessing, bioacoustic informatics, and spatial decision-support engineering.
           </p>
         </div>
 
         <div class="grid grid-3">
-          <article class="card card-hover card-accent reveal">
-            <div class="card-icon"><i class="fa-solid fa-draw-polygon"></i></div>
-            <div class="card-kicker">Track 01 · Spatial Data Science</div>
-            <h3>Geospatial Data Science &amp; Multi-Criteria Decision Analysis (MCDA)</h3>
-            <p class="small muted mb-2">
-              Spatial optimisation, automated geoprocessing workflows, relational geodatabase design, road-network hazard typification, and municipal infrastructure planning — including EV charging accessibility (<em>VanVolt</em>) and circular-economy land relocation.
+          <!-- Report 1: DND Bioacoustics -->
+          <article class="card card-hover reveal">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge badge-live">Work in Progress · 2026</span>
+              <span class="xsmall mono muted">DND Canada</span>
+            </div>
+            <h3>Automated Bioacoustic &amp; Wildlife Data Pipelines for ARUs and SAR Habitat Modelling</h3>
+            <p class="xsmall muted mb-2">
+              <strong>Karim, E. (2026).</strong> Environment Team technical project, Department of National Defence (DND), Government of Canada (CFB Suffield, Chilliwack Detachment). <strong>Supervisor:</strong> Angela Manweiler, MSc.
             </p>
-            <div class="tags">
-              <span class="tag tag-accent">MCDA</span><span class="tag">Spatial Optimisation</span><span class="tag">ArcPy / PostGIS</span>
+            <p class="small muted">
+              Designing reproducible Python and R (<code>wildrtrax</code>) pipelines pairing autonomous recording units with machine-learning species classifiers (<strong>Google Perch</strong>, <strong>AddaxAI</strong>, <strong>Chirpity</strong>), field survey ingestion, and multi-criteria SAR critical habitat modelling inside an enterprise geodatabase.
+            </p>
+            <div class="tags mt-2">
+              <span class="tag tag-accent">Google Perch</span><span class="tag">AddaxAI</span><span class="tag">Chirpity</span><span class="tag">R wildrtrax</span>
+            </div>
+            <div class="card-footer">
+              <a href="experience.html#timeline" class="link-arrow xsmall">Role Details <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn-sm" data-copy="Karim, E. (2026). Automated Bioacoustic and Wildlife Data Pipelines for Autonomous Recording Units and Species at Risk Habitat Modelling. Environment Team technical project, Department of National Defence (DND), Government of Canada." data-copy-label="Copied DND technical project citation"><i class="fa-regular fa-copy"></i> Cite</button>
             </div>
           </article>
 
+          <!-- Report 2: BCIT GIST 8125 Capstone -->
           <article class="card card-hover card-accent reveal reveal-delay-1">
-            <div class="card-icon"><i class="fa-solid fa-feather-pointed"></i></div>
-            <div class="card-kicker">Track 02 · Ecological Informatics</div>
-            <h3>Computational Ecology, Bioacoustics &amp; Environmental Stewardship</h3>
-            <p class="small muted mb-2">
-              Species at Risk (SAR) critical habitat modelling, automated wildlife and bioacoustic data pipelines using autonomous recording units (ARUs) and machine-learning species classification (Google Perch, AddaxAI, Chirpity, R <code>wildrtrax</code>), and remote sensing for compliance.
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">May 2026 · 23 Pages</span>
+              <span class="xsmall mono muted">BCIT GIST 8125</span>
+            </div>
+            <h3>Relational Database Architecture &amp; Multi-Criteria Spatial Decision Analysis for Land Relocation</h3>
+            <p class="xsmall muted mb-2">
+              <strong>Karim, E., &amp; Zhang, B. (2026).</strong> Applied GIS project (GIST 8125, 13.0 cr., 82%), BCIT and Renewal Development, Vancouver, BC. <strong>Supervisor:</strong> Josh MacDougall, MSc.
             </p>
-            <div class="tags">
-              <span class="tag tag-accent">Bioacoustics (ARUs)</span><span class="tag">SAR Habitat</span><span class="tag">Perch / AddaxAI</span>
+            <p class="small muted">
+              Dual-stream spatial systems study uniting an Oracle Cloud PostgreSQL SSOT schema with a 35-domain ArcPy road-corridor hazard typification &amp; topological bottleneck pipeline over 336,000+ DataBC Digital Road Atlas segments in BC Albers (<code>EPSG:3005</code>).
+            </p>
+            <div class="tags mt-2">
+              <span class="tag tag-accent">PostgreSQL SSOT</span><span class="tag">ArcPy MCDA</span><span class="tag">336k+ Road Network</span>
+            </div>
+            <div class="card-footer">
+              <a href="capstone.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> Interactive Report</a>
+              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener" class="link-arrow xsmall">PDF <i class="fa-regular fa-file-pdf"></i></a>
             </div>
           </article>
 
-          <article class="card card-hover card-accent reveal reveal-delay-2">
-            <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-            <div class="card-kicker">Track 03 · Institutions &amp; Risk</div>
-            <h3>Environmental Governance, Operations &amp; Regulatory Systems</h3>
-            <p class="small muted mb-2">
-              Organisational change management, regulatory compliance frameworks, corporate social responsibility (CSR) across global supply chains, and quantitative risk modelling bridging econometric analysis with operational accountability.
+          <!-- Report 3: VanVolt Esri App Challenge -->
+          <article class="card card-hover reveal reveal-delay-2">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">April 2026</span>
+              <span class="xsmall mono muted">Esri Canada ECCE</span>
+            </div>
+            <h3>VanVolt: EV Charging Infrastructure Locator &amp; Policymaker Spatial Dashboard for Vancouver</h3>
+            <p class="xsmall muted mb-2">
+              <strong>Karim, E., Satheesh, S., &amp; Kong, T. (2026).</strong> Esri Canada App Challenge technical submission, British Columbia Institute of Technology (BCIT).
             </p>
-            <div class="tags">
-              <span class="tag tag-accent">Regulatory Systems</span><span class="tag">CSR &amp; Governance</span><span class="tag">Econometrics</span>
+            <p class="small muted">
+              Urban spatial equity and decision-support application combining accessibility metrics, demographic distributions, and multi-criteria siting layers to diagnose EV charging coverage gaps across the City of Vancouver.
+            </p>
+            <div class="tags mt-2">
+              <span class="tag tag-accent">Urban Spatial Equity</span><span class="tag">EV Accessibility</span><span class="tag">Experience Builder</span>
+            </div>
+            <div class="card-footer">
+              <a href="#talks" class="link-arrow xsmall">App Challenge Talk <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn-sm" data-copy="Karim, E., Satheesh, S., & Kong, T. (2026). VanVolt: Electric Vehicle Charging Infrastructure Locator and Policymaker Spatial Dashboard for the City of Vancouver. Esri Canada App Challenge technical submission, BCIT." data-copy-label="Copied VanVolt citation"><i class="fa-regular fa-copy"></i> Cite</button>
             </div>
           </article>
         </div>
@@ -129,15 +349,15 @@
     </section>
 
     <!-- ====================================================================
-         2. GRADUATE THESES (FULL ARCHIVED PDFs + CITATIONS + INLINE VIEWERS)
+         3. GRADUATE THESES (FULL ARCHIVED PDFs + CITATIONS + INLINE VIEWERS)
          ==================================================================== -->
-    <section class="section section-alt" id="theses">
+    <section class="section" id="theses">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Archived Graduate Dissertations · Full PDFs</span>
-          <h2>Graduate Theses</h2>
+          <span class="eyebrow">Prior Graduate Dissertations · Proven Thesis Independence</span>
+          <h2>Archived Graduate Theses</h2>
           <p class="lede">
-            Both graduate manuscripts — examining transnational regulatory governance in Stockholm and empirical credit-risk econometrics in Dhaka — are archived in full below.
+            Prior graduate research in Sweden and Bangladesh demonstrating end-to-end thesis execution: theoretical framing, primary stakeholder fieldwork, econometric modelling, and formal seminar defence.
           </p>
         </div>
 
@@ -165,13 +385,13 @@
             </div>
 
             <p class="small muted">
-              An inductive, mixed-methods study investigating how independent post-Rana Plaza regulatory authorities — the <strong>Accord on Fire and Building Safety</strong> (1,648 factories) and the <strong>Alliance for Bangladesh Worker Safety</strong> (677 factories; 2,325 factories combined, representing 65.62% of BGMEA membership) — reshaped buyer–supplier collaboration and CSR compliance in Bangladesh's ready-made garment supply chain.
+              An inductive, mixed-methods study investigating how independent post-disaster regulatory authorities — the <strong>Accord on Fire and Building Safety</strong> (1,648 factories) and the <strong>Alliance for Bangladesh Worker Safety</strong> (677 factories; 2,325 factories combined, representing 65.62% of BGMEA membership) — reshaped institutional compliance, structural safety remediation, and supply-chain collaboration.
             </p>
 
             <div class="finding-grid mt-2 mb-3">
               <div class="finding-tile">
                 <strong>Theoretical Lens</strong>
-                <span class="xsmall muted">Synthesised Kurt Lewin's 3-phase change model (Unfreeze, Movement, Refreeze) with Fawcett et al.'s (2008) 3-stage supply chain collaboration framework (motivators, resistors, outcomes).</span>
+                <span class="xsmall muted">Synthesised Kurt Lewin's 3-phase change model (Unfreeze, Movement, Refreeze) with Fawcett et al.'s (2008) 3-stage collaboration framework (motivators, resistors, outcomes).</span>
               </div>
               <div class="finding-tile">
                 <strong>Empirical Method</strong>
@@ -179,7 +399,7 @@
               </div>
               <div class="finding-tile">
                 <strong>Key Finding</strong>
-                <span class="xsmall muted">Regulatory bodies acted as collaboration motivators and formalised buyer–supplier channels that dismantled information asymmetry and financing resistors while RMG exports grew from USD 17.9B to 25.5B.</span>
+                <span class="xsmall muted">Regulatory bodies acted as institutional motivators that dismantled information asymmetry and financing resistors during structural safety remediation while exports grew from USD 17.9B to 25.5B.</span>
               </div>
             </div>
 
@@ -211,7 +431,7 @@
                   <img src="assets/img/logos/iba-dhaka.png" alt="IBA University of Dhaka logo" loading="lazy" />
                 </a>
                 <div>
-                  <div class="card-kicker">MBA Internship Research Report · June 10, 2017</div>
+                  <div class="card-kicker">MBA Quantitative Research Report · June 10, 2017</div>
                   <h3 class="mt-1 mb-1" style="font-size:1.4rem;">CRG (Credit Risk Grading) and Credit Risk Prediction: A Case Study of EBL's Corporate Customers</h3>
                   <div class="small muted">
                     Institute of Business Administration (IBA), University of Dhaka &bull; <strong>Supervisor:</strong> Mushtaque Ahmed
@@ -226,7 +446,7 @@
             </div>
 
             <p class="small muted">
-              An empirical quantitative assessment of Bangladesh Bank's mandatory Credit Risk Grading (CRG / CRR) framework tested against financial ratios and loan rescheduling history for <strong>35 corporate borrowers</strong> at Eastern Bank Limited (EBL), combining SPSS correlation diagnostics with econometric modelling in Gretl.
+              An empirical econometric evaluation of Bangladesh Bank's mandatory multi-criteria Credit Risk Grading (CRG / CRR) weighting sheet tested against financial ratios and delinquency outcomes for <strong>35 corporate borrowers</strong> at Eastern Bank Limited (EBL) using SPSS and Gretl.
             </p>
 
             <div class="finding-grid mt-2 mb-3">
@@ -236,11 +456,11 @@
               </div>
               <div class="finding-tile">
                 <strong>Model 2 · Binary Logit</strong>
-                <span class="xsmall muted">Predicted corporate loan delinquency (rescheduling) with 77.1% classification accuracy (McFadden <em>R</em>&sup2; = 0.213; <code>SWCR</code> marginally significant at <em>p</em> = 0.086), diagnosing sample-size (<em>n</em> = 35) and unaudited-statement limits.</span>
+                <span class="xsmall muted">Predicted corporate loan delinquency with 77.1% classification accuracy (McFadden <em>R</em>&sup2; = 0.213; <code>SWCR</code> marginally significant at <em>p</em> = 0.086), diagnosing sample-size (<em>n</em> = 35) and reporting-quality limits.</span>
               </div>
               <div class="finding-tile">
-                <strong>Policy Implication</strong>
-                <span class="xsmall muted">Demonstrated that qualitative CRG sheet weights dominate final credit ratings over raw financial ratios, concluding that CRR works best to prioritise active supervision rather than automate default prediction.</span>
+                <strong>Methodological Takeaway</strong>
+                <span class="xsmall muted">Empirically showed how subjective weighting schemes can mask underlying quantitative risk signals—directly informing my current interest in transparent, validated spatial MCDA weighting.</span>
               </div>
             </div>
 
@@ -268,102 +488,16 @@
     </section>
 
     <!-- ====================================================================
-         3. APPLIED RESEARCH REPORTS & WORK IN PROGRESS (2026)
-         ==================================================================== -->
-    <section class="section" id="reports">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Geospatial &amp; Ecological Research · 2026</span>
-          <h2>Applied Research Reports &amp; Work in Progress</h2>
-          <p class="lede">
-            Current technical studies spanning federal Species at Risk bioacoustic pipelines, relational spatial decision systems, and municipal EV infrastructure optimisation.
-          </p>
-        </div>
-
-        <div class="grid grid-3">
-          <!-- Report 1: DND Bioacoustics -->
-          <article class="card card-hover reveal">
-            <div class="flex items-center justify-between gap-sm mb-2">
-              <span class="badge badge-live">Work in Progress · 2026</span>
-              <span class="xsmall mono muted">DND Canada</span>
-            </div>
-            <h3>Automated Bioacoustic &amp; Wildlife Data Pipelines for ARUs and SAR Habitat Modelling</h3>
-            <p class="xsmall muted mb-2">
-              <strong>Karim, E. (2026).</strong> Environment Team technical project, Department of National Defence (DND), Government of Canada (CFB Suffield, Chilliwack Detachment). <strong>Supervisor:</strong> Angela Manweiler, MSc.
-            </p>
-            <p class="small muted">
-              Designing reproducible Python and R (<code>wildrtrax</code>) pipelines pairing autonomous recording units with machine-learning species classifiers (<strong>Google Perch</strong>, <strong>AddaxAI</strong>, <strong>Chirpity</strong>) and multi-criteria SAR critical habitat modelling inside an enterprise geodatabase.
-            </p>
-            <div class="tags mt-2">
-              <span class="tag tag-accent">Google Perch</span><span class="tag">AddaxAI</span><span class="tag">Chirpity</span><span class="tag">R wildrtrax</span>
-            </div>
-            <div class="card-footer">
-              <a href="experience.html#timeline" class="link-arrow xsmall">Role Details <i class="fa-solid fa-arrow-right"></i></a>
-              <button type="button" class="btn btn-sm" data-copy="Karim, E. (2026). Automated Bioacoustic and Wildlife Data Pipelines for Autonomous Recording Units and Species at Risk Habitat Modelling. Environment Team technical project, Department of National Defence (DND), Government of Canada." data-copy-label="Copied DND technical project citation"><i class="fa-regular fa-copy"></i> Cite</button>
-            </div>
-          </article>
-
-          <!-- Report 2: BCIT GIST 8125 Capstone -->
-          <article class="card card-hover card-accent reveal reveal-delay-1">
-            <div class="flex items-center justify-between gap-sm mb-2">
-              <span class="badge">May 2026 · 23 Pages</span>
-              <span class="xsmall mono muted">BCIT GIST 8125</span>
-            </div>
-            <h3>Relational Database Architecture &amp; Multi-Criteria Spatial Decision Analysis for Land Relocation</h3>
-            <p class="xsmall muted mb-2">
-              <strong>Karim, E., &amp; Zhang, B. (2026).</strong> Applied GIS project (GIST 8125, 13.0 cr., 82%), BCIT and Renewal Development, Vancouver, BC. <strong>Supervisor:</strong> Josh MacDougall, MSc.
-            </p>
-            <p class="small muted">
-              Dual-stream spatial systems study uniting an Oracle Cloud PostgreSQL SSOT schema with a 35-domain ArcPy hazard typification &amp; topological proximity pipeline over 336,000+ DataBC Digital Road Atlas segments in BC Albers (<code>EPSG:3005</code>).
-            </p>
-            <div class="tags mt-2">
-              <span class="tag tag-accent">PostgreSQL SSOT</span><span class="tag">ArcPy MCDA</span><span class="tag">336k+ DRA</span>
-            </div>
-            <div class="card-footer">
-              <a href="capstone.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> Interactive Report</a>
-              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener" class="link-arrow xsmall">PDF <i class="fa-regular fa-file-pdf"></i></a>
-            </div>
-          </article>
-
-          <!-- Report 3: VanVolt Esri App Challenge -->
-          <article class="card card-hover reveal reveal-delay-2">
-            <div class="flex items-center justify-between gap-sm mb-2">
-              <span class="badge">April 2026</span>
-              <span class="xsmall mono muted">Esri Canada ECCE</span>
-            </div>
-            <h3>VanVolt: EV Charging Infrastructure Locator &amp; Policymaker Spatial Dashboard for Vancouver</h3>
-            <p class="xsmall muted mb-2">
-              <strong>Karim, E., Satheesh, S., &amp; Kong, T. (2026).</strong> Esri Canada App Challenge technical submission, British Columbia Institute of Technology (BCIT).
-            </p>
-            <p class="small muted">
-              Spatial decision-support application combining accessibility metrics, urban density layers, and siting criteria to assist municipal planners and residents in evaluating electric vehicle charging infrastructure deployment across the City of Vancouver.
-            </p>
-            <div class="tags mt-2">
-              <span class="tag tag-accent">Spatial DSS</span><span class="tag">EV Accessibility</span><span class="tag">ArcGIS Experience Builder</span>
-            </div>
-            <div class="card-footer">
-              <a href="#talks" class="link-arrow xsmall">App Challenge Talk <i class="fa-solid fa-arrow-right"></i></a>
-              <button type="button" class="btn btn-sm" data-copy="Karim, E., Satheesh, S., & Kong, T. (2026). VanVolt: Electric Vehicle Charging Infrastructure Locator and Policymaker Spatial Dashboard for the City of Vancouver. Esri Canada App Challenge technical submission, BCIT." data-copy-label="Copied VanVolt citation"><i class="fa-regular fa-copy"></i> Cite</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         4. TALKS & PRESENTATIONS (4 ITEMS)
+         4. TALKS, DEFENCES & FELLOWSHIPS
          ==================================================================== -->
     <section class="section section-alt" id="talks">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Dissemination &amp; Seminars</span>
-          <h2>Talks, Defences &amp; Presentations</h2>
-          <p class="lede">
-            Presenting methodological findings across practitioner communities, Esri Canada competitions, and graduate thesis seminars.
-          </p>
+          <span class="eyebrow">Dissemination, Fellowships &amp; Academic Service</span>
+          <h2>Talks, Presentations &amp; Honours</h2>
         </div>
 
-        <div class="stack">
+        <div class="stack mb-4">
           <article class="card card-hover talk-item reveal">
             <div class="talk-date">MAY 2026</div>
             <div style="flex:1; min-width:260px;">
@@ -408,15 +542,8 @@
             <a href="#msc-thesis" class="btn btn-sm"><i class="fa-regular fa-file-pdf"></i> Thesis</a>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ====================================================================
-         5. ACADEMIC AFFILIATIONS, FELLOWSHIPS, SERVICE & OFFICIAL CV
-         ==================================================================== -->
-    <section class="section" id="service">
-      <div class="container">
-        <div class="grid grid-2 mb-4">
+        <div class="grid grid-2" id="service">
           <div class="card reveal">
             <div class="card-icon"><i class="fa-solid fa-award"></i></div>
             <div class="card-kicker">Merit Awards &amp; Funding</div>
@@ -432,29 +559,39 @@
             <div class="card-kicker">Academic Communities</div>
             <h3>Affiliations &amp; University Service</h3>
             <ul class="check-list mt-2">
-              <li><strong>Esri Canada Centres of Excellence (ECCE) Student Associate</strong> (2025 – Present): BCIT GIS student research &amp; innovation network, Esri Canada App Challenge participant.</li>
+              <li><strong>Esri Canada Centres of Excellence (ECCE) Student Associate</strong> (2025 – Present): BCIT GIS student research &amp; innovation network; Esri Canada App Challenge team author.</li>
               <li><strong>Member, Graduate Student Council</strong> (2014 – 2016): Stockholm Business School, Stockholm University — representing graduate students in academic governance.</li>
-              <li><strong>Academic &amp; Supervisory Referees:</strong> Five academic and project supervisors across BCIT, DND Canada, Stockholm University, and IBA (University of Dhaka) are listed in the downloadable Academic CV.</li>
+              <li><strong>Supervisory Referees (5):</strong> Faculty and research supervisors at BCIT, DND Canada, Stockholm University, and IBA (University of Dhaka) are included in my downloadable Academic CV.</li>
             </ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Official CV & Research Collaboration CTA -->
-        <div class="card card-accent reveal">
-          <div class="flex flex-wrap items-center justify-between gap">
-            <div style="max-width:62ch;">
-              <div class="card-kicker">Curriculum Vitae &amp; Collaboration</div>
-              <h3 class="mt-1">Complete Academic CV &amp; Open Research Inquiries</h3>
-              <p class="small muted mb-0">
-                Download the formatted 3-page Academic CV (including full supervisory references, research experience, and technical stack) or get in touch regarding graduate research opportunities, collaborative spatial/ecological studies, or applied geospatial engineering.
+    <!-- ====================================================================
+         5. ACADEMIC & COLLABORATION CALLOUT (FALL 2027 MSc CTA BOX)
+         ==================================================================== -->
+    <section class="section" id="msc-2027">
+      <div class="container">
+        <div class="card card-accent reveal" style="padding:clamp(1.75rem, 3.5vw, 2.6rem);">
+          <div class="split" style="align-items:center;">
+            <div>
+              <span class="eyebrow">Graduate Admissions &amp; Supervision · Fall 2027</span>
+              <h2 class="mt-1 mb-2">Seeking Graduate Research Opportunities (Fall 2027)</h2>
+              <p class="muted mb-0">
+                I am actively pursuing a <strong>thesis-based MSc in Geography, GIScience, or Geomatics</strong> focused on <strong>spatial data science</strong>, <strong>wildfire and multi-hazard modelling</strong>, or <strong>computational ecology</strong>. Browse my custom GIS tools and applied projects above, or reach out to discuss potential research fit and supervision.
               </p>
             </div>
-            <div class="flex flex-wrap gap-sm">
+            <div class="flex flex-wrap gap-sm" style="justify-content:flex-start;">
               <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
-                <i class="fa-regular fa-file-pdf"></i> Download Academic CV (PDF)
+                <i class="fa-regular fa-file-pdf"></i> Download Academic CV
               </a>
-              <a href="resume.html" class="btn"><i class="fa-solid fa-file-lines"></i> Web CV View</a>
-              <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+              <a href="toolbox.html" class="btn">
+                <i class="fa-solid fa-toolbox"></i> Explore GIS Tools
+              </a>
+              <a href="contact.html" class="btn">
+                <i class="fa-solid fa-paper-plane"></i> Contact Me
+              </a>
             </div>
           </div>
         </div>
