@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Printable ATS Résumé &amp; Academic CV | Esha Karim</title>
-  <meta name="description" content="Printable ATS-ready Résumé and Full Academic CV of Esha Karim — GIS, Data Analytics &amp; Business Intelligence Specialist." />
+  <title>Academic CV &amp; Printable Résumé | Esha Karim</title>
+  <meta name="description" content="Official Academic CV (PDF &amp; web) and concise printable ATS résumé of Esha Karim — BTech GIS Candidate (ECCE Student Associate), MSc, MBA, BBA." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
@@ -27,8 +27,8 @@
     .cv-role h3 { font-size: 1.03rem; margin: 0; }
     .cv-role ul { margin: 0.4rem 0 0; padding-left: 1.15rem; color: var(--text-2); font-size: 0.9rem; }
     .cv-role li { margin-bottom: 0.25rem; }
-    .cv-full-only { display: none; }
-    .cv-sheet.mode-full .cv-full-only { display: block; }
+    .cv-academic-only { display: none; }
+    .cv-sheet.mode-academic .cv-academic-only { display: block; }
     @media print {
       .cv-toolbar { display: none !important; }
       .cv-sheet { border: 0 !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
@@ -45,26 +45,28 @@
       <!-- Action Toolbar (Hidden in Print) -->
       <div class="cv-toolbar card card-flat mb-3 no-print" style="max-width:860px; margin-left:auto; margin-right:auto;">
         <div class="flex flex-wrap items-center justify-between gap">
-          <div class="pills" role="group" aria-label="Résumé Length">
-            <button type="button" class="pill is-active" id="mode-concise">Concise 2-Page Résumé</button>
-            <button type="button" class="pill" id="mode-full">Full Academic &amp; Technical CV</button>
+          <div class="pills" role="group" aria-label="Document View Mode">
+            <button type="button" class="pill is-active" id="mode-academic">Full Academic CV</button>
+            <button type="button" class="pill" id="mode-concise">Concise Industry Résumé</button>
           </div>
           <div class="flex flex-wrap gap-sm">
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
-            <button type="button" class="btn btn-sm" onclick="window.EK.downloadVCard()"><i class="fa-regular fa-address-card"></i> Save vCard</button>
-            <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" download class="btn btn-sm"><i class="fa-regular fa-file-pdf"></i> Capstone PDF</a>
+            <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              <i class="fa-regular fa-file-pdf"></i> Official Academic CV (PDF)
+            </a>
+            <button type="button" class="btn btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Page</button>
+            <button type="button" class="btn btn-sm" onclick="window.EK.downloadVCard()"><i class="fa-regular fa-address-card"></i> vCard</button>
           </div>
         </div>
       </div>
 
-      <!-- Printable CV Sheet -->
-      <article class="cv-sheet" id="cv-sheet">
+      <!-- Printable Academic CV / Résumé Sheet -->
+      <article class="cv-sheet mode-academic" id="cv-sheet">
         <header class="cv-head">
           <h1>Esha Karim <span class="small muted" style="font-family:var(--font-sans); font-weight:500;">(BTech GIS Candidate, MSc, MBA, BBA)</span></h1>
-          <div style="font-weight:600; color:var(--accent);">GIS, Data Analytics &amp; Business Intelligence Specialist</div>
+          <div style="font-weight:600; color:var(--accent);">Geospatial Researcher · GIS Analyst · Data Science &amp; Business Intelligence</div>
           <div class="xsmall mono muted mt-1 flex flex-wrap gap-sm">
-            <span>British Columbia, Canada</span> &bull;
-            <a href="tel:+12369710731">236-971-0731</a> &bull;
+            <span>Maple Ridge, BC, Canada</span> &bull;
+            <a href="tel:+12369710731">(236) 971-0731</a> &bull;
             <a href="mailto:ekarim4@my.bcit.ca">ekarim4@my.bcit.ca</a> &bull;
             <a href="https://eshakarim.github.io">eshakarim.github.io</a> &bull;
             <a href="https://www.linkedin.com/in/eshakarim">linkedin.com/in/eshakarim</a> &bull;
@@ -73,133 +75,204 @@
         </header>
 
         <section class="cv-sec mt-0">
-          <h2>Professional Profile</h2>
-          <p class="small muted mb-0">
-            Data analytics, business intelligence, and GIS professional combining 5+ years of enterprise BI leadership, KPI reporting, and corporate financial analysis with geospatial engineering, relational database architecture (PostgreSQL/PostGIS), and Python/SQL ETL automation. Currently maintaining enterprise geodatabases and building automated ecological Python pipelines (AddaxAI, Perch 2.0) for the Department of National Defence (Environment Team). Backed by three Google Professional Certificates (Data Analytics, Advanced Data Analytics, Business Intelligence — Aug 2026), an MSc in Management (Stockholm), MBA &amp; BBA in Finance (IBA, Dhaka), and a BTech in GIS at BCIT.
-          </p>
+          <h2>Education (WES Evaluated Canadian Equivalency)</h2>
+          <div class="small stack-sm">
+            <div class="flex flex-wrap justify-between gap-sm">
+              <div><strong>BTech, Geographic Information Systems</strong> — British Columbia Institute of Technology (BCIT), Burnaby, BC. <em>Esri Canada Centres of Excellence (ECCE) Student Associate.</em> All technical coursework for the Advanced Diploma completed; Cumulative GPA: 78% (Fall 2025: 76%; Winter 2026: 80%).</div>
+              <span class="mono xsmall muted">09/2025 – Present</span>
+            </div>
+            <div class="flex flex-wrap justify-between gap-sm">
+              <div><strong>MBA, Finance</strong> — Institute of Business Administration (IBA), University of Dhaka (CGPA: 2.50 / 4.00).</div>
+              <span class="mono xsmall muted">02/2012 – 06/2017</span>
+            </div>
+            <div class="flex flex-wrap justify-between gap-sm">
+              <div><strong>MSc, Management (Operations Management and Control)</strong> — Stockholm Business School, Stockholm University, Sweden (120 HE credits; <em>Member of the Graduate Student Council</em>). Exchange studies: SGH Warsaw School of Economics, Poland, 2015–2016 (35.5 credits transferred).</div>
+              <span class="mono xsmall muted">09/2014 – 06/2016</span>
+            </div>
+            <div class="flex flex-wrap justify-between gap-sm">
+              <div><strong>BBA, Finance</strong> — IBA, University of Dhaka, Bangladesh (CGPA: 3.09 / 4.00; A in Economic Geography, Quantitative Analysis &amp; Math for Decision Making).</div>
+              <span class="mono xsmall muted">02/2007 – 06/2011</span>
+            </div>
+          </div>
         </section>
 
-        <section class="cv-sec">
-          <h2>Core Competencies</h2>
+        <section class="cv-sec cv-academic-only">
+          <h2>Research Interests</h2>
+          <ul class="small muted" style="margin:0; padding-left:1.15rem; display:grid; gap:0.35rem;">
+            <li><strong>Geospatial data science and multi-criteria decision analysis (MCDA):</strong> spatial optimisation, automated geoprocessing workflows, relational geodatabase design, hazard typification, and infrastructure planning (EV charging accessibility, land relocation).</li>
+            <li><strong>Computational ecology, bioacoustics, and environmental stewardship:</strong> Species at Risk (SAR) critical habitat modelling, automated wildlife and bioacoustic data pipelines (autonomous recording units, machine-learning species classification), and remote sensing for environmental compliance.</li>
+            <li><strong>Environmental governance, operations, and regulatory systems:</strong> change management, regulatory compliance frameworks, corporate social responsibility (CSR) in global supply chains, and quantitative risk modelling.</li>
+          </ul>
+        </section>
+
+        <section class="cv-sec cv-academic-only">
+          <h2>Theses</h2>
           <div class="small muted stack-sm">
-            <div><strong>GIS &amp; Spatial Systems:</strong> ArcGIS Pro, ArcGIS Enterprise, ArcGIS Online, QGIS, Esri Field Maps, ModelBuilder, Custom <code>.atbx</code> Toolboxes, MCDA, Terrain/Slope Raster Analysis, Remote Sensing, AutoCAD Civil 3D, Leaflet, OGC WMS.</div>
-            <div><strong>Database &amp; ETL Engineering:</strong> SQL, Python (ArcPy, Pandas, SciPy, Regex), Safe Software FME, PostgreSQL/PostGIS, Oracle Cloud VM, pgAdmin 4, DBeaver, pgModeler, MySQL, MS Access, Attribute QA/QC, Make.com/Zapier Webhooks.</div>
-            <div><strong>Data Analytics, BI &amp; Finance:</strong> Power BI, Tableau, Advanced Excel (Macquarie Specialisation), KPI Reporting, Regression &amp; Statistical Modelling (R, SPSS), Corporate Financial/Credit Analysis, Budget Harmonisation, SOPs, OCAP® Principles.</div>
+            <div>Karim, E. (2017). <em>CRG (Credit Risk Grading) and Credit Risk Prediction: A Case Study of EBL's Corporate Customers.</em> MBA internship report, IBA, University of Dhaka. Supervisor: Mushtaque Ahmed. <a href="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" target="_blank" rel="noopener" class="no-print">[PDF]</a></div>
+            <div>Karim, E. (2016). <em>A Study of the Effect of Regulatory Authorities on the Ready-Made Garments Sector in Bangladesh.</em> MSc dissertation in Management (30 HE credits), Stockholm Business School, Stockholm University. Supervisor: Dr. Olov Isaksson. <a href="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" target="_blank" rel="noopener" class="no-print">[PDF]</a></div>
+          </div>
+        </section>
+
+        <section class="cv-sec cv-academic-only">
+          <h2>Applied Research Reports &amp; Work in Progress</h2>
+          <div class="small muted stack-sm">
+            <div>Karim, E. (2026). <em>Automated Bioacoustic and Wildlife Data Pipelines for Autonomous Recording Units and Species at Risk Habitat Modelling.</em> Environment Team technical project, Department of National Defence (DND), Government of Canada. Supervisor: Angela Manweiler, MSc.</div>
+            <div>Karim, E., &amp; Zhang, B. (2026). <em>Relational Database Architecture and Multi-Criteria Spatial Decision Analysis for Land Relocation.</em> Applied GIS project (GIST 8125), BCIT and Renewal Development, Vancouver, BC. Supervisor: Josh MacDougall, MSc. <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener" class="no-print">[PDF]</a></div>
+            <div>Karim, E., Satheesh, S., &amp; Kong, T. (2026). <em>VanVolt: Electric Vehicle Charging Infrastructure Locator and Policymaker Spatial Dashboard for the City of Vancouver.</em> Esri Canada App Challenge technical submission, BCIT.</div>
+          </div>
+        </section>
+
+        <section class="cv-sec cv-academic-only">
+          <h2>Talks &amp; Presentations</h2>
+          <div class="small muted stack-sm">
+            <div>Karim, E. (Presenting Author). (May 2026). <em>Hazard Typification and Road Segment Classification for Spatial Relocation Modelling.</em> Vancouver GIS Users Group Meeting, Vancouver, BC.</div>
+            <div>Karim, E. (Presenting Author). (April 2026). <em>VanVolt: Spatial Decision Support for Municipal EV Charging Deployment.</em> Esri App Challenge presentation, BCIT, Burnaby, BC.</div>
+            <div>Karim, E. (Presenting Author). (June 2017). <em>MBA internship report presentation</em> (see Theses). IBA, University of Dhaka, Bangladesh.</div>
+            <div>Karim, E. (Presenting Author). (May 2016). <em>Master's thesis defence seminar</em> (see Theses). Stockholm Business School, Stockholm University, Sweden.</div>
           </div>
         </section>
 
         <section class="cv-sec">
-          <h2>Professional Experience</h2>
+          <h2>Honours, Awards &amp; Grants</h2>
+          <div class="small muted stack-sm">
+            <div class="flex flex-wrap justify-between gap-sm">
+              <div><strong>Swedish Institute Study Scholarship (SISS)</strong> — Swedish Institute, Government of Sweden. Full merit fellowship for Master of Science studies.</div>
+              <span class="mono xsmall">2014 – 2016</span>
+            </div>
+            <div class="flex flex-wrap justify-between gap-sm">
+              <div><strong>International Student Exchange Mobility Grant</strong> — Stockholm University &amp; SGH Warsaw School of Economics, Poland.</div>
+              <span class="mono xsmall">2016</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-sec">
+          <h2>Research Experience</h2>
 
           <div class="cv-role">
             <div class="cv-role-head">
-              <h3>GIS Specialist / Student, Environment Team — Department of National Defence (CFB Suffield Detachment)</h3>
-              <span class="mono xsmall muted">Chilliwack, BC · Jun 2026 – Present</span>
+              <h3>GIS Student, Environment Team — Department of National Defence (DND), Government of Canada</h3>
+              <span class="mono xsmall muted">CFB Suffield (Chilliwack Detachment) · 06/2026 – Present</span>
             </div>
+            <div class="xsmall muted">Supervisor: Angela Manweiler, MSc</div>
             <ul>
-              <li>Maintain enterprise geodatabase layers covering environmental monitoring, restricted land-use buffers, and federal compliance reporting.</li>
-              <li>Execute multi-criteria spatial analysis (MCDA) delineating Species at Risk (SAR) critical habitat for land-access decisions.</li>
-              <li>Built automated Python pipelines (AddaxAI, Perch 2.0) to parse, clean, and standardise ecological survey data for geodatabase ingestion.</li>
-              <li>Acquire, QA/QC, reproject, and integrate provincial (DataBC, GeoBC) and federal (CanVec) topographic and cadastral datasets.</li>
+              <li>Species at Risk (SAR) critical habitat modelling and enterprise geodatabase administration.</li>
+              <li>Automated Python and R (<code>wildrtrax</code>) pipelines for bioacoustic and wildlife data (Google Perch, AddaxAI, Chirpity).</li>
+              <li>ArcPy and FME workflows for data translation, field GPS ingestion, schema harmonisation, and QA/QC across DataBC, GeoBC, and CanVec datasets.</li>
             </ul>
           </div>
 
           <div class="cv-role">
             <div class="cv-role-head">
-              <h3>GIS and Planning Specialist (Practicum) — Renewal Development</h3>
-              <span class="mono xsmall muted">Vancouver, BC · Jan 2026 – May 2026</span>
+              <h3>Industry Practicum (GIST 8125), GIS and Spatial Planning — Renewal Development &amp; BCIT</h3>
+              <span class="mono xsmall muted">Vancouver, BC · 01/2026 – 05/2026</span>
             </div>
+            <div class="xsmall muted">Supervisor: Josh MacDougall, MSc</div>
             <ul>
-              <li>Designed and deployed a normalised PostgreSQL MVP database on Oracle Cloud with link tables and a read-only stakeholder portal (SSOT).</li>
-              <li>Standardised messy Survey123 / Zoho CRM addresses via Python notebooks and validated geocoding in a BCIT AGOL sandbox.</li>
-              <li>Processed 336,000+ DataBC Digital Road Atlas segments (EPSG:3005), authored a 35-domain ArcPy hazard typification &amp; proximity pipeline, resolved disconnected street-name false positives via continuous network topology, and mapped Make.com → Zoho CRM webhooks.</li>
+              <li>Designed a centralised relational database (PostgreSQL on Oracle Cloud) with standardised schemas and metadata rules for multi-site property and operations data.</li>
+              <li>Built a spatial multi-criteria decision analysis (MCDA) with automated ArcPy road hazard typification (35 coded domains over 336,000+ DataBC DRA segments) and passability scoring.</li>
+              <li>Wrote Esri Field Maps capture protocols and reference guides, and built automated QA/QC workflows validating field-submitted records.</li>
             </ul>
           </div>
+
+          <div class="cv-role cv-academic-only">
+            <div class="cv-role-head">
+              <h3>Graduate Researcher, Credit Risk and Corporate Finance — IBA, University of Dhaka &amp; EBL</h3>
+              <span class="mono xsmall muted">Dhaka, Bangladesh · 01/2017 – 06/2017</span>
+            </div>
+            <div class="xsmall muted">Supervisor: Mushtaque Ahmed</div>
+            <ul>
+              <li>Tested Bangladesh Bank's CRG/CRR methodology against financial data from 35 EBL corporate borrowers using OLS and binary logit regression in Gretl (with SPSS screening), demonstrating weak alignment between CRR scores and raw financial ratios.</li>
+            </ul>
+          </div>
+
+          <div class="cv-role cv-academic-only">
+            <div class="cv-role-head">
+              <h3>Graduate Researcher, Supply Chain Governance — Stockholm Business School, Stockholm University</h3>
+              <span class="mono xsmall muted">Stockholm, Sweden · 01/2016 – 06/2016</span>
+            </div>
+            <div class="xsmall muted">Supervisor: Dr. Olov Isaksson</div>
+            <ul>
+              <li>Mixed-methods study of Accord and Alliance (2,325 factories monitored) on supply chain collaboration and CSR standards in Bangladesh's RMG sector, triangulating 11 semi-structured stakeholder interviews with content analysis of public databases.</li>
+            </ul>
+          </div>
+
+          <div class="cv-role cv-academic-only">
+            <div class="cv-role-head">
+              <h3>Research Intern, One Dollar Shoe Project — Reebok, with Grameen Creative Lab</h3>
+              <span class="mono xsmall muted">Bangladesh · 09/2010 – 11/2010</span>
+            </div>
+            <ul>
+              <li>Collected primary field data, interpreted qualitative and quantitative results, and prepared the analytical report for a social-business pilot.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-sec">
+          <h2>Industry &amp; Work Experience</h2>
 
           <div class="cv-role">
             <div class="cv-role-head">
               <h3>Financial Services Representative — TD Canada Trust</h3>
-              <span class="mono xsmall muted">British Columbia · Mar 2022 – Jul 2025</span>
+              <span class="mono xsmall muted">Greater Vancouver, BC · 03/2022 – 09/2025</span>
             </div>
             <ul>
-              <li>Delivered data-informed financial solutions in a regulated high-volume banking environment; resolved complex documentation discrepancies and maintained audit-ready records under strict privacy governance.</li>
+              <li>Remote client service in a federally regulated banking environment: resolved documentation discrepancies and met quality-assurance standards across high-volume interactions.</li>
             </ul>
           </div>
 
           <div class="cv-role">
             <div class="cv-role-head">
-              <h3>Team Lead, Business Intelligence &amp; MIS (Senior Associate Manager) — Eastern Bank Limited (EBL)</h3>
-              <span class="mono xsmall muted">Dhaka, Bangladesh · Mar 2017 – Jan 2020</span>
+              <h3>Manager, Business Intelligence and MIS (Team Lead) — Eastern Bank Limited (EBL)</h3>
+              <span class="mono xsmall muted">Dhaka, Bangladesh · 03/2017 – 01/2020</span>
             </div>
             <ul>
-              <li>Directed and mentored a team of data analysts, tracking cross-departmental analytical deliverables across Corporate Banking.</li>
-              <li>Engineered and administered relational MIS databases with audit-compliant governance protocols, operating manuals, and QA/QC standards.</li>
-              <li>Built interactive dashboards and weekly/monthly/quarterly/annual KPI briefings for executive leadership; harmonised revenue budgets.</li>
+              <li>Directed commercial banking BI and MIS database design, authored data governance SOPs, prepared budgets, forecasts, and KPI reports for senior leadership, and supervised/mentored a team of 5+ analysts and specialists.</li>
             </ul>
           </div>
 
           <div class="cv-role">
             <div class="cv-role-head">
-              <h3>Associate Relationship Manager &amp; Management Trainee Officer — Eastern Bank Limited (EBL)</h3>
-              <span class="mono xsmall muted">Dhaka, Bangladesh · Jan 2011 – Jul 2014</span>
+              <h3>Associate Financial Analyst &amp; Associate Relationship Manager — Eastern Bank Limited (EBL)</h3>
+              <span class="mono xsmall muted">Dhaka, Bangladesh · 01/2012 – 07/2014</span>
             </div>
             <ul>
-              <li>Performed quantitative financial, credit risk, and industry analysis for corporate portfolios; conducted site inspections and reviewed title boundaries, lease agreements, and developer commitments.</li>
+              <li>Associate Financial Analyst (Principal Officer, 2012–2013) &amp; Associate Relationship Manager (2013–2014): prepared financial statement spreads, credit risk grading, credit memorandums, and facility structuring for corporate borrowers.</li>
             </ul>
           </div>
 
-          <div class="cv-role cv-full-only">
+          <div class="cv-role">
             <div class="cv-role-head">
-              <h3>Research Intern — Reebok India (Joint Project with Grameen Creative Lab)</h3>
-              <span class="mono xsmall muted">India · Oct 2010 – Nov 2010</span>
+              <h3>Management Trainee — Eastern Bank Limited (Corporate Banking Division)</h3>
+              <span class="mono xsmall muted">Dhaka, Bangladesh · 2011</span>
             </div>
             <ul>
-              <li>Executed primary field surveys, focus groups, stakeholder interviews, and quantitative/qualitative analytical reporting.</li>
+              <li>Rotated across banking departments and completed in-house foundation training.</li>
             </ul>
           </div>
         </section>
 
         <section class="cv-sec">
-          <h2>Open-Source GIS Projects &amp; Tools</h2>
+          <h2>Open-Source GIS Software &amp; Technical Tools</h2>
           <div class="small muted stack-sm">
-            <div><strong>Attribute Editor for ArcGIS Pro (<code>Attribute_Editor.zip</code>):</strong> Standalone 1,850-line Python/ArcPy/Tkinter record-by-record QA/QC desktop editor &amp; <code>.pyt</code> Pro launcher supporting File GDB, Enterprise <code>.sde</code>, GeoPackage &amp; shapefiles with coded/range domain enforcement, automatic <code>arcpy.da.Editor</code> sessions, ObjectID-resilient sidecar JSON progress memory, and native Windows 10/11 dark mode.</div>
-            <div><strong>ArcGIS_Script_Tools.atbx:</strong> 5 custom ArcGIS Pro Python (<code>arcpy</code>) tools — <em>SearchAndExtract</em>, <em>OSMDownloader</em> (Overpass Turbo), <em>BasemapLoader</em>, <em>BatchConvertPytToAtbx</em>, and <em>StringSearcher</em>.</div>
-            <div><strong>Web GIS Portfolio (eshakarim.github.io):</strong> Vancouver Kingsway 2021 Census Dashboard (674 blocks), No-PHP Geodesic Distance Calculator, ECCC Climate Normals Dashboard, GeoBC WMS Explorer &amp; 63-term GIS Dictionary.</div>
+            <div><strong>Attribute Editor for ArcGIS Pro (<code>Attribute_Editor.zip</code>):</strong> Standalone 1,850-line Python/ArcPy/Tkinter QA/QC desktop editor &amp; <code>.pyt</code> launcher with coded/range domain enforcement, automatic <code>arcpy.da.Editor</code> sessions, and ObjectID-resilient sidecar JSON progress tracking.</div>
+            <div><strong>ArcGIS_Script_Tools.atbx:</strong> Five custom ArcPy geoprocessing tools (<em>SearchAndExtract</em>, <em>OSMDownloader</em>, <em>BasemapLoader</em>, <em>BatchConvertPytToAtbx</em>, <em>StringSearcher</em>).</div>
           </div>
         </section>
 
         <section class="cv-sec">
-          <h2>Education (WES Evaluated Canadian Equivalency)</h2>
-          <div class="small stack-sm">
-            <div class="flex flex-wrap justify-between gap-sm">
-              <div><strong>Bachelor of Technology (BTech) in Geographic Information Systems</strong> — BCIT, Burnaby, BC (66 Cr · 78% GPA; Spatial Analysis 91%, Management Issues 89%, ArcGIS 1/2 87%/86%, Capstone 82%)</div>
-              <span class="mono xsmall muted">2025 – Exp. 2027</span>
-            </div>
-            <div class="flex flex-wrap justify-between gap-sm">
-              <div><strong>Master of Science (MSc) in Management (Operations Management &amp; Control)</strong> — Stockholm University, Sweden (120 ECTS; incl. 35.5 ECTS Erasmus Exchange at Warsaw School of Economics: Big Data, Financial Engineering)</div>
-              <span class="mono xsmall muted">2014 – 2016</span>
-            </div>
-            <div class="flex flex-wrap justify-between gap-sm">
-              <div><strong>MBA &amp; BBA, Major in Finance</strong> — Institute of Business Administration (IBA), University of Dhaka, Bangladesh</div>
-              <span class="mono xsmall muted">2007 – 2017</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="cv-sec">
-          <h2>Verified Certifications, Licences &amp; Awards</h2>
+          <h2>Technical Skills, Languages &amp; Certifications</h2>
           <div class="small muted stack-sm">
-            <div><strong>Google Professional Certificates (Aug 2026 — 20 Courses):</strong> Advanced Data Analytics (<code>4GA65QVI137E</code>), Business Intelligence (<code>2ZDSWBAV2GTJ</code>), Data Analytics (<code>UVCBF8P9180H</code>).</div>
-            <div><strong>Additional Credentials:</strong> Excel Skills for Business Specialisation (Macquarie Univ., <code>USUPSTSDEBNL</code>); Google Python &amp; OS Automation (<code>XJ0Q6AK84738</code>); Crash Course on Python (<code>X8P97VKBCZNJ</code>); Foundations of Project Management (<code>Q5PUSHCD5DUM</code>); 4 Esri 6-Week MOOCs (Enterprise GIS, Imagery, Spatial Data Science, Spatial Analysis).</div>
-            <div><strong>Licences &amp; Scholarships:</strong> Transport Canada RPAS Small Drone Pilot Certificate (VLOS Basic Operations); BC Class 5 Driver's Licence; Swedish Institute Study Scholarship (2014); Erasmus Exchange Scholarship (2015).</div>
+            <div><strong>Geospatial &amp; Analysis Software:</strong> ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, ArcGIS Field Maps, Survey123, ArcGIS Experience Builder, ModelBuilder, QGIS, FME Workbench, Agisoft Metashape, AutoCAD Map 3D / Civil 3D, PostgreSQL/PostGIS, Microsoft SQL Server, IBM SPSS, Gretl, Tableau, Power BI, advanced Excel. <strong>Bioacoustics:</strong> Google Perch, AddaxAI, Chirpity.</div>
+            <div><strong>Programming &amp; Scripting:</strong> Python (ArcPy, Pandas, NumPy, SciPy, Tkinter, PyQt), R (<code>wildrtrax</code>), SQL, Arcade, JavaScript, HTML/CSS. &nbsp; <strong>Languages:</strong> English &amp; Bengali (fluent).</div>
+            <div><strong>Certifications &amp; Licences:</strong> 4 Esri MOOCs (Enterprise GIS &amp; Imagery, 2026; Spatial Data Science &amp; Spatial Analysis, 2025); 3 Google Professional Certificates (Advanced Data Analytics, Business Intelligence, Data Analytics — Aug 2026) + Google Python &amp; PM certs; Transport Canada RPAS Small Drone Pilot Certificate (VLOS Basic Operations, 2021); Canadian Red Cross Intermediate First Aid &amp; CPR C/AED (2026, valid through Oct 2029); Macquarie Excel Skills Specialisation (2023); Canadian Securities Course (CSI, 2021); Omega Performance Credit Skills (2018); BIBM Banking certs (2011, 2012).</div>
           </div>
         </section>
 
-        <section class="cv-sec cv-full-only">
-          <h2>Selected BCIT &amp; Graduate Coursework Detail</h2>
+        <section class="cv-sec cv-academic-only">
+          <h2>Academic &amp; Supervisory References</h2>
           <p class="xsmall muted mb-0">
-            <strong>BCIT GIS Completed (66.00 Cr):</strong> GIST 8106 Spatial Analysis (91%), GIST 8110 Management Issues in GIS (89%), GIST 7128 ArcGIS 1 (87%), GIST 8128 ArcGIS 2 (86%), GIST 8107 Digital Map/Cartography (84%), GIST 8125 GIS Project (13 Cr, 82%), GIST 7130 Web GIS (82%), GIST 8138 ArcGIS 3 (81%), GIST 8109 Geospatial Systems Mgmt (81%), GIST 7010 GIS Programming 1 (78%), GIST 8100 3D GIS (78%), GIST 7120 Practicum Planning (76%), GIST 8118 Remote Sensing (74%), GIST 7111 CAD for GIS (73%), GIST 7100/7108/7132/8010/8132.<br/>
-            <strong>Stockholm / SGH &amp; IBA:</strong> Qualitative Research [A], Management Control &amp; Financial Analysis [B], Big Data, Financial Engineering, Economic Geography [A], Quantitative Analysis [A], Math for Decision Making [A], Operations Management [A], Econometrics [B+].
+            Five academic and project supervisory referees across <strong>BCIT</strong> (GIS Program Head &amp; Capstone Supervisor), <strong>Department of National Defence</strong> (Environment Officer), <strong>Stockholm University</strong> (MSc Thesis Supervisor), and <strong>IBA, University of Dhaka</strong> (MBA Internship Supervisor) are included with full contact details in the downloadable <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener">Official Academic CV (PDF)</a> or available upon request.
           </p>
         </section>
       </article>
@@ -211,15 +284,15 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const sheet = document.getElementById("cv-sheet");
+      const academic = document.getElementById("mode-academic");
       const concise = document.getElementById("mode-concise");
-      const full = document.getElementById("mode-full");
-      concise.addEventListener("click", () => {
-        sheet.classList.remove("mode-full");
-        concise.classList.add("is-active"); full.classList.remove("is-active");
+      academic.addEventListener("click", () => {
+        sheet.classList.add("mode-academic");
+        academic.classList.add("is-active"); concise.classList.remove("is-active");
       });
-      full.addEventListener("click", () => {
-        sheet.classList.add("mode-full");
-        full.classList.add("is-active"); concise.classList.remove("is-active");
+      concise.addEventListener("click", () => {
+        sheet.classList.remove("mode-academic");
+        concise.classList.add("is-active"); academic.classList.remove("is-active");
       });
     });
   </script>

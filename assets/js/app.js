@@ -7,8 +7,8 @@
 
   const NAV_ITEMS = [
     { id: "home", label: "Home", href: "index.html", icon: "fa-house" },
+    { id: "research", label: "Research", href: "research.html", icon: "fa-microscope" },
     { id: "experience", label: "Experience", href: "experience.html", icon: "fa-briefcase" },
-    { id: "capstone", label: "Final Report", href: "capstone.html", icon: "fa-file-lines" },
     { id: "toolbox", label: "Toolbox", href: "toolbox.html", icon: "fa-toolbox" },
     { id: "gis-lab", label: "GIS Lab", href: "gis-lab.html", icon: "fa-map-location-dot" },
     { id: "education", label: "Education", href: "education.html", icon: "fa-graduation-cap" },
@@ -16,23 +16,27 @@
   ];
 
   const PALETTE_ITEMS = [
-    { group: "Pages", label: "Home & Executive Overview", hint: "index.html", icon: "fa-house", href: "index.html" },
-    { group: "Pages", label: "Experience, Competencies & Software Stack", hint: "7 Roles · 5 Domains", icon: "fa-briefcase", href: "experience.html" },
+    { group: "Pages", label: "Home & Scholarly Overview", hint: "index.html", icon: "fa-house", href: "index.html" },
+    { group: "Pages", label: "Research Interests, Theses, Reports & Talks", hint: "research.html", icon: "fa-microscope", href: "research.html" },
+    { group: "Pages", label: "Experience, Competencies & Software Stack", hint: "Research & Industry Roles", icon: "fa-briefcase", href: "experience.html" },
     { group: "Pages", label: "GIST 8125 Capstone Final Report — Renewal Development", hint: "Interactive Report + PDF", icon: "fa-file-lines", href: "capstone.html" },
-    { group: "Pages", label: "Custom ArcGIS Pro Toolbox (.atbx)", hint: "5 Python ArcPy Tools", icon: "fa-toolbox", href: "toolbox.html" },
+    { group: "Pages", label: "Custom ArcGIS Pro Toolbox (.atbx) & Attribute Editor", hint: "5 Tools + Desktop App", icon: "fa-toolbox", href: "toolbox.html" },
     { group: "Pages", label: "Interactive GIS Lab & Dashboards", hint: "6 Live Web GIS Tools", icon: "fa-map-location-dot", href: "gis-lab.html" },
-    { group: "Pages", label: "Education, Official Transcripts & Certifications", hint: "4 Degrees · 3 Google Certs", icon: "fa-graduation-cap", href: "education.html" },
-    { group: "Pages", label: "Printable ATS Résumé & Full Academic CV", hint: "Print / Save PDF", icon: "fa-file-pdf", href: "resume.html" },
-    { group: "Pages", label: "Contact & Collaboration", hint: "Email · vCard · Links", icon: "fa-paper-plane", href: "contact.html" },
+    { group: "Pages", label: "Education, Official Transcripts & Certifications", hint: "4 Degrees · ECCE · Certs", icon: "fa-graduation-cap", href: "education.html" },
+    { group: "Pages", label: "Printable Academic CV & ATS Résumé", hint: "Print / Official PDF", icon: "fa-file-pdf", href: "resume.html" },
+    { group: "Pages", label: "Contact & Research Collaboration", hint: "Email · vCard · Links", icon: "fa-paper-plane", href: "contact.html" },
+    { group: "Publications & PDFs", label: "Official Academic CV (PDF, 3 Pages)", hint: "Maple Ridge, BC · 2026", icon: "fa-file-pdf", href: "docs/Esha_Karim_Academic_CV.pdf" },
+    { group: "Publications & PDFs", label: "MSc Thesis — Regulatory Authorities in Bangladesh RMG (2016)", hint: "Stockholm Univ. · 65 pp.", icon: "fa-book", href: "docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" },
+    { group: "Publications & PDFs", label: "MBA Report — CRG & Credit Risk Prediction at EBL (2017)", hint: "IBA Dhaka · 40 pp.", icon: "fa-book-open", href: "docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" },
+    { group: "Publications & PDFs", label: "GIST 8125 Capstone Final Report PDF (May 2026)", hint: "BCIT / Renewal · 23 pp.", icon: "fa-file-arrow-down", href: "docs/GIST8125_Final_Report_Renewal_Development.pdf" },
     { group: "GIS Lab Tools", label: "Vancouver Kingsway 2021 Census Dashboard", hint: "674 Real Blocks + Charts", icon: "fa-chart-column", href: "gis-lab.html#census" },
     { group: "GIS Lab Tools", label: "Geodesic Distance Calculator (No-PHP)", hint: "Click Map · Haversine · CSV", icon: "fa-route", href: "gis-lab.html#distance" },
     { group: "GIS Lab Tools", label: "Vancouver Climate Normals Dashboard", hint: "Climograph + 3 Stations", icon: "fa-cloud-sun-rain", href: "gis-lab.html#climate" },
     { group: "GIS Lab Tools", label: "Origin & Habitat World Journey Map", hint: "Dhaka → Europe → BC", icon: "fa-earth-americas", href: "gis-lab.html#journey" },
     { group: "GIS Lab Tools", label: "Multi-Layer Web GIS & WMS Explorer", hint: "GeoBC / OSM / Basemaps", icon: "fa-layer-group", href: "gis-lab.html#wms" },
-    { group: "GIS Lab Tools", label: "GIS Dictionary & 3D Word Cloud", hint: "60+ Terms + Live API", icon: "fa-book-atlas", href: "gis-lab.html#dictionary" },
-    { group: "Capstone", label: "Live ArcPy Hazard Classifier Sandbox", hint: "Test 35 Coded Domains", icon: "fa-code", href: "capstone.html#simulator" },
-    { group: "Capstone", label: "Download Full Final Report PDF (23 Pages)", hint: "PDF · May 2026", icon: "fa-file-arrow-down", href: "docs/GIST8125_Final_Report_Renewal_Development.pdf" },
-    { group: "Actions", label: "Attribute Editor for ArcGIS Pro", hint: "Desktop App + .pyt Toolbox", icon: "fa-sliders", href: "toolbox.html#attribute-editor" },
+    { group: "GIS Lab Tools", label: "GIS Dictionary & 3D Word Cloud", hint: "63 Terms + Live API", icon: "fa-book-atlas", href: "gis-lab.html#dictionary" },
+    { group: "Research & Tools", label: "Live ArcPy Hazard Classifier Sandbox", hint: "Test 35 Coded Domains", icon: "fa-code", href: "capstone.html#simulator" },
+    { group: "Research & Tools", label: "Attribute Editor for ArcGIS Pro", hint: "Desktop App + .pyt Toolbox", icon: "fa-sliders", href: "toolbox.html#attribute-editor" },
     { group: "Actions", label: "Download Attribute_Editor.zip", hint: "24 KB · Python/Tkinter/ArcPy", icon: "fa-file-zipper", href: "tools/Attribute_Editor.zip", download: true },
     { group: "Actions", label: "Download ArcGIS_Script_Tools.atbx", hint: "34 KB · ArcGIS Pro", icon: "fa-download", href: "ArcGIS_Script_Tools.atbx", download: true },
     { group: "Actions", label: "Copy Email (ekarim4@my.bcit.ca)", hint: "Clipboard", icon: "fa-copy", action: "copy-email" },
@@ -129,15 +133,15 @@
       "VERSION:3.0",
       "N:Karim;Esha;;;",
       "FN:Esha Karim (BTech GIS Candidate, MSc, MBA, BBA)",
-      "TITLE:GIS, Data Analytics & Business Intelligence Specialist",
+      "TITLE:Geospatial Researcher & GIS Analyst (ECCE Student Associate)",
       "ORG:Department of National Defence (Environment Team) / BCIT GIS",
       "TEL;TYPE=CELL,VOICE:+1-236-971-0731",
       "EMAIL;TYPE=PREF,INTERNET:ekarim4@my.bcit.ca",
-      "ADR;TYPE=HOME:;;British Columbia;;BC;;Canada",
+      "ADR;TYPE=HOME:;;Maple Ridge;BC;;Canada",
       "URL:https://eshakarim.github.io",
       "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/eshakarim",
       "X-SOCIALPROFILE;TYPE=github:https://github.com/EshaKarim",
-      "NOTE:GIS, Data Analytics & BI Specialist — Python/ArcPy, PostgreSQL/PostGIS, Power BI, Tableau, FME, ArcGIS Pro, QGIS.",
+      "NOTE:Geospatial Data Science, Computational Ecology & Bioacoustics, MCDA, Environmental Governance, Python/ArcPy, R (wildrtrax), PostgreSQL/PostGIS.",
       "END:VCARD"
     ].join("\r\n");
     const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
@@ -165,7 +169,8 @@
     const mobileHtml = NAV_ITEMS.map(
       (item) => `<a href="${item.href}" class="${item.id === activePage ? "is-active" : ""}"><i class="fa-solid ${item.icon}"></i><span>${item.label}</span></a>`
     ).join("") +
-      `<a href="resume.html" class="${activePage === "resume" ? "is-active" : ""}"><i class="fa-solid fa-file-pdf"></i><span>Printable Résumé / CV</span></a>`;
+      `<a href="capstone.html" class="${activePage === "capstone" ? "is-active" : ""}"><i class="fa-solid fa-file-lines"></i><span>GIST 8125 Report</span></a>` +
+      `<a href="resume.html" class="${activePage === "resume" ? "is-active" : ""}"><i class="fa-solid fa-file-pdf"></i><span>Academic CV / Résumé</span></a>`;
 
     header.innerHTML = `
       <a class="skip-link" href="#main-content">Skip to content</a>
@@ -174,7 +179,7 @@
           <span class="brand-mark">EK</span>
           <span class="brand-text">
             <strong>Esha Karim</strong>
-            <small>GIS · Data Analytics · BI</small>
+            <small>Geospatial Research · GIS · Data</small>
           </span>
         </a>
 
@@ -188,8 +193,8 @@
             <span class="label">Quick jump…</span>
             <span class="kbd">Ctrl K</span>
           </button>
-          <a href="resume.html" class="btn btn-primary btn-sm header-resume" title="Open Printable ATS Résumé">
-            <i class="fa-regular fa-file-pdf"></i><span>Résumé</span>
+          <a href="resume.html" class="btn btn-primary btn-sm header-resume" title="Open Academic CV & Printable Résumé">
+            <i class="fa-regular fa-file-pdf"></i><span>CV</span>
           </a>
           <button type="button" class="icon-btn" id="theme-toggle-btn" title="Switch Theme"></button>
           <button type="button" class="icon-btn menu-toggle" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
@@ -238,50 +243,49 @@
               </span>
             </a>
             <p>
-              GIS, Data Analytics &amp; Business Intelligence Specialist based in British Columbia, Canada — uniting enterprise BI leadership with relational spatial databases and Python/ArcPy automation.
+              Geospatial researcher and GIS analyst in Maple Ridge, BC (BCIT ECCE Student Associate) — bridging spatial data science, computational ecology &amp; bioacoustics, and regulatory systems across academic inquiry and applied analytics.
             </p>
             <div class="socials">
               <a href="https://www.linkedin.com/in/eshakarim" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="https://github.com/EshaKarim" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
               <a href="mailto:ekarim4@my.bcit.ca" aria-label="Email" title="Email ekarim4@my.bcit.ca"><i class="fa-regular fa-envelope"></i></a>
-              <a href="resume.html" aria-label="Printable Résumé" title="Printable Résumé"><i class="fa-regular fa-file-pdf"></i></a>
+              <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" aria-label="Academic CV PDF" title="Download Official Academic CV (PDF)"><i class="fa-regular fa-file-pdf"></i></a>
             </div>
           </div>
 
           <div>
-            <h4>Portfolio</h4>
+            <h4>Research &amp; Portfolio</h4>
             <ul class="footer-list">
-              <li><a href="index.html">Home &amp; Overview</a></li>
-              <li><a href="experience.html">Experience &amp; Skills</a></li>
+              <li><a href="research.html">Research, Theses &amp; Talks</a></li>
               <li><a href="capstone.html">GIST 8125 Final Report</a></li>
-              <li><a href="toolbox.html">ArcGIS Pro Toolbox</a></li>
+              <li><a href="experience.html">Research &amp; Work Experience</a></li>
+              <li><a href="toolbox.html">ArcGIS Toolboxes &amp; Apps</a></li>
               <li><a href="education.html">Education &amp; Transcripts</a></li>
-              <li><a href="resume.html">Printable ATS Résumé</a></li>
+              <li><a href="resume.html">Academic CV &amp; Résumé</a></li>
             </ul>
           </div>
 
           <div>
-            <h4>Interactive GIS Lab</h4>
+            <h4>Documents &amp; GIS Lab</h4>
             <ul class="footer-list">
-              <li><a href="gis-lab.html#census">Vancouver 2021 Census Dashboard</a></li>
-              <li><a href="gis-lab.html#distance">Geodesic Distance Calculator</a></li>
-              <li><a href="gis-lab.html#climate">Vancouver Climate Normals</a></li>
-              <li><a href="gis-lab.html#journey">Origin &amp; Habitat Journey Map</a></li>
-              <li><a href="gis-lab.html#wms">Web GIS &amp; WMS Explorer</a></li>
-              <li><a href="gis-lab.html#dictionary">GIS Dictionary &amp; Word Cloud</a></li>
+              <li><a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener">Academic CV (PDF, 3 pp.)</a></li>
+              <li><a href="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" target="_blank" rel="noopener">MSc Thesis · Stockholm (2016)</a></li>
+              <li><a href="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" target="_blank" rel="noopener">MBA Report · IBA (2017)</a></li>
+              <li><a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener">GIST 8125 Report · BCIT (2026)</a></li>
+              <li><a href="gis-lab.html#census">Vancouver 2021 Census Lab</a></li>
+              <li><a href="gis-lab.html#dictionary">GIS Dictionary &amp; Tools</a></li>
             </ul>
           </div>
 
           <div>
             <h4>Direct Contact</h4>
             <ul class="footer-list">
-              <li><i class="fa-solid fa-location-dot" style="color:var(--neon);width:18px"></i> British Columbia, Canada</li>
-              <li><i class="fa-solid fa-phone" style="color:var(--neon);width:18px"></i> <a href="tel:+12369710731">236-971-0731</a></li>
+              <li><i class="fa-solid fa-location-dot" style="color:var(--neon);width:18px"></i> Maple Ridge, BC, Canada</li>
+              <li><i class="fa-solid fa-phone" style="color:var(--neon);width:18px"></i> <a href="tel:+12369710731">(236) 971-0731</a></li>
               <li><i class="fa-regular fa-envelope" style="color:var(--neon);width:18px"></i> <a href="mailto:ekarim4@my.bcit.ca">ekarim4@my.bcit.ca</a></li>
               <li><a href="#" id="footer-vcard-link"><i class="fa-regular fa-address-card" style="color:var(--neon);width:18px"></i> Download Contact vCard</a></li>
-              <li><a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip"><i class="fa-solid fa-file-zipper" style="color:var(--neon);width:18px"></i> Download Attribute Editor (.zip)</a></li>
-              <li><a href="ArcGIS_Script_Tools.atbx" download><i class="fa-solid fa-download" style="color:var(--neon);width:18px"></i> Download .atbx Toolbox</a></li>
-              <li><a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank"><i class="fa-regular fa-file-pdf" style="color:var(--neon);width:18px"></i> Final Report PDF</a></li>
+              <li><a href="tools/Attribute_Editor.zip" download="Attribute_Editor.zip"><i class="fa-solid fa-file-zipper" style="color:var(--neon);width:18px"></i> Attribute Editor (.zip)</a></li>
+              <li><a href="ArcGIS_Script_Tools.atbx" download><i class="fa-solid fa-download" style="color:var(--neon);width:18px"></i> ArcGIS Toolbox (.atbx)</a></li>
             </ul>
           </div>
         </div>
@@ -474,38 +478,35 @@
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          const tone = i % 3;
-          const alpha = 0.08 + (1 - Math.abs(ratio - 0.5)) * 0.14;
-          ctx.strokeStyle = tone === 0
-            ? `rgba(56, 232, 255, ${alpha})`
-            : tone === 1
-              ? `rgba(129, 140, 248, ${alpha * 0.95})`
-              : `rgba(246, 183, 60, ${alpha * 0.75})`;
+          const alpha = 0.06 + (1 - Math.abs(ratio - 0.5)) * 0.14;
+          ctx.strokeStyle = i % 3 === 0
+            ? `rgba(0, 242, 255, ${alpha})`
+            : `rgba(45, 212, 191, ${alpha * 0.85})`;
           ctx.lineWidth = i % 4 === 0 ? 1.4 : 0.9;
           ctx.stroke();
         }
 
-        // Subtle geospatial coordinate reticles (Cyan, Periwinkle, Warm Gold)
+        // Subtle geospatial coordinate reticles
         const points = [
-          { x: w * 0.16, y: h * 0.28, label: "49.2500° N", rgb: "129, 140, 248" },
-          { x: w * 0.82, y: h * 0.34, label: "123.0600° W", rgb: "56, 232, 255" },
-          { x: w * 0.74, y: h * 0.72, label: "EPSG:3005", rgb: "246, 183, 60" }
+          { x: w * 0.16, y: h * 0.28, label: "49.2500° N" },
+          { x: w * 0.82, y: h * 0.34, label: "123.0600° W" },
+          { x: w * 0.74, y: h * 0.72, label: "EPSG:3005" }
         ];
         ctx.font = "11px 'JetBrains Mono', monospace";
         points.forEach((p, idx) => {
           const pulse = 0.5 + 0.5 * Math.sin(t * 1.4 + idx * 2.1);
           ctx.beginPath();
           ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.rgb}, ${0.45 + pulse * 0.45})`;
+          ctx.fillStyle = `rgba(0, 242, 255, ${0.4 + pulse * 0.45})`;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, 8 + pulse * 5, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${p.rgb}, ${0.26 - pulse * 0.12})`;
+          ctx.strokeStyle = `rgba(0, 242, 255, ${0.22 - pulse * 0.1})`;
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          ctx.fillStyle = `rgba(${p.rgb}, 0.52)`;
+          ctx.fillStyle = "rgba(0, 242, 255, 0.42)";
           ctx.fillText(p.label, p.x + 14, p.y + 4);
         });
 

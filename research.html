@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research, Theses &amp; Talks | Esha Karim</title>
+  <meta name="description" content="Research agenda, graduate theses (Stockholm University MSc &amp; IBA University of Dhaka MBA), applied geospatial &amp; bioacoustic research reports, talks, and fellowships of Esha Karim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .citation-box {
+      padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: var(--bg-sunken);
+      border-left: 3px solid var(--accent); font-size: 0.88rem; color: var(--text-2);
+    }
+    .finding-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    @media (max-width: 780px) { .finding-grid { grid-template-columns: 1fr; } }
+    .finding-tile {
+      padding: 0.85rem 0.95rem; border-radius: var(--radius-sm); background: var(--bg-sunken);
+      border: 1px solid var(--border);
+    }
+    .finding-tile strong { display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+    .pdf-frame { width: 100%; height: 580px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-sunken); }
+    .talk-item { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 1.15rem 1.25rem; }
+    .talk-date { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--accent); min-width: 92px; padding-top: 0.15rem; }
+  </style>
+</head>
+<body data-page="research">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero page-hero">
+      <canvas class="topo-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Research, Theses &amp; Talks</span>
+        </nav>
+        <div class="eyebrow">Scholarly Agenda · ECCE Student Associate · Geospatial &amp; Ecological Research</div>
+        <h1 class="glow-title mt-1">Research Interests, Graduate Theses &amp; Applied Studies</h1>
+        <p class="lede mt-2">
+          My work sits at the intersection of <strong>geospatial data science</strong>, <strong>computational ecology &amp; bioacoustics</strong>, and <strong>environmental &amp; regulatory governance</strong> — uniting empirical mixed-methods and econometric graduate research with reproducible spatial pipelines.
+        </p>
+
+        <div class="flex flex-wrap gap-sm mt-3">
+          <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-light">
+            <i class="fa-regular fa-file-pdf"></i> Official Academic CV (PDF, 3 pp.)
+          </a>
+          <a href="#theses" class="btn btn-neon"><i class="fa-solid fa-book"></i> Graduate Theses (2)</a>
+          <a href="#reports" class="btn btn-neon"><i class="fa-solid fa-flask"></i> Applied Research (3)</a>
+          <a href="#talks" class="btn btn-neon"><i class="fa-solid fa-chalkboard-user"></i> Talks &amp; Defences (4)</a>
+        </div>
+
+        <div class="stats mt-4">
+          <div class="stat">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Core interdisciplinary research themes</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Full-length graduate theses archived (105 pp. total)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3</div>
+            <div class="stat-label">2026 applied spatial &amp; bioacoustic technical studies</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Academic defences, app-challenge &amp; GIS community talks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         1. RESEARCH INTERESTS (3 CORE PILLARS FROM ACADEMIC CV)
+         ==================================================================== -->
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Research Agenda</span>
+          <h2>Three Core Research Interests</h2>
+          <p class="lede">
+            Drawn from formal graduate training in operations governance and quantitative finance alongside advanced BTech geospatial science at BCIT.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card card-hover card-accent reveal">
+            <div class="card-icon"><i class="fa-solid fa-draw-polygon"></i></div>
+            <div class="card-kicker">Track 01 · Spatial Data Science</div>
+            <h3>Geospatial Data Science &amp; Multi-Criteria Decision Analysis (MCDA)</h3>
+            <p class="small muted mb-2">
+              Spatial optimisation, automated geoprocessing workflows, relational geodatabase design, road-network hazard typification, and municipal infrastructure planning — including EV charging accessibility (<em>VanVolt</em>) and circular-economy land relocation.
+            </p>
+            <div class="tags">
+              <span class="tag tag-accent">MCDA</span><span class="tag">Spatial Optimisation</span><span class="tag">ArcPy / PostGIS</span>
+            </div>
+          </article>
+
+          <article class="card card-hover card-accent reveal reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <div class="card-kicker">Track 02 · Ecological Informatics</div>
+            <h3>Computational Ecology, Bioacoustics &amp; Environmental Stewardship</h3>
+            <p class="small muted mb-2">
+              Species at Risk (SAR) critical habitat modelling, automated wildlife and bioacoustic data pipelines using autonomous recording units (ARUs) and machine-learning species classification (Google Perch, AddaxAI, Chirpity, R <code>wildrtrax</code>), and remote sensing for compliance.
+            </p>
+            <div class="tags">
+              <span class="tag tag-accent">Bioacoustics (ARUs)</span><span class="tag">SAR Habitat</span><span class="tag">Perch / AddaxAI</span>
+            </div>
+          </article>
+
+          <article class="card card-hover card-accent reveal reveal-delay-2">
+            <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="card-kicker">Track 03 · Institutions &amp; Risk</div>
+            <h3>Environmental Governance, Operations &amp; Regulatory Systems</h3>
+            <p class="small muted mb-2">
+              Organisational change management, regulatory compliance frameworks, corporate social responsibility (CSR) across global supply chains, and quantitative risk modelling bridging econometric analysis with operational accountability.
+            </p>
+            <div class="tags">
+              <span class="tag tag-accent">Regulatory Systems</span><span class="tag">CSR &amp; Governance</span><span class="tag">Econometrics</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. GRADUATE THESES (FULL ARCHIVED PDFs + CITATIONS + INLINE VIEWERS)
+         ==================================================================== -->
+    <section class="section section-alt" id="theses">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Archived Graduate Dissertations · Full PDFs</span>
+          <h2>Graduate Theses</h2>
+          <p class="lede">
+            Both graduate manuscripts — examining transnational regulatory governance in Stockholm and empirical credit-risk econometrics in Dhaka — are archived in full below.
+          </p>
+        </div>
+
+        <div class="stack-lg">
+          <!-- Thesis 1: Stockholm University MSc Dissertation (2016) -->
+          <article class="card card-hover reveal" id="msc-thesis">
+            <div class="flex flex-wrap items-start justify-between gap mb-3">
+              <div class="flex items-start gap" style="flex:1; min-width:260px;">
+                <a href="education.html#degrees" class="edu-logo-badge" title="Stockholm Business School, Stockholm University">
+                  <img src="assets/img/logos/stockholm-university.png" alt="Stockholm University crest" loading="lazy" />
+                </a>
+                <div>
+                  <div class="card-kicker">MSc Dissertation in Management (30 HE Credits) · May 18, 2016</div>
+                  <h3 class="mt-1 mb-1" style="font-size:1.4rem;">A Study of the Effect of Regulatory Authorities on the Ready-Made Garments Sector in Bangladesh</h3>
+                  <div class="small muted">
+                    Stockholm Business School, Stockholm University, Sweden &bull; <strong>Supervisor:</strong> Dr. Olov Isaksson, PhD
+                  </div>
+                </div>
+              </div>
+              <span class="badge">65 Pages · PDF</span>
+            </div>
+
+            <div class="citation-box mb-3">
+              <strong>Citation:</strong> Karim, E. (2016). <em>A Study of the Effect of Regulatory Authorities on the Ready-Made Garments Sector in Bangladesh</em>. MSc dissertation in Management (30 HE credits), Stockholm Business School, Stockholm University. Supervisor: Dr. Olov Isaksson.
+            </div>
+
+            <p class="small muted">
+              An inductive, mixed-methods study investigating how independent post-Rana Plaza regulatory authorities — the <strong>Accord on Fire and Building Safety</strong> (1,648 factories) and the <strong>Alliance for Bangladesh Worker Safety</strong> (677 factories; 2,325 factories combined, representing 65.62% of BGMEA membership) — reshaped buyer–supplier collaboration and CSR compliance in Bangladesh's ready-made garment supply chain.
+            </p>
+
+            <div class="finding-grid mt-2 mb-3">
+              <div class="finding-tile">
+                <strong>Theoretical Lens</strong>
+                <span class="xsmall muted">Synthesised Kurt Lewin's 3-phase change model (Unfreeze, Movement, Refreeze) with Fawcett et al.'s (2008) 3-stage supply chain collaboration framework (motivators, resistors, outcomes).</span>
+              </div>
+              <div class="finding-tile">
+                <strong>Empirical Method</strong>
+                <span class="xsmall muted">Data &amp; method triangulation combining <strong>11 semi-structured stakeholder interviews</strong> (buyers, suppliers, BGMEA, BCWS NGO, corporate banker, DIFE official) with quantitative content analysis of inspection &amp; CAP databases.</span>
+              </div>
+              <div class="finding-tile">
+                <strong>Key Finding</strong>
+                <span class="xsmall muted">Regulatory bodies acted as collaboration motivators and formalised buyer–supplier channels that dismantled information asymmetry and financing resistors while RMG exports grew from USD 17.9B to 25.5B.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <i class="fa-regular fa-file-pdf"></i> Read Full MSc Thesis (PDF)
+              </a>
+              <a href="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" download class="btn btn-sm">
+                <i class="fa-solid fa-download"></i> Download (956 KB)
+              </a>
+              <button type="button" class="btn btn-sm" data-copy="Karim, E. (2016). A Study of the Effect of Regulatory Authorities on the Ready-Made Garments Sector in Bangladesh. MSc dissertation in Management (30 HE credits), Stockholm Business School, Stockholm University." data-copy-label="Copied MSc thesis citation">
+                <i class="fa-regular fa-copy"></i> Copy APA Citation
+              </button>
+            </div>
+
+            <details class="acc mt-3">
+              <summary>Preview Embedded MSc Thesis PDF (65 Pages)</summary>
+              <div class="acc-body pt-2">
+                <iframe class="pdf-frame" src="docs/Karim_2016_MSc_Thesis_Stockholm_University.pdf" title="Karim (2016) MSc Dissertation PDF" loading="lazy"></iframe>
+              </div>
+            </details>
+          </article>
+
+          <!-- Thesis 2: IBA University of Dhaka MBA Internship Report (2017) -->
+          <article class="card card-hover reveal" id="mba-report">
+            <div class="flex flex-wrap items-start justify-between gap mb-3">
+              <div class="flex items-start gap" style="flex:1; min-width:260px;">
+                <a href="education.html#degrees" class="edu-logo-badge" title="Institute of Business Administration (IBA), University of Dhaka">
+                  <img src="assets/img/logos/iba-dhaka.png" alt="IBA University of Dhaka logo" loading="lazy" />
+                </a>
+                <div>
+                  <div class="card-kicker">MBA Internship Research Report · June 10, 2017</div>
+                  <h3 class="mt-1 mb-1" style="font-size:1.4rem;">CRG (Credit Risk Grading) and Credit Risk Prediction: A Case Study of EBL's Corporate Customers</h3>
+                  <div class="small muted">
+                    Institute of Business Administration (IBA), University of Dhaka &bull; <strong>Supervisor:</strong> Mushtaque Ahmed
+                  </div>
+                </div>
+              </div>
+              <span class="badge">40 Pages · PDF</span>
+            </div>
+
+            <div class="citation-box mb-3">
+              <strong>Citation:</strong> Karim, E. (2017). <em>CRG (Credit Risk Grading) and Credit Risk Prediction: A Case Study of EBL's Corporate Customers</em>. MBA internship report, Institute of Business Administration (IBA), University of Dhaka. Supervisor: Mushtaque Ahmed.
+            </div>
+
+            <p class="small muted">
+              An empirical quantitative assessment of Bangladesh Bank's mandatory Credit Risk Grading (CRG / CRR) framework tested against financial ratios and loan rescheduling history for <strong>35 corporate borrowers</strong> at Eastern Bank Limited (EBL), combining SPSS correlation diagnostics with econometric modelling in Gretl.
+            </p>
+
+            <div class="finding-grid mt-2 mb-3">
+              <div class="finding-tile">
+                <strong>Model 1 · OLS Regression</strong>
+                <span class="xsmall muted">Tested CRR against 6 screened ratios (<code>GM</code>, <code>SWCR</code>, <code>SD</code>, <code>DSC</code>, <code>GR</code>, <code>CR</code> after removing multicollinear <code>DER</code>/<code>SRG</code>). Only Gross Profit Margin was significant (<em>p</em> = 0.047; <em>R</em>&sup2; = 0.240, Adj. <em>R</em>&sup2; = 0.077).</span>
+              </div>
+              <div class="finding-tile">
+                <strong>Model 2 · Binary Logit</strong>
+                <span class="xsmall muted">Predicted corporate loan delinquency (rescheduling) with 77.1% classification accuracy (McFadden <em>R</em>&sup2; = 0.213; <code>SWCR</code> marginally significant at <em>p</em> = 0.086), diagnosing sample-size (<em>n</em> = 35) and unaudited-statement limits.</span>
+              </div>
+              <div class="finding-tile">
+                <strong>Policy Implication</strong>
+                <span class="xsmall muted">Demonstrated that qualitative CRG sheet weights dominate final credit ratings over raw financial ratios, concluding that CRR works best to prioritise active supervision rather than automate default prediction.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <i class="fa-regular fa-file-pdf"></i> Read Full MBA Report (PDF)
+              </a>
+              <a href="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" download class="btn btn-sm">
+                <i class="fa-solid fa-download"></i> Download (1.8 MB)
+              </a>
+              <button type="button" class="btn btn-sm" data-copy="Karim, E. (2017). CRG (Credit Risk Grading) and Credit Risk Prediction: A Case Study of EBL's Corporate Customers. MBA internship report, Institute of Business Administration (IBA), University of Dhaka." data-copy-label="Copied MBA report citation">
+                <i class="fa-regular fa-copy"></i> Copy APA Citation
+              </button>
+            </div>
+
+            <details class="acc mt-3">
+              <summary>Preview Embedded MBA Research Report PDF (40 Pages)</summary>
+              <div class="acc-body pt-2">
+                <iframe class="pdf-frame" src="docs/Karim_2017_MBA_Report_Credit_Risk_Prediction.pdf" title="Karim (2017) MBA Research Report PDF" loading="lazy"></iframe>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. APPLIED RESEARCH REPORTS & WORK IN PROGRESS (2026)
+         ==================================================================== -->
+    <section class="section" id="reports">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Geospatial &amp; Ecological Research · 2026</span>
+          <h2>Applied Research Reports &amp; Work in Progress</h2>
+          <p class="lede">
+            Current technical studies spanning federal Species at Risk bioacoustic pipelines, relational spatial decision systems, and municipal EV infrastructure optimisation.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Report 1: DND Bioacoustics -->
+          <article class="card card-hover reveal">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge badge-live">Work in Progress · 2026</span>
+              <span class="xsmall mono muted">DND Canada</span>
+            </div>
+            <h3>Automated Bioacoustic &amp; Wildlife Data Pipelines for ARUs and SAR Habitat Modelling</h3>
+            <p class="xsmall muted mb-2">
+              <strong>Karim, E. (2026).</strong> Environment Team technical project, Department of National Defence (DND), Government of Canada (CFB Suffield, Chilliwack Detachment). <strong>Supervisor:</strong> Angela Manweiler, MSc.
+            </p>
+            <p class="small muted">
+              Designing reproducible Python and R (<code>wildrtrax</code>) pipelines pairing autonomous recording units with machine-learning species classifiers (<strong>Google Perch</strong>, <strong>AddaxAI</strong>, <strong>Chirpity</strong>) and multi-criteria SAR critical habitat modelling inside an enterprise geodatabase.
+            </p>
+            <div class="tags mt-2">
+              <span class="tag tag-accent">Google Perch</span><span class="tag">AddaxAI</span><span class="tag">Chirpity</span><span class="tag">R wildrtrax</span>
+            </div>
+            <div class="card-footer">
+              <a href="experience.html#timeline" class="link-arrow xsmall">Role Details <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn-sm" data-copy="Karim, E. (2026). Automated Bioacoustic and Wildlife Data Pipelines for Autonomous Recording Units and Species at Risk Habitat Modelling. Environment Team technical project, Department of National Defence (DND), Government of Canada." data-copy-label="Copied DND technical project citation"><i class="fa-regular fa-copy"></i> Cite</button>
+            </div>
+          </article>
+
+          <!-- Report 2: BCIT GIST 8125 Capstone -->
+          <article class="card card-hover card-accent reveal reveal-delay-1">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">May 2026 · 23 Pages</span>
+              <span class="xsmall mono muted">BCIT GIST 8125</span>
+            </div>
+            <h3>Relational Database Architecture &amp; Multi-Criteria Spatial Decision Analysis for Land Relocation</h3>
+            <p class="xsmall muted mb-2">
+              <strong>Karim, E., &amp; Zhang, B. (2026).</strong> Applied GIS project (GIST 8125, 13.0 cr., 82%), BCIT and Renewal Development, Vancouver, BC. <strong>Supervisor:</strong> Josh MacDougall, MSc.
+            </p>
+            <p class="small muted">
+              Dual-stream spatial systems study uniting an Oracle Cloud PostgreSQL SSOT schema with a 35-domain ArcPy hazard typification &amp; topological proximity pipeline over 336,000+ DataBC Digital Road Atlas segments in BC Albers (<code>EPSG:3005</code>).
+            </p>
+            <div class="tags mt-2">
+              <span class="tag tag-accent">PostgreSQL SSOT</span><span class="tag">ArcPy MCDA</span><span class="tag">336k+ DRA</span>
+            </div>
+            <div class="card-footer">
+              <a href="capstone.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> Interactive Report</a>
+              <a href="docs/GIST8125_Final_Report_Renewal_Development.pdf" target="_blank" rel="noopener" class="link-arrow xsmall">PDF <i class="fa-regular fa-file-pdf"></i></a>
+            </div>
+          </article>
+
+          <!-- Report 3: VanVolt Esri App Challenge -->
+          <article class="card card-hover reveal reveal-delay-2">
+            <div class="flex items-center justify-between gap-sm mb-2">
+              <span class="badge">April 2026</span>
+              <span class="xsmall mono muted">Esri Canada ECCE</span>
+            </div>
+            <h3>VanVolt: EV Charging Infrastructure Locator &amp; Policymaker Spatial Dashboard for Vancouver</h3>
+            <p class="xsmall muted mb-2">
+              <strong>Karim, E., Satheesh, S., &amp; Kong, T. (2026).</strong> Esri Canada App Challenge technical submission, British Columbia Institute of Technology (BCIT).
+            </p>
+            <p class="small muted">
+              Spatial decision-support application combining accessibility metrics, urban density layers, and siting criteria to assist municipal planners and residents in evaluating electric vehicle charging infrastructure deployment across the City of Vancouver.
+            </p>
+            <div class="tags mt-2">
+              <span class="tag tag-accent">Spatial DSS</span><span class="tag">EV Accessibility</span><span class="tag">ArcGIS Experience Builder</span>
+            </div>
+            <div class="card-footer">
+              <a href="#talks" class="link-arrow xsmall">App Challenge Talk <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn-sm" data-copy="Karim, E., Satheesh, S., & Kong, T. (2026). VanVolt: Electric Vehicle Charging Infrastructure Locator and Policymaker Spatial Dashboard for the City of Vancouver. Esri Canada App Challenge technical submission, BCIT." data-copy-label="Copied VanVolt citation"><i class="fa-regular fa-copy"></i> Cite</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. TALKS & PRESENTATIONS (4 ITEMS)
+         ==================================================================== -->
+    <section class="section section-alt" id="talks">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dissemination &amp; Seminars</span>
+          <h2>Talks, Defences &amp; Presentations</h2>
+          <p class="lede">
+            Presenting methodological findings across practitioner communities, Esri Canada competitions, and graduate thesis seminars.
+          </p>
+        </div>
+
+        <div class="stack">
+          <article class="card card-hover talk-item reveal">
+            <div class="talk-date">MAY 2026</div>
+            <div style="flex:1; min-width:260px;">
+              <h3 class="mb-0" style="font-size:1.12rem;">Hazard Typification and Road Segment Classification for Spatial Relocation Modelling</h3>
+              <div class="small muted mt-1">
+                <strong>Vancouver GIS Users Group Meeting</strong> · Vancouver, BC &bull; <em>Presenting Author</em>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-copy="Karim, E. (Presenting Author). (May 2026). Hazard Typification and Road Segment Classification for Spatial Relocation Modelling. Vancouver GIS Users Group Meeting, Vancouver, BC." data-copy-label="Copied talk citation"><i class="fa-regular fa-copy"></i> Cite</button>
+          </article>
+
+          <article class="card card-hover talk-item reveal">
+            <div class="talk-date">APRIL 2026</div>
+            <div style="flex:1; min-width:260px;">
+              <h3 class="mb-0" style="font-size:1.12rem;">VanVolt: Spatial Decision Support for Municipal EV Charging Deployment</h3>
+              <div class="small muted mt-1">
+                <strong>Esri Canada App Challenge Presentation</strong> · BCIT, Burnaby, BC &bull; <em>Presenting Author</em>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-copy="Karim, E. (Presenting Author). (April 2026). VanVolt: Spatial Decision Support for Municipal EV Charging Deployment. Esri App Challenge presentation, BCIT, Burnaby, BC." data-copy-label="Copied talk citation"><i class="fa-regular fa-copy"></i> Cite</button>
+          </article>
+
+          <article class="card card-hover talk-item reveal">
+            <div class="talk-date">JUNE 2017</div>
+            <div style="flex:1; min-width:260px;">
+              <h3 class="mb-0" style="font-size:1.12rem;">CRG (Credit Risk Grading) and Credit Risk Prediction: A Case Study of EBL's Corporate Customers</h3>
+              <div class="small muted mt-1">
+                <strong>MBA Internship Report Presentation</strong> · IBA, University of Dhaka, Bangladesh &bull; <em>Presenting Author</em>
+              </div>
+            </div>
+            <a href="#mba-report" class="btn btn-sm"><i class="fa-regular fa-file-pdf"></i> Report</a>
+          </article>
+
+          <article class="card card-hover talk-item reveal">
+            <div class="talk-date">MAY 2016</div>
+            <div style="flex:1; min-width:260px;">
+              <h3 class="mb-0" style="font-size:1.12rem;">A Study of the Effect of Regulatory Authorities on the Ready-Made Garments Sector in Bangladesh</h3>
+              <div class="small muted mt-1">
+                <strong>Master's Thesis Defence Seminar</strong> · Stockholm Business School, Stockholm University, Sweden &bull; <em>Presenting Author</em>
+              </div>
+            </div>
+            <a href="#msc-thesis" class="btn btn-sm"><i class="fa-regular fa-file-pdf"></i> Thesis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. ACADEMIC AFFILIATIONS, FELLOWSHIPS, SERVICE & OFFICIAL CV
+         ==================================================================== -->
+    <section class="section" id="service">
+      <div class="container">
+        <div class="grid grid-2 mb-4">
+          <div class="card reveal">
+            <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+            <div class="card-kicker">Merit Awards &amp; Funding</div>
+            <h3>Fellowships &amp; Mobility Grants</h3>
+            <ul class="check-list mt-2">
+              <li><strong>Swedish Institute Study Scholarship (SISS), 2014 – 2016:</strong> Full merit graduate fellowship funded by the Swedish Institute, Government of Sweden, for Master of Science studies at Stockholm University.</li>
+              <li><strong>International Student Exchange Mobility Grant, 2016:</strong> Competitive European exchange grant between Stockholm University and SGH Warsaw School of Economics, Poland (35.5 credits transferred).</li>
+            </ul>
+          </div>
+
+          <div class="card reveal reveal-delay-1">
+            <div class="card-icon"><i class="fa-solid fa-university"></i></div>
+            <div class="card-kicker">Academic Communities</div>
+            <h3>Affiliations &amp; University Service</h3>
+            <ul class="check-list mt-2">
+              <li><strong>Esri Canada Centres of Excellence (ECCE) Student Associate</strong> (2025 – Present): BCIT GIS student research &amp; innovation network, Esri Canada App Challenge participant.</li>
+              <li><strong>Member, Graduate Student Council</strong> (2014 – 2016): Stockholm Business School, Stockholm University — representing graduate students in academic governance.</li>
+              <li><strong>Academic &amp; Supervisory Referees:</strong> Five academic and project supervisors across BCIT, DND Canada, Stockholm University, and IBA (University of Dhaka) are listed in the downloadable Academic CV.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Official CV & Research Collaboration CTA -->
+        <div class="card card-accent reveal">
+          <div class="flex flex-wrap items-center justify-between gap">
+            <div style="max-width:62ch;">
+              <div class="card-kicker">Curriculum Vitae &amp; Collaboration</div>
+              <h3 class="mt-1">Complete Academic CV &amp; Open Research Inquiries</h3>
+              <p class="small muted mb-0">
+                Download the formatted 3-page Academic CV (including full supervisory references, research experience, and technical stack) or get in touch regarding graduate research opportunities, collaborative spatial/ecological studies, or applied geospatial engineering.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-sm">
+              <a href="docs/Esha_Karim_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="fa-regular fa-file-pdf"></i> Download Academic CV (PDF)
+              </a>
+              <a href="resume.html" class="btn"><i class="fa-solid fa-file-lines"></i> Web CV View</a>
+              <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
